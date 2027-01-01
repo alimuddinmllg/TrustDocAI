@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from ask_document import server as local
-from ask_document.__main__ import main
+from ask_document.__main__ import configured_model, main
 from ask_document.document import MAX_FILE_BYTES, TOO_BIG
 from ask_document.model import ModelError
 from ask_document.server import make_server
@@ -31,6 +31,14 @@ class FakeModel:
 
     def state(self) -> str:
         return "ready"
+
+    def info(self) -> dict[str, object]:
+        return {
+            "provider": "Synthetic",
+            "model_id": "fixture-model",
+            "host": "127.0.0.1",
+            "port": 8081,
+        }
 
     def start(self) -> None:
         self.started.set()
@@ -123,6 +131,58 @@ def test_ask_sends_the_clean_document(site: Site) -> None:
     assert (status, result["status"]) == (200, "not_found")
     assert result["parts"] == [["a\nb", False]]
     assert site.model.sent[1]["content"] == "Excerpt:\na\nb\n\nQuestion: Apa?"
+
+
+def test_info_endpoint_returns_only_local_model_configuration(site: Site) -> None:
+    status, result = site.call("GET", "/info")
+
+    assert status == 200
+    assert result == {
+        "provider": "Synthetic",
+        "model_id": "fixture-model",
+        "host": "127.0.0.1",
+        "port": 8081,
+    }
+
+
+def test_basalt_configuration_reports_the_selected_model_without_autostart(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("TRUSTDOC_LOCAL_BACKEND", "basalt")
+    monkeypatch.setenv("TRUSTDOC_BASALT_PORT", "8081")
+    monkeypatch.setenv("TRUSTDOC_BASALT_MODEL", "qwen4")
+
+    model = configured_model()
+
+    assert model.info() == {
+        "provider": "Basalt",
+        "model_id": "qwen4",
+        "host": "127.0.0.1",
+        "port": 8081,
+    }
+    assert model._autostart is False
+
+
+@pytest.mark.parametrize(
+    ("path", "title", "runs"),
+    [
+        (
+            "/evaluation/retrieval",
+            "TrustDoc AI synthetic retrieval and verification benchmark",
+            None,
+        ),
+        ("/evaluation/live", "TrustDoc matched live generation evaluation", 24),
+    ],
+)
+def test_bundled_evaluation_routes_serve_committed_synthetic_reports(
+    site: Site, path: str, title: str, runs: int | None
+) -> None:
+    status, result = site.call("GET", path)
+
+    assert status == 200
+    assert result["title"] == title
+    if runs is not None:
+        assert result["aggregation"]["runs"] == runs
 
 
 def test_model_error_and_the_next_question(site: Site) -> None:

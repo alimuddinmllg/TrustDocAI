@@ -61,11 +61,13 @@ class Strata:
         ask_seconds: float = ASK_SECONDS,
         model_id: str = MODEL,
         autostart: bool = True,
+        provider: str = "Strata",
     ) -> None:
         self._port = port
         self._app_port = app_port
         self._model_id = model_id
         self._autostart = autostart
+        self._provider = provider
         self._path = program or _default_program()
         self._ready_seconds = ready_seconds
         self._ask_seconds = ask_seconds
@@ -77,6 +79,15 @@ class Strata:
         self._blocked = False  # The last start found the app holding a model.
         self._asking = 0
         self._closed = False
+
+    def info(self) -> dict[str, object]:
+        """Return non-secret local endpoint configuration for the workbench."""
+        return {
+            "provider": self._provider,
+            "model_id": self._model_id,
+            "host": HOST,
+            "port": self._port,
+        }
 
     def state(self) -> str:
         """Return "ready", "starting", "blocked" or "failed"."""

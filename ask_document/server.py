@@ -187,6 +187,29 @@ class _Handler(BaseHTTPRequestHandler):
             self._send_page()
         elif request == "GET /state":
             self._send_json(HTTPStatus.OK, {"state": self.server.model.state()})
+        elif request == "GET /info":
+            info = getattr(self.server.model, "info", None)
+            if not callable(info):
+                raise _RefusalError(HTTPStatus.NOT_FOUND, UNKNOWN)
+            self._send_json(HTTPStatus.OK, info())
+        elif request in {"GET /evaluation/retrieval", "GET /evaluation/live"}:
+            filename = (
+                "retrieval-benchmark-2027-01.json"
+                if path.endswith("retrieval")
+                else "live-evaluation-final-2027-01.json"
+            )
+            report_path = Path(__file__).resolve().parent.parent / "docs" / filename
+            try:
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                raise _RefusalError(
+                    HTTPStatus.SERVICE_UNAVAILABLE, "Evaluation report unavailable."
+                ) from None
+            if not isinstance(report, dict):
+                raise _RefusalError(
+                    HTTPStatus.SERVICE_UNAVAILABLE, "Evaluation report unavailable."
+                )
+            self._send_json(HTTPStatus.OK, report)
         elif request == "POST /start":
             self._read_body(MAX_BODY_BYTES, TEXT_TOO_BIG)
             self.server.model.start()

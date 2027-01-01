@@ -1,4 +1,4 @@
-﻿# TrustDoc AI v0.1 portfolio release manifest
+# TrustDoc AI v0.2 portfolio release candidate manifest
 
 The exact release scope is recorded in `docs/release-file-allowlist.txt`. Stage
 only those paths after validating that each exists and that the staged path set
@@ -24,7 +24,7 @@ benchmark. Never add private documents to make a demo more realistic.
 
 ## Release evidence
 
-The portfolio report and benchmark files in the allowlist document the actual
+The README, portfolio report and benchmark files in the allowlist document the actual
 synthetic retrieval evaluation and 24 matched local generation experiments.
 They state the limitations, including 0% exact normalized answer match,
 58.6% token F1, imperfect claim support and abstention, no completed
@@ -32,3 +32,5 @@ fine-tuning experiment, and no claim of production readiness or generalisation.
 
 Gitleaks and the applicable quality gates must pass on the exact release files
 and staged changes before publication.
+
+The candidate changes are summarized in `docs/release-notes-v0.2.md`. Genuine UI screenshots remain pending capture and review; they are not included in the exact allowlist until verified.

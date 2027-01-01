@@ -29,7 +29,12 @@ def configured_model() -> Strata:
         raise ValueError("TRUSTDOC_BASALT_PORT must be a valid local port.")
     if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,120}", model_id):
         raise ValueError("TRUSTDOC_BASALT_MODEL must be a plain model identifier.")
-    return Strata(port=int(port_text), model_id=model_id, autostart=False)
+    return Strata(
+        port=int(port_text),
+        model_id=model_id,
+        autostart=False,
+        provider="Basalt",
+    )
 
 
 def main() -> int:

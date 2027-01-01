@@ -1,9 +1,13 @@
-# TrustDoc AI
+# TrustDoc AI v0.2 — Evidence Workbench
 
 TrustDoc AI is a local document-intelligence application and research portfolio
 project. It combines source-aware question answering, deterministic passage
 retrieval and claim-level evidence verification while preserving the existing
 whole-document question path and dashboard.
+
+> Portfolio release candidate: verified on 1 January 2027. The bundled
+> experiments are small synthetic evaluations; they are not evidence of
+> production readiness or generalisation.
 
 ## Capabilities
 
@@ -39,6 +43,17 @@ checkpoint with already-installed PyTorch and Transformers, in a local CPU
 worker with offline model loading. It does not download a model. Select BM25 or
 whole-document retrieval if the cache or runtime is unavailable.
 
+The workbench includes Overview, Document library, Document review, Evidence
+Studio, Compliance checklist, Experiment lab, Model evaluation, and Settings.
+Overview provides a one-click fictional two-document case with a superseding
+amendment, so retrieval, claim checks, citations, and source highlighting can
+be demonstrated without loading private files. The Evidence Studio keeps the
+question controls, results, and source viewer together.
+Provider status comes from the local adapter. The evaluation page loads the
+checked-in synthetic retrieval and matched-generation JSON through fixed
+read-only local routes. See the [demonstration guide](docs/demo-scenario.md)
+for the fictional evidence workflow and research limitations.
+
 ## Reproduce evaluation
 
 Run `python -m ask_document.retrieval_eval` for the frozen 25-case synthetic
@@ -69,3 +84,65 @@ so the methods do not consume equal context at equal k.
 - [Exact release file allowlist](docs/release-file-allowlist.txt)
 - [Release manifest](docs/release-manifest.md)
 - [Technical portfolio report](docs/portfolio-technical-report.md)
+
+## Measured results
+
+The frozen retrieval benchmark has 25 fictional labeled questions (19
+development, 6 held out), four retrieval methods, and top-k values 1, 3, and 5.
+At held-out top-k 3, all four methods reached 100% evidence Recall@K and MRR.
+These six questions are too few to support a general performance claim.
+
+The matched local-generation evaluation has 24 runs (six held-out questions
+across four retrieval methods) using Basalt/Qwen `qwen4`. Aggregate results:
+
+| Measure | Result |
+| --- | ---: |
+| Exact normalized answer match | 0.0% |
+| Mean token F1 | 58.6% |
+| Citation validity | 100.0% |
+| Claim-verdict agreement | 88.5% |
+| Correct abstention | 91.7% (11/12 expected-abstain runs) |
+| Unsupported answer rate | 8.3% (1/12 expected-abstain runs) |
+| False abstention rate | 0.0% |
+| End-to-end latency p50 / p95 | 4.94 s / 10.66 s |
+
+Citation validity checks whether cited source slices match their provenance;
+it does not prove that every claim is relevant or semantically correct. The
+system has not completed a fine-tuning experiment. The full protocol, per-case
+outputs, and limitations are in the linked evaluation artifacts above.
+
+## Architecture
+
+The existing Python workbench serves its HTML interface and local JSON routes.
+Documents are parsed into stable passage records with source offsets and page
+references. Retrieval can use whole-document BM25, passage BM25, cached local
+MiniLM embeddings, or reciprocal-rank hybrid fusion. The `/retrieve` route
+passes selected context to the configured adapter, validates claim citations
+against source spans, and applies evidence-aware abstention plus a narrow
+numeric conflict safeguard. See the [architecture diagram](docs/architecture.mmd)
+and [retrieval design](docs/retrieval-architecture.md). Human review remains
+necessary.
+
+## Reproducible synthetic demo
+
+1. Start the local workbench with `Buka TrustDoc AI.cmd`.
+2. In Overview, choose **Load synthetic demo**. This creates only the fictional
+   agreement and amendment in the current browser session.
+3. In Evidence Studio, use the prefilled incident-notification question with
+   Hybrid and top-k 3. Review the claims and follow a cited source to see the
+   source-offset highlight.
+4. Open Model evaluation to inspect the bundled retrieval and live-generation
+   reports. No experiment is rerun by opening the dashboard.
+5. Open Experiment lab to see completed evaluation work and the explicitly
+   uncompleted LoRA experiment.
+
+See [demo scenario and local setup](docs/demo-scenario.md). A screenshot
+gallery will be included here when genuine application captures are available:
+`docs/screenshots/`.
+
+## Validation
+
+Latest recorded full regression run: **766 passed**. Ruff checks passed, Ruff
+format reported 46 files already formatted, mypy reported no issues in 16
+source files, and `pip check` reported no broken requirements. These checks
+used the existing Python 3.12.10 environment; no dependencies were installed.

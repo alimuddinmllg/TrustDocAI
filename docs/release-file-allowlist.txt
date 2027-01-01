@@ -1,4 +1,4 @@
-﻿.gitignore
+.gitignore
 answer_check/__init__.py
 answer_check/checker.py
 answer_check/convert.py
@@ -30,6 +30,7 @@ docs/portfolio-technical-report.md
 docs/project-scope.md
 docs/release-file-allowlist.txt
 docs/release-manifest.md
+docs/release-notes-v0.2.md
 docs/retrieval-architecture.md
 docs/retrieval-benchmark-2027-01.json
 fixtures/ask/cases.json

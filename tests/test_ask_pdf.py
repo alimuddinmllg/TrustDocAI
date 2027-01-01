@@ -463,10 +463,10 @@ def test_page() -> None:
     assert "Punya PDF?" not in page
     assert "quotePages.textContent = result.pages" in page
     assert "X-Pages" in page
-    assert "Word: dibaca isi utama dan tabel." in page
-    assert "Huruf atau angka bisa salah terbaca" in page
-    assert "Hasil pindai dan gambar tidak terbaca" in page
-    assert "bisa berbeda dari nomor yang tercetak" in page
+    assert "Word files: main text and tables are read." in page
+    assert "OCR text may be inaccurate." in page
+    assert "Scans and images are not read." in page
+    assert "may differ from printed numbering." in page
     assert "plain.textContent = doc.text" in page
     assert 'document.createElement("mark")' in page
 

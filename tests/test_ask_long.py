@@ -369,11 +369,11 @@ def test_long_question(site: Site) -> None:
 
 def test_page() -> None:
     page = local.PAGE.read_text(encoding="utf-8")
-    for marker in ("handleRangeSubmit", "X-Pages", "partText", "Baca halaman ini"):
+    for marker in ("handleRangeSubmit", "X-Pages", "partText", "Read selected pages"):
         assert marker in page
     assert "const MAX_PDF_BYTES = 30 * 1024 * 1024;" in page
     assert "const MAX_FILE_BYTES = 10 * 1024 * 1024;" in page
-    assert "Ukurannya paling besar 30 MB." in page
-    assert "Kalau PDF terlalu panjang, Anda bisa memilih halaman yang dibaca." in page
+    assert "Files up to 30 MB are supported" in page
+    assert "long PDFs can be limited to a page range." in page
     assert "doc.file.arrayBuffer()" in page
-    assert "Halaman lain tidak ikut dibaca." in page
+    assert "Other pages were not included." in page

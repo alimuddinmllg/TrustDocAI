@@ -109,8 +109,8 @@ owner-approved installation or cache path are prerequisites.
 
 ## Engineering validation
 
-The final TrustDoc regression run passed **759 tests**. Scoped Ruff checks and
-format validation passed, mypy passed across 51 source files, and `pip check`
+The final verified regression run for this portfolio candidate passed **766 tests**. Scoped Ruff checks and
+format validation passed, mypy reported no issues in 51 source files, and `pip check`
 reported no broken requirements. The single inline dashboard script and the
 fixture plus both result JSON files parsed successfully. No dependency was
 installed.

@@ -68,3 +68,9 @@ disabling autostart. The currently configured Basalt 0.11.0 endpoint on
 `127.0.0.1:8081` returned model ID `qwen4` and the response structure expected
 by the adapter. No AEN provider interface was changed. The cached MiniLM
 worker remains a separate offline embedding component.
+
+The workbench reads non-secret adapter configuration from the session-keyed
+`GET /info` route and connection state from `GET /state`. The checked-in
+synthetic retrieval and live-evaluation reports are exposed by fixed,
+read-only `GET /evaluation/retrieval` and `GET /evaluation/live` routes. These
+routes do not invoke a model or accept document paths.
