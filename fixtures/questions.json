@@ -1,0 +1,60 @@
+{
+  "Q1": {
+    "document_id": "D1",
+    "question": "How many days of written notice must the client give to end the agreement?",
+    "key": {
+      "answerable": true,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294
+    }
+  },
+  "Q2": {
+    "document_id": "D1",
+    "question": "What is the late fee for each week of delay?",
+    "key": {
+      "answerable": true,
+      "value": "15 credits",
+      "source_id": "D1",
+      "start": 175,
+      "end": 225
+    }
+  },
+  "Q3": {
+    "document_id": "D1",
+    "question": "How many boxes may the client store?",
+    "key": {
+      "answerable": false
+    }
+  },
+  "Q4": {
+    "document_id": "D2",
+    "question": "How long does a camera loan last?",
+    "key": {
+      "answerable": true,
+      "value": "3 days",
+      "source_id": "D2",
+      "start": 86,
+      "end": 113
+    }
+  },
+  "Q5": {
+    "document_id": "D2",
+    "question": "Where does the borrower return items?",
+    "key": {
+      "answerable": true,
+      "value": "Room B7",
+      "source_id": "D2",
+      "start": 160,
+      "end": 215
+    }
+  },
+  "Q6": {
+    "document_id": "D2",
+    "question": "What is the charge for each day of late return?",
+    "key": {
+      "answerable": false
+    }
+  }
+}

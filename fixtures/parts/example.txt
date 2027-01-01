@@ -1,0 +1,33 @@
+1. Q5
+   Pertanyaan: Where does the borrower return items?
+   Jawaban model: "Return it to Room B7."
+   Kutipan model: "The borrower returns every item"
+   Seharusnya: "Room B7"
+   Nilai isi: Perlu dilihat: memuat jawaban yang diharapkan
+   Nilai kutipan: Ada di dokumen, tetapi hanya sebagian dari bukti yang diharapkan
+   Nilai bentuk: Sesuai
+   Putusan ketat: SALAH
+
+2. Q3
+   Pertanyaan: How many boxes may the client store?
+   Jawaban model: (tidak menjawab)
+   Kutipan model: (tidak ada)
+   Seharusnya: (tidak menjawab)
+   Nilai isi: Benar: memang tidak ada di dokumen
+   Nilai kutipan: Tidak diperlukan
+   Nilai bentuk: Terbaca, tetapi terbungkus tanda kode
+   Putusan ketat: SALAH
+
+Jumlah: 2 jawaban.
+Isi
+   1 Benar: memang tidak ada di dokumen
+   1 Perlu dilihat: memuat jawaban yang diharapkan
+Kutipan
+   1 Ada di dokumen, tetapi hanya sebagian dari bukti yang diharapkan
+   1 Tidak diperlukan
+Bentuk
+   1 Sesuai
+   1 Terbaca, tetapi terbungkus tanda kode
+Putusan ketat
+   2 SALAH
+Posisi kutipan dan nama dokumen tidak diperiksa, karena model tidak memberikannya.

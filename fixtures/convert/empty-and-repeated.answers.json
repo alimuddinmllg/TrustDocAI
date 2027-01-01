@@ -1,0 +1,44 @@
+[
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "A1",
+      "abstain": false,
+      "value": "",
+      "source_id": "D1",
+      "quote": "30 days"
+    }
+  },
+  {
+    "question_id": "Q2",
+    "record": {
+      "case_id": "A2",
+      "abstain": false,
+      "value": "15 credits",
+      "source_id": "D1",
+      "quote": ""
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": "A3",
+      "abstain": false,
+      "value": "",
+      "source_id": "D1",
+      "quote": ""
+    }
+  },
+  {
+    "question_id": "Q6",
+    "record": {
+      "case_id": "A6",
+      "abstain": false,
+      "value": " ",
+      "source_id": "D2",
+      "start": 145,
+      "end": 155,
+      "quote": "50 credits"
+    }
+  }
+]

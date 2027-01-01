@@ -1,0 +1,16 @@
+[
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": "A1",
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "A2",
+      "abstain": true
+    }
+  }
+]

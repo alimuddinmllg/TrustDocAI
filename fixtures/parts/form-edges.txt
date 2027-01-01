@@ -1,0 +1,68 @@
+1. Q1
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban model: (tidak terbaca) "``` json\n{"answer": "30 days", "evidence": "The client may end this agreement with 30 days of written notice."}\n```"
+   Seharusnya: "30 days"
+   Nilai isi: Tidak dinilai
+   Nilai kutipan: Tidak dinilai
+   Nilai bentuk: Tidak terbaca
+   Putusan ketat: SALAH
+
+2. Q2
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban model: (tidak terbaca) "~~~\n{"answer": "15 credits", "evidence": "The late fee is 15 credits for each week of delay."}\n~~~"
+   Seharusnya: "15 credits"
+   Nilai isi: Tidak dinilai
+   Nilai kutipan: Tidak dinilai
+   Nilai bentuk: Tidak terbaca
+   Putusan ketat: SALAH
+
+3. Q3
+   Pertanyaan: How many boxes may the client store?
+   Jawaban model: (tidak terbaca) "`````"
+   Seharusnya: (tidak menjawab)
+   Nilai isi: Tidak dinilai
+   Nilai kutipan: Tidak dinilai
+   Nilai bentuk: Tidak terbaca
+   Putusan ketat: SALAH
+
+4. Q4
+   Pertanyaan: How long does a camera loan last?
+   Jawaban model: (tidak terbaca) "```json\n```json\n{"answer": "3 days", "evidence": "A camera loan lasts 3 days."}\n```\n```"
+   Seharusnya: "3 days"
+   Nilai isi: Tidak dinilai
+   Nilai kutipan: Tidak dinilai
+   Nilai bentuk: Tidak terbaca
+   Putusan ketat: SALAH
+
+5. Q5
+   Pertanyaan: Where does the borrower return items?
+   Jawaban model: (tidak terbaca) "{"answer": "Room B7", "evidence": null}"
+   Seharusnya: "Room B7"
+   Nilai isi: Tidak dinilai
+   Nilai kutipan: Tidak dinilai
+   Nilai bentuk: Tidak terbaca
+   Putusan ketat: SALAH
+
+6. Q6
+   Pertanyaan: What is the charge for each day of late return?
+   Jawaban model: "\u202eNOT\u2028"
+   Kutipan model: "三"
+   Seharusnya: (tidak menjawab)
+   Nilai isi: Tidak cocok dengan kunci: dokumen tidak memuat jawabannya
+   Nilai kutipan: Tidak ada persis di dokumen
+   Nilai bentuk: Terbaca, tetapi terbungkus tanda kode
+   Putusan ketat: SALAH
+
+Jumlah: 6 jawaban.
+Isi
+   1 Tidak cocok dengan kunci: dokumen tidak memuat jawabannya
+   5 Tidak dinilai
+Kutipan
+   1 Tidak ada persis di dokumen
+   5 Tidak dinilai
+Bentuk
+   1 Terbaca, tetapi terbungkus tanda kode
+   5 Tidak terbaca
+Putusan ketat
+   6 SALAH
+Posisi kutipan dan nama dokumen tidak diperiksa, karena model tidak memberikannya.

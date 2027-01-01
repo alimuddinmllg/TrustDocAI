@@ -1,0 +1,352 @@
+[
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": 0,
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": null,
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": true,
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": [
+        "D1"
+      ],
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": {
+        "text": "D1"
+      },
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": 0,
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": null,
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": true,
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": [
+        "D1"
+      ],
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": {
+        "text": "D1"
+      },
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": 0,
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": null,
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": true,
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": [
+        "D1"
+      ],
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": {
+        "text": "D1"
+      },
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": ""
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": 0
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": null
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": true
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": [
+        "D1"
+      ]
+    }
+  },
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "T",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": {
+        "text": "D1"
+      }
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": "",
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": 0,
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": null,
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": true,
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": [
+        "D1"
+      ],
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": {
+        "text": "D1"
+      },
+      "abstain": true
+    }
+  }
+]

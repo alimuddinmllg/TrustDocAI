@@ -1,0 +1,64 @@
+[
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "R1",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q2",
+    "record": {
+      "case_id": "R2",
+      "abstain": false,
+      "value": "15 credits",
+      "source_id": "D1",
+      "start": 175,
+      "end": 225,
+      "quote": "The late fee is 15 credits for each week of delay."
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": "R3",
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q4",
+    "record": {
+      "case_id": "R4",
+      "abstain": false,
+      "value": "3 days",
+      "source_id": "D2",
+      "start": 86,
+      "end": 113,
+      "quote": "A camera loan lasts 3 days."
+    }
+  },
+  {
+    "question_id": "Q5",
+    "record": {
+      "case_id": "R5",
+      "abstain": false,
+      "value": "Room B7",
+      "source_id": "D2",
+      "start": 160,
+      "end": 215,
+      "quote": "The borrower returns every item to the desk in Room B7."
+    }
+  },
+  {
+    "question_id": "Q6",
+    "record": {
+      "case_id": "R6",
+      "abstain": true
+    }
+  }
+]

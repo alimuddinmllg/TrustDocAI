@@ -1,0 +1,185 @@
+[
+  {
+    "name": "example",
+    "args": [
+      "examples/answers.json"
+    ],
+    "exit": 1,
+    "stdout": "example.txt"
+  },
+  {
+    "name": "all-right",
+    "args": [
+      "fixtures/report/all-right.json"
+    ],
+    "exit": 0,
+    "stdout": "all-right.txt"
+  },
+  {
+    "name": "byte-order-mark",
+    "args": [
+      "fixtures/report/byte-order-mark.json"
+    ],
+    "exit": 0,
+    "stdout": "byte-order-mark.txt"
+  },
+  {
+    "name": "checker-cases",
+    "args": [
+      "fixtures/report/checker-cases.json"
+    ],
+    "exit": 1,
+    "stdout": "checker-cases.txt"
+  },
+  {
+    "name": "text-fields",
+    "args": [
+      "fixtures/report/text-fields.json"
+    ],
+    "exit": 1,
+    "stdout": "text-fields.txt"
+  },
+  {
+    "name": "odd-text",
+    "args": [
+      "fixtures/report/odd-text.json"
+    ],
+    "exit": 1,
+    "stdout": "odd-text.txt"
+  },
+  {
+    "name": "no-argument",
+    "args": [],
+    "exit": 2,
+    "stderr": "Cara pakai: python -m answer_check.report ANSWERS\n"
+  },
+  {
+    "name": "two-arguments",
+    "args": [
+      "examples/answers.json",
+      "examples/answers.json"
+    ],
+    "exit": 2,
+    "stderr": "Cara pakai: python -m answer_check.report ANSWERS\n"
+  },
+  {
+    "name": "missing-file",
+    "args": [
+      "fixtures/report/missing-file.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban tidak bisa dibuka: fixtures/report/missing-file.json\n"
+  },
+  {
+    "name": "folder",
+    "args": [
+      "fixtures/report"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban tidak bisa dibuka: fixtures/report\n"
+  },
+  {
+    "name": "broken",
+    "args": [
+      "fixtures/report/broken.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban bukan JSON yang sah: fixtures/report/broken.json\n"
+  },
+  {
+    "name": "not-utf-8",
+    "args": [
+      "fixtures/report/not-utf-8.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban bukan JSON yang sah: fixtures/report/not-utf-8.json\n"
+  },
+  {
+    "name": "empty-file",
+    "args": [
+      "fixtures/report/empty-file.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban bukan JSON yang sah: fixtures/report/empty-file.json\n"
+  },
+  {
+    "name": "deep",
+    "args": [
+      "fixtures/report/deep.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban bukan JSON yang sah: fixtures/report/deep.json\n"
+  },
+  {
+    "name": "long-number",
+    "args": [
+      "fixtures/report/long-number.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban bukan JSON yang sah: fixtures/report/long-number.json\n"
+  },
+  {
+    "name": "object",
+    "args": [
+      "fixtures/report/object.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban harus berisi daftar jawaban yang tidak kosong.\n"
+  },
+  {
+    "name": "empty-list",
+    "args": [
+      "fixtures/report/empty-list.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban harus berisi daftar jawaban yang tidak kosong.\n"
+  },
+  {
+    "name": "item-not-object",
+    "args": [
+      "fixtures/report/item-not-object.json"
+    ],
+    "exit": 2,
+    "stderr": "Jawaban nomor 2 harus berisi question_id dan record saja.\n"
+  },
+  {
+    "name": "no-record",
+    "args": [
+      "fixtures/report/no-record.json"
+    ],
+    "exit": 2,
+    "stderr": "Jawaban nomor 1 harus berisi question_id dan record saja.\n"
+  },
+  {
+    "name": "extra-field",
+    "args": [
+      "fixtures/report/extra-field.json"
+    ],
+    "exit": 2,
+    "stderr": "Jawaban nomor 1 harus berisi question_id dan record saja.\n"
+  },
+  {
+    "name": "id-not-text",
+    "args": [
+      "fixtures/report/id-not-text.json"
+    ],
+    "exit": 2,
+    "stderr": "Jawaban nomor 1 harus berisi question_id dan record saja.\n"
+  },
+  {
+    "name": "unknown-id",
+    "args": [
+      "fixtures/report/unknown-id.json"
+    ],
+    "exit": 2,
+    "stderr": "Jawaban nomor 2 memakai question_id yang tidak dikenal: \"Q9\\n\"\n"
+  },
+  {
+    "name": "first-problem",
+    "args": [
+      "fixtures/report/first-problem.json"
+    ],
+    "exit": 2,
+    "stderr": "Jawaban nomor 1 memakai question_id yang tidak dikenal: \"q3\"\n"
+  }
+]

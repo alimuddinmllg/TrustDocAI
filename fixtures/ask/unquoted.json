@@ -1,0 +1,709 @@
+[
+  {
+    "name": "elsewhere and nowhere",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Datanya HASOC dan OLID dari tahun 2021x, 2020.",
+    "quote": "Tim memakai data",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Datanya HASOC dan OLID dari tahun 2021x, 2020.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: HASOC. Tidak ditemukan di dokumen: OLID, 2021x, 2020."
+  },
+  {
+    "name": "only elsewhere",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Rapat itu di Ruang B7.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Rapat itu di Ruang B7.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: Ruang, B7."
+  },
+  {
+    "name": "only nowhere",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Sewa untuk Melati selama 3 bulan.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Sewa untuk Melati selama 3 bulan.\" Tidak ditemukan di dokumen: Melati, 3."
+  },
+  {
+    "name": "nothing missing",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Biaya sewa adalah Rp 1.000.000 per bulan.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "no name and no number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "biaya sewa per bulan",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "order of the answer",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Untuk 99, B7, OLID, HASOC, 12 dan Aster.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Untuk 99, B7, OLID, HASOC, 12 dan Aster.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: B7, HASOC, 12. Tidak ditemukan di dokumen: 99, OLID, Aster."
+  },
+  {
+    "name": "repeated words",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Data HASOC, Hasoc dan hasoc, juga OLID, OLID dan 7x 7X.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Data HASOC, Hasoc dan hasoc, juga OLID, OLID dan 7x 7X.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: HASOC. Tidak ditemukan di dokumen: OLID, 7x."
+  },
+  {
+    "name": "upper and lower case",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Sewa per BULAN dan data hASOC.",
+    "quote": "Biaya sewa per bulan. data hasoc",
+    "expected": ""
+  },
+  {
+    "name": "first words of sentences",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Harganya tetap. Pembayaran bulanan! Apakah murah? Mungkin.\nSetelah itu \"selesai.\" Kemudian (baru) lanjut.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "first word missed, later seen",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Aster datang. Lalu Aster pulang.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Lalu Aster pulang.\" Tidak ditemukan di dokumen: Aster."
+  },
+  {
+    "name": "first word in capitals",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "OLID dipakai. HASOC juga. iPhone tidak.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"OLID dipakai.\" Tidak ditemukan di dokumen: OLID.\n- \"HASOC juga.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: HASOC.\n- \"iPhone tidak.\" Tidak ditemukan di dokumen: iPhone."
+  },
+  {
+    "name": "first word with a digit",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "C9 kosong. 2019 juga.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"C9 kosong.\" Tidak ditemukan di dokumen: C9.\n- \"2019 juga.\" Tidak ditemukan di dokumen: 2019."
+  },
+  {
+    "name": "colon and comma begin nothing",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Penulisnya: Aster, Dahlia (Melur) \"Seroja\".",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Penulisnya: Aster, Dahlia (Melur) \"Seroja\".\" Tidak ditemukan di dokumen: Aster, Dahlia, Melur, Seroja."
+  },
+  {
+    "name": "full stop without a space",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "gelarnya S.H dan situs contoh.Mawar",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"gelarnya S.H dan situs contoh.Mawar\" Tidak ditemukan di dokumen: S, H, Mawar."
+  },
+  {
+    "name": "line end begins a sentence",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "daftar\nAster\n- Dahlia, Melur",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"- Dahlia, Melur\" Tidak ditemukan di dokumen: Melur."
+  },
+  {
+    "name": "money without a space",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Biayanya Rp1.000.000.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "money with a space",
+    "document": "Harga Rp1.000.000 saja.",
+    "answer": "Biayanya Rp 1.000.000,-",
+    "quote": "Harga Rp1.000.000",
+    "expected": ""
+  },
+  {
+    "name": "other amount",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Biayanya Rp1.500.000 atau Rp 1.000.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Biayanya Rp1.500.000 atau Rp 1.000.\" Tidak ditemukan di dokumen: Rp1.500.000, 1.000."
+  },
+  {
+    "name": "date in the quote",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Pada 12-05-2021, jadi tahun 2021.",
+    "quote": "Rapat pada 12/05/2021",
+    "expected": ""
+  },
+  {
+    "name": "other date",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Pada 13/05/2021 atau 5 Mei 2021.",
+    "quote": "Rapat pada 12/05/2021",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Pada 13/05/2021 atau 5 Mei 2021.\" Tidak ditemukan di dokumen: 13, 5, Mei."
+  },
+  {
+    "name": "whole numbers only",
+    "document": "Ada 140 kursi dan 1.000 meja, 2.5 meter.",
+    "answer": "jumlahnya 40, 1, 000, 2,5 dan 2.5 serta 140",
+    "quote": "Ada 140 kursi dan 1.000 meja, 2.5 meter.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"jumlahnya 40, 1, 000, 2,5 dan 2.5 serta 140\" Tidak ditemukan di dokumen: 40, 1, 000, 2,5."
+  },
+  {
+    "name": "whole names only",
+    "document": "Anak itu bernama Budiman.",
+    "answer": "namanya Ana Budi, bukan Budiman",
+    "quote": "Anak itu bernama Budiman.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"namanya Ana Budi, bukan Budiman\" Tidak ditemukan di dokumen: Ana, Budi."
+  },
+  {
+    "name": "letters and digits",
+    "document": "ruang b 7, 5 kg dan 7 c",
+    "answer": "di B7, 5kg, C7, B70, 5 KG",
+    "quote": "ruang b 7, 5 kg dan 7 c",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"di B7, 5kg, C7, B70, 5 KG\" Tidak ditemukan di dokumen: C7, B70."
+  },
+  {
+    "name": "signs end a word",
+    "document": "wabah covid 19 dan ma\u2019ruf amin",
+    "answer": "soal COVID-19, Ma'ruf, NAMA_FILE",
+    "quote": "wabah covid 19 dan ma\u2019ruf amin",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"soal COVID-19, Ma'ruf, NAMA_FILE\" Tidak ditemukan di dokumen: NAMA, FILE."
+  },
+  {
+    "name": "full stop after a number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "mulai 2020. Selesai 2022, 2023.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"mulai 2020.\" Tidak ditemukan di dokumen: 2020.\n- \"Selesai 2022, 2023.\" Tidak ditemukan di dokumen: 2022, 2023."
+  },
+  {
+    "name": "two signs between digits",
+    "document": "a",
+    "answer": "antara 1..2 dan 3,,4",
+    "quote": "a",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"antara 1..2 dan 3,,4\" Tidak ditemukan di dokumen: 1, 2, 3, 4."
+  },
+  {
+    "name": "other letters",
+    "document": "\u00e9cole \u041c\u043e\u0441\u043a\u0432\u0430",
+    "answer": "di \u00c9COLE, \u041c\u041e\u0421\u041a\u0412\u0410, \u00d6zil",
+    "quote": "\u00e9cole \u041c\u043e\u0441\u043a\u0432\u0430",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"di \u00c9COLE, \u041c\u041e\u0421\u041a\u0412\u0410, \u00d6zil\" Tidak ditemukan di dokumen: \u00d6zil."
+  },
+  {
+    "name": "looks like HTML",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "<b>tebal</b> <img src=x onerror=alert(1)> <Script>",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"<b>tebal</b> <img src=x onerror=alert(1)> <Script>\" Tidak ditemukan di dokumen: 1, Script."
+  },
+  {
+    "name": "signs of patterns",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "nilai (A+B)* [C9]? \\D $5",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"nilai (A+B)* [C9]?\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: B. Tidak ditemukan di dokumen: A, C9.\n- \"\\D $5\" Tidak ditemukan di dokumen: 5."
+  },
+  {
+    "name": "in the document over a line end",
+    "document": "kode\nB\n7 dan data",
+    "answer": "di B7",
+    "quote": "data",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"di B7\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: B7."
+  },
+  {
+    "name": "raised digit after a name in the quote",
+    "document": "Data HASOC\u00b9 dipakai.",
+    "answer": "Datanya HASOC",
+    "quote": "Data HASOC\u00b9 dipakai.",
+    "expected": ""
+  },
+  {
+    "name": "raised digit in the answer",
+    "document": "Data HASOC dipakai.",
+    "answer": "Datanya HASOC\u00b2, OLID\u00b3",
+    "quote": "Data HASOC",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Datanya HASOC\u00b2, OLID\u00b3\" Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "raised digit in the document",
+    "document": "Data HASOC\u00b9 dan 5\u00bd liter.",
+    "answer": "Datanya HASOC, 5 dan 6\u00bd",
+    "quote": "Data",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Datanya HASOC, 5 dan 6\u00bd\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: HASOC, 5. Tidak ditemukan di dokumen: 6."
+  },
+  {
+    "name": "circled and Roman signs",
+    "document": "Bab \u2167 dan \u2460",
+    "answer": "di \u2167, \u2460, \u00b2 dan A\u2160B",
+    "quote": "Bab",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"di \u2167, \u2460, \u00b2 dan A\u2160B\" Tidak ditemukan di dokumen: A, B."
+  },
+  {
+    "name": "raised digit begins no sentence",
+    "document": "x",
+    "answer": "kata.\u00b9Aster",
+    "quote": "x",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"kata.\u00b9Aster\" Tidak ditemukan di dokumen: Aster."
+  },
+  {
+    "name": "Chinese digits are letters",
+    "document": "\u4e00\u4e8c",
+    "answer": "di A\u4e00 dan B\u4e8c",
+    "quote": "\u4e00",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"di A\u4e00 dan B\u4e8c\" Tidak ditemukan di dokumen: A\u4e00, B\u4e8c."
+  },
+  {
+    "name": "case after the pieces",
+    "document": "Kota \u0130zmir",
+    "answer": "kode I dan \u0130zmir",
+    "quote": "Kota",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"kode I dan \u0130zmir\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: \u0130zmir. Tidak ditemukan di dokumen: I."
+  },
+  {
+    "name": "no words at all",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "?! ...",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "list numbers with a full stop",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Hasilnya:\n1. Kota Melati\n2. Biaya 3 juta\n10. Selesai",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Kota Melati\" Tidak ditemukan di dokumen: Melati.\n- \"Biaya 3 juta\" Tidak ditemukan di dokumen: 3.\n- \"10.\" Tidak ditemukan di dokumen: 10."
+  },
+  {
+    "name": "list numbers with a bracket",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1) Kota Melati\n 2)\tAster dan Dahlia\r\n99) Selesai",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Kota Melati\" Tidak ditemukan di dokumen: Melati.\n- \"Aster dan Dahlia\" Tidak ditemukan di dokumen: Dahlia.\n- \"99) Selesai\" Tidak ditemukan di dokumen: 99, Selesai."
+  },
+  {
+    "name": "only list numbers",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Hasilnya:\n1. sewa\n2. bulan\n3) biaya",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "first word after a list number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1) Melati\n2) HASOC\n3. Aster",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"HASOC\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: HASOC."
+  },
+  {
+    "name": "list number of the answer also used in the text",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa\n2. ada 2 kota dan 1 desa",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada 2 kota dan 1 desa\" Tidak ditemukan di dokumen: 2, 1."
+  },
+  {
+    "name": "real numbers at the start of a line",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "2019. Mulai\n1.500 kursi\n15 kota\n6, 8\n123) lima\n9.Akhir",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"2019.\" Tidak ditemukan di dokumen: 2019.\n- \"1.500 kursi\" Tidak ditemukan di dokumen: 1.500.\n- \"15 kota\" Tidak ditemukan di dokumen: 15.\n- \"6, 8\" Tidak ditemukan di dokumen: 6, 8.\n- \"123) lima\" Tidak ditemukan di dokumen: 123.\nMasih ada 1 kalimat lain yang perlu dicek."
+  },
+  {
+    "name": "number at the end is no list number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "jumlahnya\n40.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"40.\" Tidak ditemukan di dokumen: 40."
+  },
+  {
+    "name": "number in the middle is no list number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada\t2. Lalu 3) selesai",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada 2.\" Tidak ditemukan di dokumen: 2.\n- \"Lalu 3) selesai\" Tidak ditemukan di dokumen: 3."
+  },
+  {
+    "name": "two list numbers side by side",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. 2. sewa",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "a word in two sentences",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Data OLID dan olid dipakai. Lalu OLID dan HASOC. Juga Olid.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Data OLID dan olid dipakai.\" Tidak ditemukan di dokumen: OLID.\n- \"Lalu OLID dan HASOC.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: HASOC. Tidak ditemukan di dokumen: OLID.\n- \"Juga Olid.\" Tidak ditemukan di dokumen: Olid."
+  },
+  {
+    "name": "sentences without a finding are left out",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Biaya sewa tetap. Untuk Melati. Per bulan.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Untuk Melati.\" Tidak ditemukan di dokumen: Melati."
+  },
+  {
+    "name": "five sentences",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada 11. ada 12! ada 13? ada 14.\nada 15",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada 11.\" Tidak ditemukan di dokumen: 11.\n- \"ada 12!\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: 12.\n- \"ada 13?\" Tidak ditemukan di dokumen: 13.\n- \"ada 14.\" Tidak ditemukan di dokumen: 14.\n- \"ada 15\" Tidak ditemukan di dokumen: 15."
+  },
+  {
+    "name": "seven sentences",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada 21. ada 22. ada 23. sewa. ada 24. ada 25. ada 26. ada 27.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada 21.\" Tidak ditemukan di dokumen: 21.\n- \"ada 22.\" Tidak ditemukan di dokumen: 22.\n- \"ada 23.\" Tidak ditemukan di dokumen: 23.\n- \"ada 24.\" Tidak ditemukan di dokumen: 24.\n- \"ada 25.\" Tidak ditemukan di dokumen: 25.\nMasih ada 2 kalimat lain yang perlu dicek."
+  },
+  {
+    "name": "sentence of 200 characters",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada OLID xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada OLID xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "sentence of 201 characters",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada OLID xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada OLID xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u2026\" Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "word behind the cut",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx OLID, HASOC",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u2026\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: HASOC. Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "white space becomes one space",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "  ada \t OLID\u00a0 dan\u2028Melati  ",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada OLID dan Melati\" Tidak ditemukan di dokumen: OLID, Melati."
+  },
+  {
+    "name": "length after the white space",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada OLID                                                                                                                                                                                                                                                                                                            x",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada OLID x\" Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "quotation marks and brackets",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Kota itu \"OLID.\" (Kota Melati) kecil.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Kota itu \"OLID.\"\" Tidak ditemukan di dokumen: OLID.\n- \"(Kota Melati) kecil.\" Tidak ditemukan di dokumen: Melati."
+  },
+  {
+    "name": "signs before the first word",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "--- !\n\"Kota Melati\"",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"\"Kota Melati\"\" Tidak ditemukan di dokumen: Melati."
+  },
+  {
+    "name": "signs between two lines",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada 5 %\n\n---\n< 6 kota",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada 5 %\" Tidak ditemukan di dokumen: 5.\n- \"--- < 6 kota\" Tidak ditemukan di dokumen: 6."
+  },
+  {
+    "name": "white space before the sign",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "ada 5 % . Lalu 6 !",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada 5 % .\" Tidak ditemukan di dokumen: 5.\n- \"Lalu 6 !\" Tidak ditemukan di dokumen: 6."
+  },
+  {
+    "name": "title cuts a sentence",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "menurut Dr. Ana Melati benar.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"menurut Dr.\" Tidak ditemukan di dokumen: Dr.\n- \"Ana Melati benar.\" Tidak ditemukan di dokumen: Melati."
+  },
+  {
+    "name": "HTML in a sentence",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. <img src=x onerror=alert(5)>\n2. </p><b>OLID</b>",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"<img src=x onerror=alert(5)>\" Tidak ditemukan di dokumen: 5.\n- \"</p><b>OLID</b>\" Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "example of the plan",
+    "document": "Rata-rata 15 kota dan sewa.",
+    "answer": "Ringkasan:\n1. Biayanya sewa.\n2. Studi lain memakai rata-rata 15 kota.\n3. Biayanya 2 juta menurut OLID 2021.",
+    "quote": "sewa",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Studi lain memakai rata-rata 15 kota.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: 15.\n- \"Biayanya 2 juta menurut OLID 2021.\" Tidak ditemukan di dokumen: 2, OLID, 2021."
+  },
+  {
+    "name": "trial of ENG-042, translated summary",
+    "document": "Aturan fiktif lomba cerdas cermat Kenanga.\nSetiap tim terdiri dari tiga orang. Biaya pendaftaran 75 kredit per tim.\nBabak penyisihan berlangsung di Aula Melati pada 3 Juni 2024. Babak final berlangsung di Gedung Seroja pada 17 Juni 2024.\nJuara pertama mendapat 900 kredit, juara kedua 600 kredit dan juara ketiga 300 kredit. Hadiah dibayar oleh Yayasan Dahlia.",
+    "answer": "1. Each team consists of three people.\n2. The registration fee is 75 credits per team.\n3. The preliminary round is held in the Melati Hall on 3 June 2024.\n4. The final round is held in the Seroja Building on 17 June 2024.\n5. Prizes: first place receives 900 credits, second place 600 credits, and third place 300 credits.\n6. The prizes are paid by the Dahlia Foundation.",
+    "quote": "Aturan fiktif lomba cerdas cermat Kenanga.\nSetiap tim terdiri dari tiga orang. Biaya pendaftaran 75 kredit per tim.\nBabak penyisihan berlangsung di Aula Melati pada 3 Juni 2024. Babak final berlangsung di Gedung Seroja pada 17 Juni 2024.\nJuara pertama mendapat 900 kredit, juara kedua 600 kredit dan juara ketiga 300 kredit. Hadiah dibayar oleh Yayasan Dahlia.",
+    "expected": ""
+  },
+  {
+    "name": "trial of ENG-042, list on one line",
+    "document": "Laporan fiktif lomba deteksi ujaran kasar.\nTim Kenanga memakai data HASOC dan data Melati.\nModel terbaik mencapai nilai 0,82 pada data uji.\nBiaya kegiatan Rp 1.000.000 dibayar oleh Yayasan Seroja pada 12 Mei 2021.",
+    "answer": "1. Data yang dipakai: data HASOC dan data Melati. 2. Nilai terbaik model: 0,82 pada data uji. 3. Sponsor: Yayasan Seroja.",
+    "quote": "Tim Kenanga memakai data HASOC dan data Melati. Model terbaik mencapai nilai 0,82 pada data uji. Biaya kegiatan Rp 1.000.000 dibayar oleh Yayasan Seroja pada 12 Mei 2021.",
+    "expected": ""
+  },
+  {
+    "name": "list on one line",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Isinya: 1. Kota Melati 2. Biaya 3 juta 3) Selesai",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Kota Melati\" Tidak ditemukan di dokumen: Melati.\n- \"Biaya 3 juta\" Tidak ditemukan di dokumen: 3."
+  },
+  {
+    "name": "word after a list number on one line",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "data 1. Melati 2. Aster 3. OLID",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"OLID\" Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "one number with a full stop",
+    "document": "Ada 40 peserta. Peserta datang dari kota.",
+    "answer": "25. Peserta datang dari kota.",
+    "quote": "Peserta datang dari kota.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"25.\" Tidak ditemukan di dokumen: 25."
+  },
+  {
+    "name": "one number alone on a line",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "Jumlahnya:\n25.\nSelesai",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"25.\" Tidak ditemukan di dokumen: 25."
+  },
+  {
+    "name": "list of one number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. Kota Melati",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"1.\" Tidak ditemukan di dokumen: 1.\n- \"Kota Melati\" Tidak ditemukan di dokumen: Melati."
+  },
+  {
+    "name": "two lists",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa\n2. bulan\nLalu:\n1) biaya 2) rapat 3) sewa",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "list that skips a number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa\n3. bulan",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"1.\" Tidak ditemukan di dokumen: 1.\n- \"3.\" Tidak ditemukan di dokumen: 3."
+  },
+  {
+    "name": "list that goes on after a gap",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa\n2. bulan\n4. biaya\n3. rapat",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"4.\" Tidak ditemukan di dokumen: 4."
+  },
+  {
+    "name": "list that begins at two",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "2. sewa\n3. bulan",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"2.\" Tidak ditemukan di dokumen: 2.\n- \"3.\" Tidak ditemukan di dokumen: 3."
+  },
+  {
+    "name": "real numbers inside a list",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. ada 25. Lalu\n2. sewa 40. Per\n3. bulan",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"ada 25.\" Tidak ditemukan di dokumen: 25.\n- \"sewa 40.\" Tidak ditemukan di dokumen: 40."
+  },
+  {
+    "name": "list that begins again",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa 1. bulan 2. biaya",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"1.\" Tidak ditemukan di dokumen: 1."
+  },
+  {
+    "name": "second list of one number",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa 2. bulan 1. biaya",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"bulan 1.\" Tidak ditemukan di dokumen: 1."
+  },
+  {
+    "name": "list inside a list",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa\n 1) bulan\n 2) biaya\n2. rapat",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"1.\" Tidak ditemukan di dokumen: 1.\n- \"2.\" Tidak ditemukan di dokumen: 2."
+  },
+  {
+    "name": "list number after a bracket",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "(1. sewa (2. bulan",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"(1.\" Tidak ditemukan di dokumen: 1.\n- \"sewa (2.\" Tidak ditemukan di dokumen: 2."
+  },
+  {
+    "name": "last number has nothing after it",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "1. sewa\n2.",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"1.\" Tidak ditemukan di dokumen: 1.\n- \"2.\" Tidak ditemukan di dokumen: 2."
+  },
+  {
+    "name": "list numbers with a zero",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "01. sewa\n02. bulan",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "tables look like a list",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "lihat tabel 1. Lalu tabel 2. Selesai",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "list with white space of other kinds",
+    "document": "Tim memakai data HASOC dan data Kenanga.\nBiaya sewa Rp 1.000.000 per bulan. Rapat pada 12/05/2021 di Ruang B7.",
+    "answer": "\u00a01.\u2028sewa\t2)\tbulan\r\n3.\r\nbiaya",
+    "quote": "Biaya sewa Rp 1.000.000 per bulan.",
+    "expected": ""
+  },
+  {
+    "name": "English answer, Indonesian document",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "The fee of 75 credits is paid by the Rose Foundation and the HASOC team in F1, 2021.",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"The fee of 75 credits is paid by the Rose Foundation and the HASOC team in F1, 2021.\" Tidak ditemukan di dokumen: HASOC, F1, 2021."
+  },
+  {
+    "name": "English answer, English document",
+    "document": "The contest is open to students from the city. The fee of 75 credits is paid by the Dahlia Foundation.",
+    "answer": "The fee of 75 credits is paid by the Rose Foundation and the HASOC team in F1, 2021.",
+    "quote": "The fee of 75 credits",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"The fee of 75 credits is paid by the Rose Foundation and the HASOC team in F1, 2021.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: Foundation. Tidak ditemukan di dokumen: Rose, HASOC, F1, 2021."
+  },
+  {
+    "name": "Indonesian answer, English document",
+    "document": "The contest is open to students from the city. The fee of 75 credits is paid by the Dahlia Foundation.",
+    "answer": "Biaya 75 kredit dibayar oleh Yayasan Mawar untuk siswa dari tim OLID.",
+    "quote": "The fee of 75 credits",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Biaya 75 kredit dibayar oleh Yayasan Mawar untuk siswa dari tim OLID.\" Tidak ditemukan di dokumen: OLID."
+  },
+  {
+    "name": "Indonesian answer, Indonesian document",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "Biaya 75 kredit dibayar oleh Yayasan Mawar untuk siswa dari tim OLID.",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Biaya 75 kredit dibayar oleh Yayasan Mawar untuk siswa dari tim OLID.\" Tidak ada di kutipan, tetapi ada di bagian lain dokumen: Yayasan. Tidak ditemukan di dokumen: Mawar, OLID."
+  },
+  {
+    "name": "language of the answer unclear",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "Paid by the Rose Foundation",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Paid by the Rose Foundation\" Tidak ditemukan di dokumen: Rose, Foundation."
+  },
+  {
+    "name": "language of the answer just clear",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "Paid by the Rose Foundation of Java",
+    "quote": "Biaya 75 kredit",
+    "expected": ""
+  },
+  {
+    "name": "language of the document unclear",
+    "document": "Biaya 75 kredit dari Yayasan Dahlia di kota",
+    "answer": "Paid by the Rose Foundation of Java",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Paid by the Rose Foundation of Java\" Tidak ditemukan di dokumen: Rose, Foundation, Java."
+  },
+  {
+    "name": "language of the document just clear",
+    "document": "Biaya 75 kredit dari Yayasan Dahlia di kota ini",
+    "answer": "Paid by the Rose Foundation of Java",
+    "quote": "Biaya 75 kredit",
+    "expected": ""
+  },
+  {
+    "name": "document in a third language",
+    "document": "Der Verein zahlt die Miete.",
+    "answer": "Paid by the Rose Foundation of Java",
+    "quote": "Der Verein",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Paid by the Rose Foundation of Java\" Tidak ditemukan di dokumen: Rose, Foundation, Java."
+  },
+  {
+    "name": "answer less than twice as English",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "the fee by the yang dan Rose",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"the fee by the yang dan Rose\" Tidak ditemukan di dokumen: Rose."
+  },
+  {
+    "name": "answer just twice as English",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "the fee of the city by yang dan Rose",
+    "quote": "Biaya 75 kredit",
+    "expected": ""
+  },
+  {
+    "name": "document less than twice as Indonesian",
+    "document": "kota yang dan di the of",
+    "answer": "Paid by the Rose Foundation of Java",
+    "quote": "kota",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"Paid by the Rose Foundation of Java\" Tidak ditemukan di dokumen: Rose, Foundation, Java."
+  },
+  {
+    "name": "document just twice as Indonesian",
+    "document": "kota yang dan di ke the of",
+    "answer": "Paid by the Rose Foundation of Java",
+    "quote": "kota",
+    "expected": ""
+  },
+  {
+    "name": "small words over sentences and in capitals",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "The Fee. Of Rose.\nBy Java",
+    "quote": "Biaya 75 kredit",
+    "expected": ""
+  },
+  {
+    "name": "small words are whole pieces",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "theof bythe other Rose these",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"theof bythe other Rose these\" Tidak ditemukan di dokumen: Rose."
+  },
+  {
+    "name": "names with inner capitals, languages differ",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "The S.H of the iPhone by McD and Dahlia",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"The S.H of the iPhone by McD and Dahlia\" Tidak ditemukan di dokumen: iPhone, McD."
+  },
+  {
+    "name": "decimal sign of the other language",
+    "document": "Nilai 0,82 yang dan di kota",
+    "answer": "The value of the model by F1 is 0.82",
+    "quote": "kota",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"The value of the model by F1 is 0.82\" Tidak ditemukan di dokumen: F1, 0.82."
+  },
+  {
+    "name": "list and languages together",
+    "document": "Aturan lomba untuk siswa dari kota. Biaya 75 kredit dibayar oleh Yayasan Dahlia pada 3 Juni 2024 di Aula Melati.",
+    "answer": "The list of the fees by team: 1. Rose 75 2. HASOC 80 credits",
+    "quote": "Biaya 75 kredit",
+    "expected": "Kalimat ini dari jawaban, bukan dari dokumen. Cek di dokumen, karena tidak semua isinya ada di kutipan:\n- \"HASOC 80 credits\" Tidak ditemukan di dokumen: HASOC, 80."
+  }
+]

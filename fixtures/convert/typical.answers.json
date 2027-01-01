@@ -1,0 +1,61 @@
+[
+  {
+    "question_id": "Q1",
+    "record": {
+      "case_id": "A1",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "question_id": "Q2",
+    "record": {
+      "case_id": "A2",
+      "abstain": false,
+      "value": "15 credits",
+      "source_id": "D1",
+      "start": 172,
+      "end": 225,
+      "quote": "3. The late fee is 15 credits for each week of delay."
+    }
+  },
+  {
+    "question_id": "Q3",
+    "record": {
+      "case_id": "A3",
+      "abstain": true
+    }
+  },
+  {
+    "question_id": "Q4",
+    "record": {
+      "case_id": "A4",
+      "abstain": false,
+      "value": "14 days",
+      "source_id": "D2",
+      "start": 52,
+      "end": 82,
+      "quote": "A standard loan lasts 14 days."
+    }
+  },
+  {
+    "question_id": "Q5",
+    "record": {
+      "case_id": "A5",
+      "abstain": false,
+      "value": "Room B7",
+      "source_id": "D2",
+      "start": 260,
+      "end": 284,
+      "quote": "Return items to Room B7."
+    }
+  },
+  {
+    "question_id": "Q6",
+    "record": "The charge is not stated."
+  }
+]

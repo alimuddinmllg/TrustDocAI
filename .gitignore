@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Local provider and training artifacts
+*.safetensors
+*.gguf
+*.basalt
+*.adapter
+*.checkpoint
+
+# Generated and transient files
+*.log
+*.tmp
+/trustdoc-run.lock
+
+# Unapproved research corpora and Day 1 assets
+/cuad-main/
+/cuad-main.zip
+/TrustDocAI_Day1/
+/TrustDocAI_Day1.zip

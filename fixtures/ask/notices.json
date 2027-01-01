@@ -1,0 +1,262 @@
+[
+ {
+  "name": "nothing",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "one symbol",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "symbols in one run",
+  "body": "<w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:t>x</w:t><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (2). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "old form tick box",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:checkBox><w:sizeAuto/><w:default w:val=\"0\"/></w:checkBox></w:ffData></w:fldChar></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "symbols and tick boxes together",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:checkBox><w:sizeAuto/><w:default w:val=\"0\"/></w:checkBox></w:ffData></w:fldChar></w:r><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:checkBox><w:sizeAuto/><w:default w:val=\"0\"/></w:checkBox></w:ffData></w:fldChar></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (3). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "formula in a line",
+  "body": "<w:p><w:r><w:t>x</w:t></w:r><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: rumus (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "formulas in their own paragraph",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><m:oMathPara><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></m:oMathPara></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: rumus (2). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "endnotes",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:endnoteReference w:id=\"2\"/></w:r><w:r><w:endnoteReference w:id=\"2\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: catatan akhir (2). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "all three",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:checkBox><w:sizeAuto/><w:default w:val=\"0\"/></w:checkBox></w:ffData></w:fldChar></w:r><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p><w:p><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></w:p><w:p><w:r><w:endnoteReference w:id=\"2\"/></w:r><w:r><w:endnoteReference w:id=\"2\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (3), rumus (1), catatan akhir (2). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "order does not follow the file",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:endnoteReference w:id=\"2\"/></w:r></w:p><w:p><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), rumus (1), catatan akhir (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "two of three",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:endnoteReference w:id=\"2\"/></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), catatan akhir (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "twelve",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (12). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "in a table",
+  "body": "<w:tbl><w:tr><w:tc><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), rumus (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "upper case name",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "file": "A.B.DOCX",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "strict namespaces",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath><w:r><w:endnoteReference w:id=\"2\"/></w:r></w:p>",
+  "strict": true,
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), rumus (1), catatan akhir (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "deleted text",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:del><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><w:r><w:endnoteReference w:id=\"2\"/></w:r><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></w:del></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "moved away",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:moveFrom><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:moveFrom></w:p><w:p><w:moveTo><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:moveTo></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "after deleted text",
+  "body": "<w:p><w:del><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><w:x><w:y/></w:x></w:del><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><w:r><w:t>x</w:t></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "text box",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:txbxContent><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></w:p></w:txbxContent></w:r></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "fallback",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><mc:AlternateContent xmlns:mc=\"urn:mc\"><mc:Choice><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></mc:Choice><mc:Fallback><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></mc:Fallback></mc:AlternateContent></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "paragraph properties",
+  "body": "<w:p><w:pPr><w:rPr><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:rPr></w:pPr><w:r><w:t>x</w:t></w:r></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "symbol in a formula",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><m:oMath><m:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/><m:t>x</m:t></m:r></m:oMath></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: rumus (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "symbol after a formula",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><m:oMath><m:r><m:t>x</m:t></m:r></m:oMath><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), rumus (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "deleted text in a formula",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><m:oMath><w:del><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:del></m:oMath><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), rumus (2). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "modern tick box",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:sdt><w:sdtPr><w14:checkbox xmlns:w14=\"urn:w14\"><w14:checked w14:val=\"0\"/></w14:checkbox></w:sdtPr><w:sdtContent><w:r><w:t>\u2610 setuju</w:t></w:r></w:sdtContent></w:sdt></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "other namespaces",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><sym xmlns=\"urn:x\"/><oMath xmlns=\"urn:x\"/><w:oMath/><m:sym/><endnoteReference xmlns=\"urn:x\"/></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "no namespace",
+  "body": "<w:p><w:r><w:t>x</w:t></w:r><sym/><oMath/></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "other names",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:symbol/><w:checkbox/><w:endnoteRef/><w:footnoteReference w:id=\"1\"/></w:r><m:oMathPara/></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "words are not elements",
+  "body": "<w:p><w:r><w:t>w:sym rumus &lt;w:sym/&gt;</w:t></w:r><!-- <w:sym/> --></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "text file",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "file": "a.txt",
+  "notice": ""
+ },
+ {
+  "name": "other kind",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:sym w:font=\"Wingdings\" w:char=\"F0FE\"/></w:r></w:p>",
+  "file": "a.docx.pdf",
+  "notice": ""
+ },
+ {
+  "name": "old form drop-down list",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: daftar pilihan formulir lama (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "two drop-down lists in one paragraph",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: daftar pilihan formulir lama (2). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "drop-down list beside a tick box",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:checkBox><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:checkBox></w:ffData></w:fldChar></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), daftar pilihan formulir lama (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "inserted document",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "inserted document with properties",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"><w:altChunkPr><w:matchSrc/></w:altChunkPr></w:altChunk><w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "part of a master document",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "both sorts of inserted documents",
+  "body": "<w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/><w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/></w:p><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: dokumen sisipan (3). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "all five",
+  "body": "<w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/><w:p><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/></w:p><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p><w:p><w:r><w:endnoteReference w:id=\"2\"/></w:r></w:p><w:p><m:oMath><m:r><m:t>a+b</m:t></m:r></m:oMath></w:p><w:p><w:r><w:sym/></w:r></w:p><w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: simbol atau kotak centang (1), rumus (1), catatan akhir (1), daftar pilihan formulir lama (1), dokumen sisipan (2). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "only the two new kinds",
+  "body": "<w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p><w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: daftar pilihan formulir lama (1), dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "new kinds in a table",
+  "body": "<w:tbl><w:tr><w:tc><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: daftar pilihan formulir lama (1), dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "new kinds in a content control",
+  "body": "<w:sdt><w:sdtContent><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p></w:sdtContent></w:sdt><w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: daftar pilihan formulir lama (1), dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "new kinds in deleted text",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:del><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/></w:del></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "new kinds in a text box",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:txbxContent><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p></w:txbxContent></w:r></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "new kinds in a fallback",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><mc:AlternateContent xmlns:mc=\"urn:mc\"><mc:Choice><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/></mc:Choice><mc:Fallback><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></mc:Fallback></mc:AlternateContent></w:r></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "new kinds in a formula",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><m:oMath><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/></m:oMath></w:p>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: rumus (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "new kinds after deleted text",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:del><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:del><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/>",
+  "notice": "Ada bagian yang tidak terbaca di file ini: daftar pilihan formulir lama (1), dokumen sisipan (1). Periksa bagian itu langsung di Word."
+ },
+ {
+  "name": "modern drop-down list",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:sdt><w:sdtPr><w:dropDownList><w:listItem w:value=\"1\"/></w:dropDownList></w:sdtPr><w:sdtContent><w:r><w:t>Setuju</w:t></w:r></w:sdtContent></w:sdt></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "new names in other namespaces",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><ddList xmlns=\"urn:x\"/><altChunk xmlns=\"urn:x\"/><subDoc xmlns=\"urn:x\"/><m:ddList/><m:altChunk/><ddList/><subDoc/></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "names that only look like the new ones",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:ddlist/><w:altchunk/><w:subdoc/><w:altChunkPr/><w:comboBox/><w:listEntry/></w:p>",
+  "notice": ""
+ },
+ {
+  "name": "new kinds in strict namespaces",
+  "body": "<w:p><w:r><w:t>Sewa 40 kredit</w:t></w:r></w:p><w:p><w:r><w:fldChar w:fldCharType=\"begin\"><w:ffData><w:name w:val=\"a\"/><w:ddList><w:result w:val=\"1\"/><w:listEntry w:val=\"Setuju\"/><w:listEntry w:val=\"Menolak\"/></w:ddList></w:ffData></w:fldChar></w:r></w:p><w:altChunk xmlns:r=\"urn:r\" r:id=\"rId9\"/><w:p><w:subDoc xmlns:r=\"urn:r\" r:id=\"rId8\"/></w:p>",
+  "strict": true,
+  "notice": "Ada bagian yang tidak terbaca di file ini: daftar pilihan formulir lama (1), dokumen sisipan (2). Periksa bagian itu langsung di Word."
+ }
+]

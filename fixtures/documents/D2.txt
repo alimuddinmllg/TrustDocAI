@@ -1,0 +1,6 @@
+Fictional document. Equipment loan policy LP-02.
+1. A standard loan lasts 14 days.
+2. A camera loan lasts 3 days.
+3. The deposit for a camera is 50 credits.
+4. The borrower returns every item to the desk in Room B7.
+5. The desk in Room B7 is open on weekdays.

@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>TrustDoc AI | Dashboard</title>
+<style nonce="{{nonce}}">
+:root {
+  color-scheme: light dark;
+  --page: #f5f6f8;
+  --card: #ffffff;
+  --text: #1f2530;
+  --soft: #566072;
+  --line: #d5dae2;
+  --field: #8a94a5;
+  --main: #2b5c9e;
+  --on-main: #ffffff;
+  --mark: #ffe58f;
+  --on-mark: #1f2530;
+  --warn-back: #fff4e0;
+  --warn-line: #b86e00;
+  --error: #a32a1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #15181e;
+    --card: #1e232b;
+    --text: #e6e9ee;
+    --soft: #a7b0bf;
+    --line: #363d49;
+    --field: #75808f;
+    --main: #8fb8ee;
+    --on-main: #10213a;
+    --mark: #e3c04d;
+    --on-mark: #1a1a1a;
+    --warn-back: #362a14;
+    --warn-line: #e0a040;
+    --error: #ff9d92;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { margin: 0 0 1rem; font-size: 1.7rem; line-height: 1.25; }
+h2 { margin: 0 0 .75rem; font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0 0 .75rem; }
+.card {
+  margin: 0 0 1rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.card > :last-child, .box > :last-child { margin-bottom: 0; }
+.soft { color: var(--soft); font-size: .925rem; }
+.error { color: var(--error); }
+.state { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.state p { flex: 1 1 14rem; margin: 0; }
+label { display: block; margin: 0 0 .35rem; font-weight: 600; }
+input[type="file"], input[type="text"], input[type="number"], textarea {
+  display: block;
+  width: 100%;
+  margin: 0 0 .75rem;
+  color: inherit;
+  font: inherit;
+}
+input[type="text"], input[type="number"], textarea {
+  padding: .6rem .7rem;
+  background: var(--page);
+  border: 1px solid var(--field);
+  border-radius: .5rem;
+}
+textarea { min-height: 9rem; resize: vertical; }
+button {
+  padding: .6rem 1.2rem;
+  background: var(--main);
+  border: 1px solid var(--main);
+  border-radius: .5rem;
+  color: var(--on-main);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.quiet { background: transparent; color: var(--main); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.row p { margin: 0; }
+.box {
+  margin: 0 0 1rem;
+  padding: .75rem 1rem;
+  background: var(--page);
+  border-left: 4px solid var(--field);
+  border-radius: .25rem;
+}
+.box.warning { background: var(--warn-back); border-left-color: var(--warn-line); }
+dl { margin: 0 0 1rem; }
+dt { color: var(--soft); font-size: .925rem; }
+dd { margin: 0 0 .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#document-status { margin-bottom: 0; }
+#document-notice { margin: .75rem 0 0; }
+#pages-note { margin: .75rem 0 0; }
+#pages-note:empty { margin: 0; }
+#part-note { margin: .75rem 0 0; }
+#part-note:empty { margin: 0; }
+#range { margin: .75rem 0 0; }
+#range label { margin: 0; }
+#range input { width: 6rem; margin: 0; }
+#range-note { margin: .5rem 0 0; }
+#range-note:empty { margin: 0; }
+#answer-text { font-size: 1.15rem; }
+.answer-card .box { white-space: pre-wrap; overflow-wrap: anywhere; }
+#view {
+  max-height: 70vh;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+mark { padding: .1em 0; background: var(--mark); color: var(--on-mark); }
+
+/* TrustDoc workspace */
+:root {
+  color-scheme: light;
+  --page: #f1f5f9;
+  --card: #ffffff;
+  --text: #16283b;
+  --soft: #526579;
+  --line: #dbe4ed;
+  --field: #8597a9;
+  --main: #087e8b;
+  --on-main: #ffffff;
+}
+.wrap { max-width: 1180px; padding: 0 24px 48px; }
+.brandbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 750; font-size: 1.3rem; }
+.brand-icon {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  background: #12334b; border-radius: 12px; color: #70e2d1;
+}
+.brand-icon svg { width: 25px; height: 25px; }
+.local-pill {
+  color: #116457; background: #d9f5eb; border: 1px solid #b1e6d5;
+  border-radius: 99px; padding: 5px 12px; font-size: .8rem; font-weight: 650;
+}
+.hero {
+  margin: 24px 0 16px; padding: clamp(22px, 4vw, 42px);
+  border-radius: 20px; color: #fff;
+  background: radial-gradient(ellipse at 95% 10%, #207b82, transparent 50%),
+    linear-gradient(120deg, #122b43, #19465b);
+}
+.eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hero .eyebrow { color: #91e7d9; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 5px 0 8px; letter-spacing: -.04em; }
+.hero p { color: #d4e5ee; max-width: 650px; margin: 0; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.metric {
+  background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+  padding: 17px 20px; box-shadow: 0 3px 12px #17324a08;
+}
+.metric span { display: block; color: var(--soft); font-size: .85rem; font-weight: 600; }
+.metric strong { font-size: 1.8rem; line-height: 1.3; color: #126e78; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.workspace .card { margin: 0; }
+.card { border-radius: 16px; box-shadow: 0 3px 12px #17324a08; }
+.state { margin-bottom: 16px; padding: 12px 18px; }
+.state p::before { content: "●"; color: #087e8b; margin-right: 8px; }
+.workspace h2 { font-size: 1.25rem; }
+#answer-area, #view-card, #main footer { margin-top: 16px; }
+nav.workspace-nav { display: flex; gap: 16px; flex-wrap: wrap; padding: 0 0 16px; }
+nav.workspace-nav a { color: #126e78; font-weight: 650; text-decoration: none; }
+nav.workspace-nav a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .wrap { padding: 0 14px 30px; }
+  .workspace { grid-template-columns: 1fr; }
+  .metrics { gap: 8px; }
+  .metric { padding: 12px 9px; }
+  .metric span { font-size: .74rem; }
+}
+
+/* Workbench navigation and responsive layout */
+.wrap { max-width: none; padding: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.brandbar {
+  position: sticky; top: 0; height: 100vh; background: #15243a; color: #f3f7ff;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  gap: 12px; padding: 24px 14px; border: 0;
+}
+.brand { padding: 0 5px 18px; border-bottom: 1px solid #34445b; }
+.brand-icon { background: #315fd0; color: white; flex-shrink: 0; }
+.sidebar-label { color: #98aac1; font-size: .7rem; letter-spacing: .13em; font-weight: 700; padding: 8px 10px 0; }
+.side-nav { display: flex; flex-direction: column; gap: 5px; }
+.side-nav button {
+  text-align: left; border: 0; background: transparent; color: #d2deed;
+  font-size: .9rem; font-weight: 550; padding: 11px 10px; border-radius: 9px;
+}
+.side-nav button span { display: inline-block; width: 23px; color: #9eb9e4; }
+.side-nav button:hover, .side-nav button[aria-current="page"] { background: #294873; color: #fff; }
+.sidebar-foot { margin-top: auto; border-top: 1px solid #34445b; padding: 12px 8px; color: #a8b9cf; font-size: .8rem; }
+#main { padding: 22px clamp(16px, 3vw, 42px) 32px; min-width: 0; }
+.crumb { color: var(--soft); font-size: .85rem; margin-bottom: 18px; }
+.hero { margin: 0 0 16px; background: linear-gradient(110deg, #183756, #235883); padding: 24px; border-radius: 15px; }
+.hero h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.metrics { gap: 12px; }
+.metric strong { color: #2457a5; }
+.metric { border-radius: 12px; }
+:root { --main: #2457a5; --on-main: #fff; }
+.inspect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+select { width: 100%; padding: 9px; margin-bottom: 12px; border: 1px solid var(--field); border-radius: 8px; background: white; color: var(--text); font: inherit; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; font: inherit; background: var(--page); padding: 12px; border-radius: 8px; }
+h3 { font-size: 1rem; margin: 8px 0; }
+.list-item { border-top: 1px solid var(--line); padding: 12px 0; }
+.list-item p { margin: 4px 0; }
+#end { grid-column: 2; margin: 24px; }
+#evaluation-report { white-space: pre-line; }
+@media (max-width: 850px) {
+  .wrap { display: block; }
+  .brandbar { position: static; height: auto; padding: 12px; }
+  .brand { padding: 0; border: 0; }
+  .side-nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar-label, .sidebar-foot { display: none; }
+  .side-nav button { padding: 7px; }
+  .inspect-grid { grid-template-columns: 1fr; }
+  #main { padding: 16px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brandbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7 M9 17h5"/>
+        </svg>
+      </span>
+      TrustDoc AI
+    </div>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="side-nav" aria-label="Workspace">
+      <button type="button" data-panel="review" aria-current="page"><span>▤</span> Document review</button>
+      <button type="button" data-panel="library"><span>▱</span> Document library</button>
+      <button type="button" data-panel="evidence"><span>⌕</span> Evidence Q&A</button>
+      <button type="button" data-panel="compliance"><span>✓</span> Compliance checks</button>
+      <div class="sidebar-label">RESEARCH</div>
+      <button type="button" data-panel="lab"><span>▥</span> Experiment lab</button>
+      <button type="button" data-panel="evaluation"><span>◫</span> Model evaluation</button>
+      <button type="button" data-panel="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-foot"><strong>TrustDoc workspace</strong><br>Local · v1</div>
+  </header>
+  <main id="main">
+    <div data-workspace="review">
+    <div class="crumb">Workspace / <strong>Document review</strong></div>
+    <section class="hero" aria-labelledby="dashboard-title">
+      <div class="eyebrow">Document intelligence</div>
+      <h1 id="dashboard-title">Dashboard dokumen</h1>
+      <p>Ajukan pertanyaan, telusuri kutipan, dan periksa dukungan bukti dalam sesi lokal ini.</p>
+    </section>
+    <section class="metrics" aria-label="Ringkasan sesi">
+      <div class="metric"><span>Dokumen siap</span><strong id="metric-docs">0</strong></div>
+      <div class="metric"><span>Jawaban tersedia</span><strong id="metric-answers">0</strong></div>
+      <div class="metric"><span>Kutipan dinilai</span><strong id="metric-support">0</strong></div>
+    </section>
+    <nav class="workspace-nav" aria-label="Navigasi sesi">
+      <a href="#document-title">Dokumen</a>
+      <a href="#question-title">Pertanyaan</a>
+      <a href="#answer-area">Hasil</a>
+    </nav>
+    <section class="card state" aria-label="Keadaan model">
+      <p id="state" role="status">Memeriksa model.</p>
+      <button type="button" id="retry" class="quiet" hidden>Coba lagi</button>
+    </section>
+
+    <div class="workspace">
+    <section class="card" aria-labelledby="document-title">
+      <h2 id="document-title">1. Pilih dokumen</h2>
+      <label for="file">Pilih file .docx, .pdf atau .txt</label>
+      <input type="file" id="file" accept=".docx,.pdf,.txt" multiple autocomplete="off"
+        aria-describedby="file-help">
+      <div id="file-help" class="soft">
+        <p>Word: dibaca isi utama dan tabel. Tidak dibaca: header, footer, catatan kaki, catatan akhir, komentar, kotak teks, gambar, daftar pilihan formulir lama, dokumen sisipan, dan nomor otomatis.</p>
+        <p>PDF: hanya teksnya yang dibaca. Hasil pindai dan gambar tidak terbaca, dan urutan teks bisa salah kalau ada kolom atau tabel. Nomor halaman dihitung dari awal file, jadi bisa berbeda dari nomor yang tercetak. Huruf atau angka bisa salah terbaca, jadi cocokkan dengan PDF aslinya. Ukurannya paling besar 30 MB. Kalau PDF terlalu panjang, Anda bisa memilih halaman yang dibaca.</p>
+      </div>
+      <label for="text">Atau tempel teksnya di sini</label>
+      <textarea id="text" rows="8" autocomplete="off" spellcheck="false"
+        writingsuggestions="false" aria-describedby="document-status"></textarea>
+      <p id="document-status" class="soft" role="status">Belum ada dokumen.</p>
+      <div id="notice-area" role="status">
+        <p id="document-notice" class="box warning" hidden></p>
+      </div>
+      <div id="documents" aria-label="Daftar dokumen" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="question-title">
+      <h2 id="question-title">2. Tulis pertanyaan</h2>
+      <form id="form">
+        <label for="question">Apa yang ingin Anda ketahui dari dokumen ini?</label>
+        <input type="text" id="question" maxlength="1000" autocomplete="off"
+          spellcheck="false" writingsuggestions="false">
+        <div class="row">
+          <button type="submit" id="ask" disabled>Tanyakan</button>
+          <button type="button" id="stop" class="quiet" hidden disabled>Berhenti setelah file ini</button>
+          <p id="ask-status" class="soft" role="status"></p>
+          <p id="seconds" class="soft" hidden></p>
+        </div>
+      </form>
+    </section>
+
+    </div>
+    <div id="answer-area" aria-live="polite"></div>
+
+    <section id="view-card" class="card" aria-labelledby="view-title" hidden>
+      <h2 id="view-title">4. Dokumen</h2>
+      <div id="view" tabindex="0" role="region" aria-labelledby="view-title"></div>
+    </section>
+
+    <section class="card" id="inspector" hidden>
+      <h2>Source inspector</h2>
+      <p class="soft">Pilih dokumen untuk melihat teks dan kutipan sumber.</p>
+      <label for="inspect-doc">Document</label>
+      <select id="inspect-doc"></select>
+      <div class="inspect-grid">
+        <div><h3>Document text</h3><pre id="inspect-text" tabindex="0"></pre></div>
+        <div><h3>Evidence &amp; review</h3><p id="inspect-quote" class="box"></p>
+          <label for="review-note">Catatan reviewer</label>
+          <textarea id="review-note" rows="3" placeholder="Catatan untuk sesi ini"></textarea>
+          <div class="row">
+            <button type="button" id="review-accept">Reviewed</button>
+            <button type="button" class="quiet" id="review-follow">Needs review</button>
+          </div>
+          <p id="review-state" role="status" class="soft"></p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <section data-workspace="library" hidden>
+      <div class="crumb">Workspace / Document library</div>
+      <h1>Document library</h1>
+      <p class="soft">Dokumen tersedia selama sesi browser ini berlangsung.</p>
+      <div class="card">
+        <label for="library-search">Cari nama atau isi dokumen</label>
+        <input id="library-search" type="text" placeholder="Nama atau kata dalam dokumen">
+        <div class="row">
+          <button type="button" data-go="review">Tambah dokumen</button>
+          <button type="button" id="library-export" class="quiet">Ekspor pustaka teks</button>
+        </div>
+        <label for="library-import">Impor pustaka teks (.json)</label>
+        <input type="file" id="library-import" accept=".json,application/json">
+        <p class="soft">Ekspor menyimpan teks dokumen ke file pilihan browser. Impor teks tidak mempertahankan nomor halaman PDF.</p>
+        <p id="library-status" role="status" class="soft"></p>
+        <div id="library-list"></div>
+      </div>
+    </section>
+    <section data-workspace="evidence" hidden>
+      <div class="crumb">Workspace / Evidence Q&amp;A</div>
+      <h1>Evidence Q&amp;A</h1>
+      <p class="soft">Cari potongan teks relevan dari dokumen sesi, lalu tanyakan ke model lokal.</p>
+      <form class="card" id="retrieval-form">
+        <label for="retrieval-question">Pertanyaan lintas dokumen</label>
+        <input type="text" id="retrieval-question" maxlength="1000" required>
+        <label for="retrieval-method">Metode pencarian</label>
+        <select id="retrieval-method">
+          <option value="whole">Dokumen utuh (baseline)</option>
+          <option value="lexical">Kata kunci (BM25)</option>
+          <option value="semantic">Semantik (MiniLM lokal)</option>
+          <option value="hybrid" selected>Hybrid (kata kunci + semantik)</option>
+        </select>
+        <label for="retrieval-top-k">Jumlah potongan yang diperiksa (top-k)</label>
+        <input type="number" id="retrieval-top-k" value="5" min="1" max="10">
+        <button type="submit" id="retrieval-ask">Cari dan tanyakan</button>
+        <p id="retrieval-status" role="status" class="soft"></p>
+      </form>
+      <div class="card" id="retrieval-results" hidden></div>
+    </section>
+    <section data-workspace="compliance" hidden>
+      <div class="crumb">Workspace / Compliance checks</div>
+      <h1>Compliance checks</h1>
+      <p class="soft">Daftar pemeriksaan manual berbasis bukti. Kesimpulan hukum memerlukan peninjau yang berwenang.</p>
+      <div class="card">
+        <label for="check-doc">Document</label><select id="check-doc"></select>
+        <div id="check-list"></div>
+      </div>
+    </section>
+    <section data-workspace="lab" hidden>
+      <div class="crumb">Research / Experiment lab</div>
+      <h1>Experiment lab</h1>
+      <p class="soft">Siapkan rencana eksperimen untuk dijalankan di lingkungan riset yang diizinkan. Pelatihan model belum terhubung.</p>
+      <form id="experiment-form" class="card">
+        <label for="exp-model">Model dasar</label>
+        <input id="exp-model" type="text" required placeholder="Nama model">
+        <label for="exp-method">Metode</label>
+        <select id="exp-method"><option>Zero-shot</option><option>Single-task LoRA</option><option>Multi-task QLoRA</option><option>RAG</option></select>
+        <label for="exp-data">Dataset</label>
+        <input id="exp-data" type="text" required placeholder="Nama dataset yang diizinkan">
+        <label for="exp-seed">Random seed</label>
+        <input id="exp-seed" type="number" value="42" required min="0" max="2147483647">
+        <button type="submit">Unduh rencana eksperimen</button>
+        <p id="experiment-status" class="soft" role="status"></p>
+      </form>
+      <div class="card">
+        <h2>Hasil pilot riset</h2>
+        <p class="soft">Impor metrics.json dari TrustDocAI_Day1 untuk melihat hasil evaluasi yang telah dijalankan.</p>
+        <label for="pilot-metrics">File metrics.json</label>
+        <input type="file" id="pilot-metrics" accept=".json,application/json">
+        <div id="pilot-report" role="status"></div>
+      </div>
+    </section>
+    <section data-workspace="evaluation" hidden>
+      <div class="crumb">Research / Model evaluation</div>
+      <h1>Model evaluation</h1>
+      <p class="soft">Ringkasan hasil yang benar-benar tersedia dalam sesi ini. Akurasi memerlukan label referensi dan evaluasi terpisah.</p>
+      <div class="card" id="evaluation-results"></div>
+      <div class="card">
+        <h2>Hasil retrieval lokal</h2>
+        <p class="soft">Impor output JSON dari ask_document.retrieval_eval. Metrik ranking berasal dari fixture sintetis berlabel; tidak mengukur kebenaran jawaban model.</p>
+        <label for="retrieval-metrics">File hasil retrieval</label>
+        <input id="retrieval-metrics" type="file" accept=".json,application/json">
+        <div id="retrieval-metrics-report" role="status"></div>
+      </div>
+      <div class="card">
+        <h2>Hasil generasi lokal berpasangan</h2>
+        <p class="soft">Impor hasil dari ask_document.live_eval. Skor berlaku hanya untuk model, prompt, fixture, dan parameter yang tercatat.</p>
+        <label for="live-metrics">File evaluasi generasi</label>
+        <input id="live-metrics" type="file" accept=".json,application/json">
+        <div id="live-metrics-report" role="status"></div>
+      </div>
+      <div class="card">
+        <h2>Evaluasi berlabel</h2>
+        <p class="soft">Impor JSON berisi daftar objek dengan reference, prediction, source, quote, expectedAbstain dan abstained. Perhitungan berlangsung di browser.</p>
+        <label for="evaluation-file">Pilih dataset evaluasi</label>
+        <input id="evaluation-file" type="file" accept=".json,application/json">
+        <p id="evaluation-report" role="status"></p>
+      </div>
+    </section>
+    <section data-workspace="settings" hidden>
+      <div class="crumb">Workspace / Settings</div>
+      <h1>Workspace settings</h1>
+      <div class="card">
+        <h2>Local model</h2>
+        <p>Qwen4-35B-A3B · Strata</p>
+        <p class="soft" id="settings-state"></p>
+        <p class="soft">Model dan batas akses mengikuti konfigurasi lokal aplikasi.</p>
+      </div>
+    </section>
+    <footer class="card">
+      <p class="soft">Dokumen dan pertanyaan hanya dikirim ke Strata di PC ini. Jawaban hanya disimpan kalau Anda mengklik Simpan jawaban.</p>
+      <div class="row">
+        <button type="button" id="save" class="quiet" disabled>Simpan jawaban</button>
+        <p id="save-status" class="soft" role="status"></p>
+        <button type="button" id="quit" class="quiet">Selesai</button>
+        <p id="quit-status" class="error" role="status"></p>
+      </div>
+    </footer>
+  </main>
+
+  <div id="end" class="card" tabindex="-1" hidden>
+    <p>Tanya Dokumen sudah berhenti. Tab ini boleh ditutup.</p>
+  </div>
+</div>
+
+<script nonce="{{nonce}}">
+"use strict";
+
+const STATES = {
+  ready: "Model siap.",
+  starting: "Model sedang dinyalakan. Ini bisa memakan beberapa menit.",
+  blocked: "Aplikasi Strata sedang memakai model. Lepas modelnya di aplikasi itu, lalu klik Coba lagi.",
+  failed: "Model tidak bisa dinyalakan. Klik Coba lagi, atau tutup dan buka lagi Tanya Dokumen.",
+  lost: "Halaman ini tidak terhubung. Tutup tab ini, lalu buka lagi Tanya Dokumen.",
+};
+const NO_CONNECTION = "Tanya Dokumen tidak menjawab. Coba lagi, atau tutup dan buka lagi Tanya Dokumen.";
+const NO_FILE = "File ini tidak bisa dibuka. Mungkin file ini dipindah, diubah atau sedang dipakai. Pilih lagi filenya.";
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_PDF_BYTES = 30 * 1024 * 1024;
+const MAX_DOCS = 5;
+
+const byId = (id) => document.getElementById(id);
+const key = new URLSearchParams(location.search).get("key") || "";
+
+let state = "";
+let version = 0;
+let reading = false;
+let asking = false;
+let retrying = false;
+let serverUnreachable = false;
+let ended = false;
+let docList = [];
+let docCounter = 0;
+let askQueue = [];
+let askIndex = 0;
+let failedCount = 0;
+let pendingCount = 0;
+let stopRequested = false;
+let askStartTime = null;
+let savedOnce = false;
+let batchSnapshot = null;
+let selectionNotice = "";
+
+class ConnectionError extends Error {}
+
+async function call(method, path, body, headers = {}) {
+  let response;
+  let content;
+  try {
+    response = await fetch(path, {
+      method,
+      body,
+      headers: { ...headers, "X-Ask-Key": key },
+      cache: "no-store",
+      referrerPolicy: "same-origin",
+    });
+    content = await response.json();
+  } catch {
+    throw new ConnectionError(NO_CONNECTION);
+  }
+  if (!response.ok) {
+    throw Object.assign(new Error(content.error), content);
+  }
+  return content;
+}
+
+function say(id, text, isError = false) {
+  const element = byId(id);
+  if (element.textContent !== text) {
+    element.textContent = text;
+  }
+  element.classList.toggle("error", isError);
+}
+
+function updateDashboard() {
+  byId("metric-docs").textContent = String(docList.filter((d) => d.ready).length);
+  byId("metric-answers").textContent = String(docList.filter((d) => d.answer).length);
+  byId("metric-support").textContent = String(docList.filter((d) => d.answer?.support).length);
+  renderWorkspace();
+}
+
+function updateButton() {
+  updateDashboard();
+  const hasQuestion = byId("question").value.trim() !== "";
+  const hasReady = docList.some((d) => d.ready);
+  const hasAsked = docList.some((d) => d.ready && d.question !== null);
+  byId("ask").disabled =
+    asking || reading || retrying || !hasReady || !hasQuestion || state !== "ready";
+  byId("file").disabled =
+    docList.length >= MAX_DOCS || asking || reading || retrying;
+  byId("text").disabled =
+    (docList.length >= MAX_DOCS && byId("text").value.trim() === "") ||
+    asking || reading || retrying;
+  byId("save").disabled =
+    asking || reading || retrying || !hasAsked;
+  byId("stop").hidden = !asking;
+  byId("stop").disabled = !asking;
+  byId("quit").disabled = asking || reading || retrying;
+}
+
+function showState(next) {
+  state = next;
+  say("state", STATES[next] || STATES.failed);
+  byId("retry").hidden = next !== "blocked" && next !== "failed";
+  byId("retry").disabled = retrying;
+  updateButton();
+}
+
+async function watchState() {
+  while (!ended) {
+    if (!retrying) {
+      let next;
+      try {
+        next = (await call("GET", "/state")).state;
+      } catch {
+        next = "lost";
+      }
+      if (!ended && !retrying) {
+        showState(next);
+      }
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+}
+
+async function retry() {
+  retrying = true;
+  showState("starting");
+  let next;
+  try {
+    next = (await call("POST", "/start")).state;
+  } catch {
+    next = "lost";
+  }
+  retrying = false;
+  showState(next);
+}
+
+function nextDocNumber() {
+  return ++docCounter;
+}
+
+function renderDocList() {
+  const container = byId("documents");
+  const fragment = document.createDocumentFragment();
+  for (const doc of docList) {
+    const row = document.createElement("div");
+    row.className = "document-row";
+    row.dataset.docId = doc.id;
+
+    const label = document.createElement("span");
+    label.textContent = doc.isPasted ? "Teks tempelan" : `${doc.number}. ${doc.name}`;
+    row.append(label);
+
+    const status = document.createElement("span");
+    status.className = doc.ready ? "soft" : "error";
+    status.textContent = doc.status;
+    row.append(status);
+
+    if (doc.notice) {
+      const notice = document.createElement("span");
+      notice.className = "box warning";
+      notice.textContent = doc.notice;
+      row.append(notice);
+    }
+
+    if (doc.partText) {
+      const partLine = document.createElement("span");
+      partLine.className = "soft";
+      partLine.textContent = doc.partText;
+      row.append(partLine);
+    }
+
+    if (doc.ready) {
+      const viewBtn = document.createElement("button");
+      viewBtn.type = "button";
+      viewBtn.dataset.action = "view";
+      viewBtn.className = "quiet";
+      viewBtn.textContent = "Lihat teks";
+      row.append(viewBtn);
+    }
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.dataset.action = "remove";
+    removeBtn.className = "quiet";
+    removeBtn.textContent = "Hapus";
+    removeBtn.disabled = asking || reading || retrying;
+    row.append(removeBtn);
+
+    if (doc.total) {
+      const rangeForm = document.createElement("form");
+      rangeForm.dataset.docId = doc.id;
+      rangeForm.setAttribute("aria-label", "Halaman yang dibaca");
+      const rangeDiv = document.createElement("div");
+      rangeDiv.className = "row";
+      const firstLabel = document.createElement("label");
+      firstLabel.textContent = "Dari halaman";
+      const firstInput = document.createElement("input");
+      firstInput.type = "number";
+      firstInput.min = "1";
+      firstInput.autocomplete = "off";
+      firstInput.value = doc.rangeFirst ? String(doc.rangeFirst) : "";
+      firstInput.disabled = asking || reading || retrying;
+      const lastLabel = document.createElement("label");
+      lastLabel.textContent = "sampai halaman";
+      const lastInput = document.createElement("input");
+      lastInput.type = "number";
+      lastInput.min = "1";
+      lastInput.autocomplete = "off";
+      lastInput.value = doc.rangeLast ? String(doc.rangeLast) : "";
+      lastInput.disabled = asking || reading || retrying;
+      const rangeBtn = document.createElement("button");
+      rangeBtn.type = "submit";
+      rangeBtn.dataset.action = "range";
+      rangeBtn.className = "quiet";
+      rangeBtn.textContent = "Baca halaman ini";
+      rangeBtn.disabled = asking || reading || retrying;
+      rangeDiv.append(firstLabel, firstInput, lastLabel, lastInput, rangeBtn);
+      const rangeNote = document.createElement("p");
+      rangeNote.className = "error";
+      rangeNote.setAttribute("role", "status");
+      rangeNote.textContent = doc.rangeNote || "";
+      rangeForm.append(rangeDiv, rangeNote);
+      row.append(rangeForm);
+    }
+
+    fragment.append(row);
+  }
+  container.replaceChildren(fragment);
+}
+
+function updateDocStatus() {
+  const count = docList.length;
+  if (count === 0) {
+    say("document-status", "Belum ada dokumen.");
+  } else {
+    say("document-status", `${count} dokumen di daftar.${selectionNotice ? " " + selectionNotice : ""}`);
+  }
+}
+
+async function readDoc(file, range) {
+  const isPdf = file.name.toLowerCase().endsWith(".pdf");
+  if (file.size > (isPdf ? MAX_PDF_BYTES : MAX_FILE_BYTES)) {
+    const size = Math.ceil((file.size * 10) / (1024 * 1024)) / 10;
+    const shown = size.toLocaleString("id-ID", { minimumFractionDigits: 1 });
+    const reason = isPdf
+      ? `File PDF ini terlalu besar: ${shown} MB. Batasnya 30 MB.`
+      : "File ini terlalu besar.";
+    const doc = {
+      id: String(nextDocNumber()),
+      number: docCounter,
+      name: file.name,
+      file: file,
+      ready: false,
+      status: reason,
+      notice: "",
+      partText: "",
+      text: "",
+      pages: null,
+      part: null,
+      total: 0,
+      rangeFirst: 0,
+      rangeLast: 0,
+      rangeNote: "",
+      answer: null,
+      question: null,
+      timestamp: null,
+      failureMessage: "",
+      isPasted: false,
+    };
+    const pastedIdx = docList.findIndex((d) => d.isPasted);
+    if (pastedIdx !== -1) {
+      docList.splice(pastedIdx, 0, doc);
+    } else {
+      docList.push(doc);
+    }
+    renderDocList();
+    updateDocStatus();
+    updateButton();
+    return;
+  }
+
+  reading = true;
+  updateButton();
+  let data = null;
+  try {
+    data = await file.arrayBuffer();
+  } catch {
+    // Cannot read the file.
+  }
+
+  if (data === null) {
+    reading = false;
+    const doc = {
+      id: String(nextDocNumber()),
+      number: docCounter,
+      name: file.name,
+      file: file,
+      ready: false,
+      status: NO_FILE,
+      notice: "",
+      partText: "",
+      text: "",
+      pages: null,
+      part: null,
+      total: 0,
+      rangeFirst: 0,
+      rangeLast: 0,
+      rangeNote: "",
+      answer: null,
+      question: null,
+      timestamp: null,
+      failureMessage: "",
+      isPasted: false,
+    };
+    const pastedIdx = docList.findIndex((d) => d.isPasted);
+    if (pastedIdx !== -1) {
+      docList.splice(pastedIdx, 0, doc);
+    } else {
+      docList.push(doc);
+    }
+    renderDocList();
+    updateDocStatus();
+    updateButton();
+    return;
+  }
+
+  const headers = { "X-File-Name": encodeURIComponent(file.name) };
+  if (range) {
+    headers["X-Pages"] = range;
+  }
+
+  try {
+    const content = await call("POST", "/document", data, headers);
+    reading = false;
+    const doc = {
+      id: String(nextDocNumber()),
+      number: docCounter,
+      name: file.name,
+      file: file,
+      ready: true,
+      status: `${Array.from(content.text).length.toLocaleString("id-ID")} karakter.`,
+      notice: content.notice || "",
+      partText: content.part
+        ? (content.part[0] === 1 && content.part[1] === content.part[2])
+          ? `Dibaca: semua ${content.part[2]} halaman.`
+          : `Dibaca: hanya halaman ${content.part[0] === content.part[1] ? content.part[0] : `${content.part[0]}-${content.part[1]}`} dari ${content.part[2]}. Halaman lain tidak ikut dibaca.`
+        : "",
+      text: content.text,
+      pages: content.pages || null,
+      part: content.part || null,
+      total: content.part ? content.part[2] : 0,
+      rangeFirst: 0,
+      rangeLast: 0,
+      rangeNote: "",
+      answer: null,
+      question: null,
+      timestamp: null,
+      failureMessage: "",
+      isPasted: false,
+    };
+    const pastedIdx = docList.findIndex((d) => d.isPasted);
+    if (pastedIdx !== -1) {
+      docList.splice(pastedIdx, 0, doc);
+    } else {
+      docList.push(doc);
+    }
+    renderDocList();
+    updateDocStatus();
+    updateButton();
+  } catch (error) {
+    reading = false;
+    const doc = {
+      id: String(nextDocNumber()),
+      number: docCounter,
+      name: file.name,
+      file: file,
+      ready: false,
+      status: error.message,
+      notice: "",
+      partText: "",
+      text: "",
+      pages: null,
+      part: null,
+      total: error.total || 0,
+      rangeFirst: error.part ? error.part[0] : 0,
+      rangeLast: error.part ? error.part[1] : 0,
+      rangeNote: "",
+      answer: null,
+      question: null,
+      timestamp: null,
+      failureMessage: "",
+      isPasted: false,
+    };
+    const pastedIdx = docList.findIndex((d) => d.isPasted);
+    if (pastedIdx !== -1) {
+      docList.splice(pastedIdx, 0, doc);
+    } else {
+      docList.push(doc);
+    }
+    renderDocList();
+    updateDocStatus();
+    updateButton();
+  }
+}
+
+async function handleFileChange() {
+  if (asking || reading || retrying) return;
+  selectionNotice = "";
+  const files = Array.from(byId("file").files);
+  const slots = MAX_DOCS - docList.length;
+  const accepted = files.slice(0, slots);
+  const rejected = files.length - accepted.length;
+  if (rejected > 0) {
+    selectionNotice = `Paling banyak lima dokumen. ${rejected} file tidak ditambahkan.`;
+  }
+  for (const file of accepted) {
+    await readDoc(file);
+  }
+  updateDocStatus();
+}
+
+async function handleRangeSubmit(event, docId) {
+  event.preventDefault();
+  if (asking || reading || retrying) return;
+  const doc = docList.find((d) => d.id === docId);
+  if (!doc || !doc.total || !doc.file) return;
+  const row = byId("documents").querySelector(`[data-doc-id="${docId}"]`);
+  const form = row.querySelector("form");
+  const inputs = form.querySelectorAll("input");
+  const first = Number(inputs[0].value);
+  const last = Number(inputs[1].value);
+  const whole = Number.isInteger(first) && Number.isInteger(last);
+  if (!whole || first < 1 || last < first || last > doc.total) {
+    const note = form.querySelector("p");
+    note.textContent = `Isi nomor halaman dari 1 sampai ${doc.total}. Nomor pertama tidak boleh lebih besar dari nomor terakhir.`;
+    inputs[0].focus();
+    return;
+  }
+  form.querySelector("p").textContent = "";
+  const card = byId("answer-area").querySelector(`[data-doc-id="${docId}"]`);
+  if (card) card.remove();
+  const viewCard = byId("view-card");
+  if (viewCard.dataset.docId === docId) {
+    viewCard.hidden = true;
+    byId("view").textContent = "";
+  }
+  doc.rangeFirst = first;
+  doc.rangeLast = last;
+  doc.answer = null;
+  doc.question = null;
+  doc.timestamp = null;
+  doc.ready = false;
+  doc.status = "Membaca halaman.";
+  doc.partText = "";
+  doc.text = "";
+  doc.pages = null;
+  doc.part = null;
+  renderDocList();
+  updateButton();
+  reading = true;
+  updateButton();
+  let data = null;
+  try {
+    data = await doc.file.arrayBuffer();
+  } catch {
+    // Cannot read the file.
+  }
+
+  if (data === null) {
+    reading = false;
+    doc.status = NO_FILE;
+    renderDocList();
+    updateButton();
+    return;
+  }
+  const headers = { "X-File-Name": encodeURIComponent(doc.file.name), "X-Pages": `${first}-${last}` };
+  try {
+    const content = await call("POST", "/document", data, headers);
+    reading = false;
+    doc.ready = true;
+    doc.status = `${Array.from(content.text).length.toLocaleString("id-ID")} karakter.`;
+    doc.notice = content.notice || "";
+    doc.partText = content.part
+      ? (content.part[0] === 1 && content.part[1] === content.part[2])
+        ? `Dibaca: semua ${content.part[2]} halaman.`
+        : `Dibaca: hanya halaman ${content.part[0] === content.part[1] ? content.part[0] : `${content.part[0]}-${content.part[1]}`} dari ${content.part[2]}. Halaman lain tidak ikut dibaca.`
+      : "";
+    doc.text = content.text;
+    doc.pages = content.pages || null;
+    doc.part = content.part || null;
+    doc.total = content.part ? content.part[2] : 0;
+    renderDocList();
+    updateButton();
+  } catch (error) {
+    reading = false;
+    doc.ready = false;
+    doc.status = error.message;
+    doc.total = error.total || doc.total;
+    doc.rangeFirst = error.part ? error.part[0] : doc.rangeFirst;
+    doc.rangeLast = error.part ? error.part[1] : doc.rangeLast;
+    renderDocList();
+    updateButton();
+  }
+}
+
+function handleView(docId, highlight = false) {
+  if (asking || reading || retrying) return;
+  const doc = docList.find((d) => d.id === docId);
+  if (!doc || !doc.ready) return;
+  const viewDiv = byId("view");
+  const viewCard = byId("view-card");
+  viewCard.dataset.docId = docId;
+  viewDiv.textContent = "";
+  const fragment = document.createDocumentFragment();
+  const marks = [];
+  if (highlight && doc.answer && doc.answer.parts && Array.isArray(doc.answer.parts) && doc.answer.parts.length > 0) {
+    for (const [text, marked] of doc.answer.parts) {
+      if (marked) {
+        const mark = document.createElement("mark");
+        mark.tabIndex = -1;
+        mark.appendChild(document.createTextNode(text));
+        fragment.appendChild(mark);
+        marks.push(mark);
+      } else {
+        fragment.appendChild(document.createTextNode(text));
+      }
+    }
+  } else {
+    const plain = document.createElement("span");
+    plain.textContent = doc.text;
+    fragment.appendChild(plain);
+  }
+  viewDiv.replaceChildren(fragment);
+  viewCard.hidden = false;
+  if (marks.length > 0) {
+    marks[0].scrollIntoView();
+    marks[0].focus();
+  }
+}
+
+function handleRemove(docId) {
+  if (asking || reading || retrying) return;
+  const idx = docList.indexOf(docList.find((d) => d.id === docId));
+  if (idx === -1) return;
+  const doc = docList[idx];
+  docList.splice(idx, 1);
+  doc.answer = null;
+  doc.question = null;
+  doc.timestamp = null;
+  if (doc.isPasted) {
+    byId("text").value = "";
+  }
+  const card = byId("answer-area").querySelector(`[data-doc-id="${docId}"]`);
+  if (card) card.remove();
+  const viewCard = byId("view-card");
+  if (viewCard.dataset.docId === docId) {
+    viewCard.hidden = true;
+    byId("view").textContent = "";
+  }
+  renderDocList();
+  updateDocStatus();
+  updateButton();
+}
+
+function handleTextChange() {
+  if (asking || reading || retrying) return;
+  const text = byId("text").value;
+  if (text.trim() === "") {
+    const idx = docList.findIndex((d) => d.isPasted);
+    if (idx !== -1) {
+      const doc = docList[idx];
+      docList.splice(idx, 1);
+      const card = byId("answer-area").querySelector(`[data-doc-id="${doc.id}"]`);
+      if (card) card.remove();
+      const viewCard = byId("view-card");
+      if (viewCard.dataset.docId === doc.id) {
+        viewCard.hidden = true;
+        byId("view").textContent = "";
+      }
+    }
+    renderDocList();
+    updateDocStatus();
+    updateButton();
+    return;
+  }
+  const count = Array.from(text).length.toLocaleString("id-ID");
+  const idx = docList.findIndex((d) => d.isPasted);
+  if (idx !== -1) {
+    const old = docList[idx];
+    const card = byId("answer-area").querySelector(`[data-doc-id="${old.id}"]`);
+    if (card) card.remove();
+    const viewCard = byId("view-card");
+    if (viewCard.dataset.docId === old.id) {
+      viewCard.hidden = true;
+      byId("view").textContent = "";
+    }
+    docList.splice(idx, 1);
+  }
+  const doc = {
+    id: "pasted",
+    number: null,
+    name: "Teks tempelan",
+    file: null,
+    ready: true,
+    status: `${count} karakter.`,
+    notice: "",
+    partText: "",
+    text: text,
+    pages: null,
+    part: null,
+    total: 0,
+    rangeFirst: 0,
+    rangeLast: 0,
+    rangeNote: "",
+    answer: null,
+    question: null,
+    timestamp: null,
+    failureMessage: "",
+    isPasted: true,
+  };
+  docList.push(doc);
+  renderDocList();
+  updateDocStatus();
+  updateButton();
+}
+
+function createAnswerCard(doc, question, result) {
+  const card = document.createElement("div");
+  card.className = "answer-card";
+  card.dataset.docId = doc.id;
+
+  const name = document.createElement("p");
+  name.textContent = doc.isPasted ? "Teks tempelan" : `${doc.number}. ${doc.name}`;
+  card.append(name);
+
+  if (result && result.part) {
+    const partLine = document.createElement("p");
+    partLine.className = "box";
+    const [first, last, total] = result.part;
+    partLine.textContent = first === 1 && last === total
+      ? `Dibaca: semua ${total} halaman.`
+      : `Dibaca: hanya halaman ${first === last ? first : `${first}-${last}`} dari ${total}.`;
+    card.append(partLine);
+  }
+
+  const message = document.createElement("p");
+  message.className = result && result.status === "no_quote" ? "box warning" : "box";
+  message.textContent = result ? result.message : "";
+  card.append(message);
+
+  if (result && result.check) {
+    const check = document.createElement("p");
+    check.className = "box warning";
+    check.textContent = result.check;
+    card.append(check);
+  }
+
+  const answerText = document.createElement("p");
+  answerText.className = "answer-text";
+  answerText.textContent = result ? result.answer : "";
+  card.append(answerText);
+
+  if (result && result.quote) {
+    const quote = document.createElement("p");
+    quote.className = "quote";
+    quote.textContent = result.quote;
+    card.append(quote);
+  }
+
+  if (result && result.pages) {
+    const quotePages = document.createElement("p");
+    quotePages.className = "quote-pages";
+    quotePages.textContent = result.pages;
+    card.append(quotePages);
+  }
+
+  if (result && result.status === "found") {
+    const supportButton = document.createElement("button");
+    supportButton.type = "button";
+    supportButton.className = "quiet";
+    supportButton.dataset.action = "support";
+    supportButton.textContent = "Periksa dukungan kutipan";
+    card.append(supportButton);
+    const supportStatus = document.createElement("p");
+    supportStatus.className = "support-status";
+    supportStatus.setAttribute("role", "status");
+    supportStatus.textContent = "Belum dinilai.";
+    card.append(supportStatus);
+  }
+
+  if (result && result.parts && result.parts.length > 0) {
+    const viewBtn = document.createElement("button");
+    viewBtn.type = "button";
+    viewBtn.dataset.action = "view";
+    viewBtn.className = "quiet";
+    viewBtn.textContent = "Lihat di dokumen";
+    card.append(viewBtn);
+  }
+
+  if (!result) {
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.dataset.action = "retry";
+    retryBtn.className = "quiet";
+    retryBtn.textContent = "Coba lagi";
+    card.append(retryBtn);
+  }
+
+  return card;
+}
+
+function createFailedCard(doc, message) {
+  const card = document.createElement("div");
+  card.className = "answer-card";
+  card.dataset.docId = doc.id;
+
+  const name = document.createElement("p");
+  name.textContent = doc.isPasted ? "Teks tempelan" : `${doc.number}. ${doc.name}`;
+  card.append(name);
+
+  const messageEl = document.createElement("p");
+  messageEl.className = "box";
+  messageEl.textContent = message;
+  card.append(messageEl);
+
+  const retryBtn = document.createElement("button");
+  retryBtn.type = "button";
+  retryBtn.dataset.action = "retry";
+  retryBtn.className = "quiet";
+  retryBtn.textContent = "Coba lagi";
+  card.append(retryBtn);
+
+  return card;
+}
+
+async function askSingleDoc(doc, question) {
+  const body = JSON.stringify({
+    document: doc.text,
+    question,
+    pages: doc.pages || undefined,
+  });
+  try {
+    const result = await call("POST", "/ask", body, {
+      "Content-Type": "application/json",
+    });
+    doc.answer = result;
+    doc.failureMessage = "";
+    const card = createAnswerCard(doc, question, result);
+    byId("answer-area").append(card);
+    return result;
+  } catch (error) {
+    if (error instanceof ConnectionError) {
+      try {
+        await call("GET", "/state");
+        serverUnreachable = false;
+        doc.answer = null;
+        doc.failureMessage = NO_CONNECTION;
+        const card = createFailedCard(doc, NO_CONNECTION);
+        byId("answer-area").append(card);
+        failedCount++;
+      } catch {
+        serverUnreachable = true;
+        doc.answer = null;
+        doc.failureMessage = NO_CONNECTION;
+        const card = createFailedCard(doc, NO_CONNECTION);
+        byId("answer-area").append(card);
+        failedCount++;
+      }
+      return null;
+    } else {
+      doc.answer = null;
+      doc.failureMessage = error.message;
+      const card = createFailedCard(doc, error.message);
+      byId("answer-area").append(card);
+      failedCount++;
+      return null;
+    }
+  }
+}
+
+async function ask(event) {
+  event.preventDefault();
+  updateButton();
+  if (byId("ask").disabled) return;
+
+  const question = byId("question").value.trim();
+  const timestamp = new Date();
+  const year = timestamp.getFullYear();
+  const month = String(timestamp.getMonth() + 1).padStart(2, "0");
+  const day = String(timestamp.getDate()).padStart(2, "0");
+  const hour = String(timestamp.getHours()).padStart(2, "0");
+  const minute = String(timestamp.getMinutes()).padStart(2, "0");
+  const timeString = `${year}-${month}-${day} ${hour}.${minute}`;
+
+  batchSnapshot = { question, timestamp: timeString };
+
+  byId("answer-area").replaceChildren();
+  failedCount = 0;
+  pendingCount = 0;
+  stopRequested = false;
+  serverUnreachable = false;
+  savedOnce = false;
+  say("save-status", "");
+
+  askQueue = docList.filter((d) => d.ready);
+  askIndex = 0;
+  askStartTime = performance.now();
+
+  for (const doc of docList) {
+    if (doc.ready) {
+      reviews.delete(doc);
+      doc.question = question;
+      doc.timestamp = timeString;
+      doc.failureMessage = "";
+    } else {
+      doc.answer = null;
+      doc.question = null;
+      doc.timestamp = null;
+      doc.failureMessage = "";
+    }
+  }
+
+  asking = true;
+  updateButton();
+  say("ask-status", "");
+  const begin = performance.now();
+  const showSeconds = () => {
+    const seconds = Math.floor((performance.now() - begin) / 1000);
+    byId("seconds").textContent = `${seconds} detik`;
+  };
+  showSeconds();
+  byId("seconds").hidden = false;
+  const timer = setInterval(showSeconds, 1000);
+
+  for (let i = 0; i < askQueue.length; i++) {
+    if (stopRequested && i > 0) {
+      const remaining = askQueue[i];
+      remaining.answer = null;
+      const pendingCard = createFailedCard(remaining, "Belum ditanyakan.");
+      byId("answer-area").append(pendingCard);
+      pendingCount++;
+      continue;
+    }
+    if (serverUnreachable && i > 0) {
+      const remaining = askQueue[i];
+      remaining.answer = null;
+      const pendingCard = createFailedCard(remaining, "Belum ditanyakan.");
+      byId("answer-area").append(pendingCard);
+      pendingCount++;
+      continue;
+    }
+    const doc = askQueue[i];
+    const totalDocs = askQueue.length;
+    say("ask-status", `Model sedang membaca ${doc.isPasted ? "Teks tempelan" : `${doc.number}. ${doc.name}`} (${i + 1} dari ${totalDocs}).`);
+    await askSingleDoc(doc, question);
+  }
+
+  clearInterval(timer);
+  byId("seconds").hidden = true;
+  asking = false;
+
+  const parts = [];
+  parts.push("Hasilnya ada di bawah.");
+  if (failedCount > 0) parts.push(`${failedCount} dokumen gagal ditanyakan.`);
+  if (pendingCount > 0) parts.push(`${pendingCount} dokumen belum ditanyakan.`);
+  say("ask-status", parts.join(" "));
+  updateButton();
+}
+
+async function retrySingleDoc(docId) {
+  if (asking || reading || retrying) return;
+  const doc = docList.find((d) => d.id === docId);
+  if (!doc || !doc.ready) return;
+  const question = doc.question || "";
+  const timestamp = doc.timestamp || "";
+  const oldCard = byId("answer-area").querySelector(`[data-doc-id="${docId}"]`);
+  if (!oldCard) return;
+
+  retrying = true;
+  updateButton();
+  try {
+    const body = JSON.stringify({
+      document: doc.text,
+      question,
+      pages: doc.pages || undefined,
+    });
+    const result = await call("POST", "/ask", body, {
+      "Content-Type": "application/json",
+    });
+    doc.answer = result;
+    doc.failureMessage = "";
+    const card = createAnswerCard(doc, question, result);
+    oldCard.replaceWith(card);
+    updateButton();
+  } catch (error) {
+    doc.answer = null;
+    doc.failureMessage = error.message;
+    const card = createFailedCard(doc, error.message);
+    oldCard.replaceWith(card);
+    updateButton();
+  } finally {
+    retrying = false;
+    updateButton();
+  }
+}
+
+function handleStop() {
+  stopRequested = true;
+}
+
+function handleSave() {
+  if (asking || reading || retrying || !docList.some((d) => d.ready && d.question !== null)) return;
+  if (!batchSnapshot) return;
+  function indent(value) {
+    return String(value).split(/\r\n|\r|\n/).map(line => "  " + line).join("\r\n");
+  }
+  const timestamp = batchSnapshot.timestamp || "";
+  const question = batchSnapshot.question || "";
+
+  const lines = [];
+  lines.push("Tanya Dokumen");
+  lines.push(`Ditanyakan: ${timestamp}`);
+  lines.push("Model: qwen4-35b-a3b-compact");
+  lines.push("Pertanyaan:");
+  lines.push(indent(question));
+  lines.push("");
+  lines.push("----------------------------------------");
+
+  for (const doc of docList) {
+    const name = doc.isPasted ? "Teks tempelan" : `${doc.number}. ${doc.name}`;
+    if (!doc.ready) {
+      lines.push(indent(name));
+      lines.push("  Ditolak, jadi tidak ditanyakan.");
+      lines.push(indent(doc.status));
+      continue;
+    }
+    lines.push(indent(name));
+    const review = reviews.get(doc);
+    if (review && review.answer === doc.answer) {
+      lines.push(`Review: ${review.status}`);
+      if (review.note) lines.push(indent(review.note));
+    }
+    const checklist = checks.get(doc);
+    if (checklist) {
+      controls.forEach((control, index) => lines.push(`${control}: ${checklist[index] || "Belum diperiksa"}`));
+    }
+    if (doc.partText) {
+      lines.push("Bagian yang dibaca:");
+      lines.push(indent(doc.partText));
+    }
+    if (doc.notice) {
+      lines.push("Catatan:");
+      lines.push(indent(doc.notice));
+    }
+    if (doc.answer) {
+      const result = doc.answer;
+      const hasQuote = result.quote && result.quote !== "";
+      const hasAnswer = result.answer && result.answer !== "";
+      let hasilPrefix = "";
+      if (result.status === "no_quote") {
+        hasilPrefix = "Peringatan. ";
+      }
+      if (!hasAnswer) {
+        hasilPrefix += "Gagal. ";
+      }
+      lines.push("Hasil:");
+      if (hasilPrefix) {
+        lines.push(indent(`${hasilPrefix}${result.message || ""}`));
+      } else {
+        lines.push("  Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.");
+      }
+      if (result.check) {
+        lines.push("Perlu dicek:");
+        lines.push(indent(result.check));
+      }
+      if (result.answer) {
+        lines.push("Jawaban:");
+        lines.push(indent(result.answer));
+      }
+      if (result.quote) {
+        lines.push("Kutipan dari model:");
+        lines.push(indent(result.quote));
+      }
+      if (result.pages) {
+        lines.push("Tempat kutipan:");
+        lines.push(indent(result.pages));
+      }
+      if (result.support) {
+        lines.push("Penilaian dukungan oleh model:");
+        lines.push(indent(result.support.label + ". " + result.support.reason));
+      }
+    } else {
+      lines.push("Hasil:");
+      if (doc.failureMessage) {
+        lines.push("  Gagal.");
+        lines.push(indent(doc.failureMessage));
+      } else {
+        lines.push("  Belum ditanyakan.");
+      }
+    }
+    lines.push("");
+  }
+
+  const content = lines.join("\r\n");
+  const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+  const encoder = new TextEncoder();
+  const textBytes = encoder.encode(content);
+  const blob = new Blob([bom, textBytes], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Tanya Dokumen ${timestamp}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+
+  savedOnce = true;
+  say("save-status", "File dikirim ke folder unduhan browser.");
+}
+
+function handleDocumentsClick(event) {
+  if (asking || reading || retrying) return;
+  const row = event.target.closest(".document-row");
+  if (!row) return;
+  const docId = row.dataset.docId;
+  const action = event.target.dataset.action;
+  if (action === "view") {
+    handleView(docId);
+  } else if (action === "remove") {
+    handleRemove(docId);
+  } else if (action === "range") {
+    handleRangeSubmit(event, docId);
+  }
+}
+
+async function checkSupport(docId) {
+  if (asking || reading || retrying) return;
+  const doc = docList.find((item) => item.id === docId);
+  const card = byId("answer-area").querySelector(`[data-doc-id="${docId}"]`);
+  if (!doc || !doc.answer || doc.answer.status !== "found" || !card) return;
+  const result = doc.answer;
+  const status = card.querySelector(".support-status");
+  const button = card.querySelector('[data-action="support"]');
+  if (!status || !button) return;
+  retrying = true;
+  delete result.support;
+  button.disabled = true;
+  status.textContent = "Model sedang memeriksa dukungan kutipan.";
+  updateButton();
+  try {
+    const assessment = await call("POST", "/check-support", JSON.stringify({
+      document: doc.text, question: doc.question, answer: result.answer, quote: result.quote,
+    }), { "Content-Type": "application/json" });
+    if (doc.answer !== result) return;
+    result.support = assessment;
+    status.textContent = `Penilaian model: ${assessment.label}. ${assessment.reason}`;
+  } catch (error) {
+    status.textContent = `Belum dinilai. ${error.message}`;
+  } finally {
+    retrying = false;
+    button.disabled = false;
+    updateButton();
+  }
+}
+
+function handleAnswerAreaClick(event) {
+  if (asking || reading || retrying) return;
+  const card = event.target.closest(".answer-card");
+  if (!card) return;
+  const docId = card.dataset.docId;
+  const action = event.target.dataset.action;
+  if (action === "support") {
+    checkSupport(docId);
+  } else if (action === "retry") {
+    retrySingleDoc(docId);
+  } else if (action === "view") {
+    handleView(docId, true);
+  }
+}
+
+async function quit() {
+  if (asking || reading || retrying) return;
+  byId("quit").disabled = true;
+  try {
+    await call("POST", "/quit");
+  } catch (error) {
+    if (!(error instanceof ConnectionError)) {
+      say("quit-status", error.message, true);
+      byId("quit").disabled = false;
+      return;
+    }
+  }
+  ended = true;
+  version += 1;
+  docList = [];
+  docCounter = 0;
+  askQueue = [];
+  askIndex = 0;
+  failedCount = 0;
+  pendingCount = 0;
+  byId("text").value = "";
+  byId("question").value = "";
+  byId("file").value = "";
+  byId("answer-area").replaceChildren();
+  byId("documents").replaceChildren();
+  byId("view-card").hidden = true;
+  byId("view-card").dataset.docId = "";
+  byId("view").textContent = "";
+  byId("main").hidden = true;
+  byId("end").hidden = false;
+  byId("end").focus();
+}
+
+
+// Workspace records live only in this browser session and are cleared on exit.
+let panel = "review";
+let workspaceSignature = "";
+const reviews = new WeakMap();
+const checks = new WeakMap();
+const controls = [
+  "Ruang lingkup dan kewajiban",
+  "Masa berlaku dan penghentian",
+  "Kerahasiaan dan perlindungan data",
+  "Pembayaran dan tingkat layanan",
+  "Bukti atau ketentuan yang belum jelas",
+];
+
+function docName(doc) {
+  return doc.isPasted ? "Teks tempelan" : doc.name;
+}
+
+function goPanel(next) {
+  panel = next;
+  document.querySelectorAll("[data-workspace]").forEach((section) => {
+    section.hidden = section.dataset.workspace !== next;
+  });
+  document.querySelectorAll("[data-panel]").forEach((button) => {
+    if (button.dataset.panel === next) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  workspaceSignature = "";
+  renderWorkspace();
+  window.scrollTo(0, 0);
+}
+
+function fillDocSelect(id) {
+  const select = byId(id);
+  const previous = select.value;
+  const docs = docList.filter((doc) => doc.ready);
+  select.replaceChildren();
+  for (const doc of docs) {
+    const option = document.createElement("option");
+    option.value = doc.id;
+    option.textContent = docName(doc);
+    select.append(option);
+  }
+  if (docs.some((doc) => doc.id === previous)) select.value = previous;
+  select.disabled = docs.length === 0;
+  return docs.find((doc) => doc.id === select.value);
+}
+
+function inspectSource() {
+  const doc = docList.find((item) => item.id === byId("inspect-doc").value && item.ready);
+  const source = byId("inspect-text");
+  const text = doc?.text || "";
+  const quote = doc?.answer?.quote || "";
+  const position = quote ? text.indexOf(quote) : -1;
+  if (position >= 0) {
+    const mark = document.createElement("mark");
+    mark.textContent = quote;
+    source.replaceChildren(document.createTextNode(text.slice(0, position)), mark,
+      document.createTextNode(text.slice(position + quote.length)));
+  } else {
+    source.textContent = text;
+  }
+  const pages = doc?.answer?.pages;
+  byId("inspect-quote").textContent = quote
+    ? quote + (pages ? " · " + pages : "")
+    : "Belum ada kutipan untuk dokumen ini.";
+  const review = doc && reviews.get(doc);
+  const valid = review && review.answer === doc.answer;
+  byId("review-note").value = valid ? review.note : "";
+  byId("review-state").textContent = valid ? review.status : "Belum ditinjau.";
+}
+
+function saveReview(status) {
+  const doc = docList.find((item) => item.id === byId("inspect-doc").value && item.ready);
+  if (!doc || asking || reading || retrying) return;
+  reviews.set(doc, {status, note: byId("review-note").value.trim(), answer: doc.answer});
+  byId("review-state").textContent = status;
+}
+
+function renderLibrary() {
+  const list = byId("library-list");
+  const query = byId("library-search").value.toLocaleLowerCase();
+  list.replaceChildren();
+  const docs = docList.filter((doc) => doc.ready && (
+    docName(doc).toLocaleLowerCase().includes(query) ||
+    doc.text.toLocaleLowerCase().includes(query)
+  ));
+  if (!docs.length) {
+    const p = document.createElement("p");
+    p.className = "soft";
+    p.textContent = "Tidak ada dokumen yang cocok. Tambahkan dokumen di Document review.";
+    list.append(p);
+  }
+  for (const doc of docs) {
+    const row = document.createElement("div");
+    row.className = "list-item";
+    const title = document.createElement("strong");
+    title.textContent = docName(doc);
+    const detail = document.createElement("p");
+    detail.className = "soft";
+    detail.textContent = doc.answer ? "Jawaban tersedia" : "Siap ditanyakan";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiet";
+    button.textContent = "Inspect source";
+    button.addEventListener("click", () => {
+      goPanel("review");
+      byId("inspect-doc").value = doc.id;
+      inspectSource();
+      byId("inspector").scrollIntoView();
+    });
+    row.append(title, detail);
+    const match = query ? doc.text.toLocaleLowerCase().indexOf(query) : -1;
+    if (match >= 0) {
+      const excerpt = document.createElement("p");
+      excerpt.className = "box";
+      excerpt.textContent = doc.text.slice(Math.max(0, match - 80), match + query.length + 120);
+      row.append(excerpt);
+    }
+    row.append(button);
+    list.append(row);
+  }
+}
+
+function renderChecks() {
+  const doc = docList.find((item) => item.id === byId("check-doc").value && item.ready);
+  const list = byId("check-list");
+  list.replaceChildren();
+  if (!doc) {
+    list.textContent = "Tambahkan dokumen di Document review terlebih dahulu.";
+    return;
+  }
+  const values = checks.get(doc) || {};
+  controls.forEach((control, index) => {
+    const row = document.createElement("div");
+    row.className = "list-item";
+    const label = document.createElement("label");
+    label.textContent = control;
+    const select = document.createElement("select");
+    for (const status of ["Belum diperiksa", "Bukti tersedia", "Perlu ditinjau"]) {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      select.append(option);
+    }
+    select.value = values[index] || "Belum diperiksa";
+    select.addEventListener("change", () => {
+      values[index] = select.value;
+      checks.set(doc, values);
+    });
+    label.append(select);
+    row.append(label);
+    list.append(row);
+  });
+}
+
+function renderWorkspace() {
+  const signature = JSON.stringify([panel, state, docList.map((doc) =>
+    [doc.id, doc.ready, doc.name, doc.text, doc.answer])]);
+  if (signature === workspaceSignature) return;
+  workspaceSignature = signature;
+  const docs = docList.filter((doc) => doc.ready);
+  if (panel === "review") {
+    byId("inspector").hidden = docs.length === 0;
+    fillDocSelect("inspect-doc");
+    inspectSource();
+  } else if (panel === "library") {
+    renderLibrary();
+  } else if (panel === "compliance") {
+    fillDocSelect("check-doc");
+    renderChecks();
+  } else if (panel === "evaluation") {
+    const answered = docs.filter((doc) => doc.answer).length;
+    const assessed = docs.filter((doc) => doc.answer?.support).length;
+    byId("evaluation-results").textContent =
+      `Dokumen siap: ${docs.length} · Hasil tersedia: ${answered} · Kutipan dinilai: ${assessed}`;
+  } else if (panel === "settings") {
+    byId("settings-state").textContent = STATES[state] || "Status model belum tersedia.";
+  }
+}
+
+
+function downloadJson(value, filename) {
+  const blob = new Blob([JSON.stringify(value, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+byId("library-export").addEventListener("click", () => {
+  if (asking || reading || retrying) return;
+  const documents = docList.filter((doc) => doc.ready).map((doc) => ({
+    name: docName(doc), text: doc.text,
+  }));
+  if (!documents.length) {
+    byId("library-status").textContent = "Belum ada dokumen untuk diekspor.";
+    return;
+  }
+  downloadJson({format: "trustdoc-text-v1", documents}, "trustdoc-library.json");
+  byId("library-status").textContent = "Ekspor berisi teks dokumen. Simpan di lokasi yang aman.";
+});
+
+byId("library-import").addEventListener("change", async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = "";
+  if (!file || asking || reading || retrying) return;
+  reading = true;
+  updateButton();
+  try {
+    if (file.size > 4 * 1024 * 1024) throw new Error("File terlalu besar.");
+    const data = JSON.parse(await file.text());
+    const docs = data.documents;
+    if (data.format !== "trustdoc-text-v1" || !Array.isArray(docs) ||
+        docs.length < 1 || docs.length > MAX_DOCS ||
+        docs.length + docList.length > MAX_DOCS ||
+        docs.some((doc) => !doc || typeof doc.name !== "string" ||
+          !doc.name.trim() || doc.name.length > 200 || typeof doc.text !== "string" ||
+          !doc.text.trim() || doc.text.length > 120000)) {
+      throw new Error("Format tidak valid atau kapasitas lima dokumen terlampaui.");
+    }
+    for (const item of docs) {
+      const number = nextDocNumber();
+      docList.push({
+        id: String(number), number, name: item.name, text: item.text,
+        ready: true, isPasted: false, pages: null, part: null, partText: "",
+        notice: "Teks impor. Nomor halaman sumber tidak tersedia.",
+        status: "Teks diimpor.", answer: null, question: null, timestamp: null,
+      });
+    }
+    renderDocList();
+    updateDocStatus();
+    byId("library-status").textContent = docs.length + " dokumen teks diimpor.";
+  } catch (error) {
+    byId("library-status").textContent = error instanceof SyntaxError
+      ? "JSON tidak valid." : error.message;
+  } finally {
+    reading = false;
+    updateButton();
+  }
+});
+
+
+byId("retrieval-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (asking || reading || retrying) return;
+  const question = byId("retrieval-question").value.trim();
+  if (!question) return;
+  const documents = docList.filter((doc) => doc.ready);
+  if (!documents.length) {
+    byId("retrieval-status").textContent = "Tambahkan dokumen yang bisa dibaca dulu.";
+    return;
+  }
+  const method = byId("retrieval-method").value;
+  const topK = Number(byId("retrieval-top-k").value);
+  if (!Number.isInteger(topK) || topK < 1 || topK > 10) {
+    byId("retrieval-status").textContent = "Top-k harus antara 1 dan 10.";
+    return;
+  }
+  const status = byId("retrieval-status");
+  const resultArea = byId("retrieval-results");
+  resultArea.replaceChildren();
+  resultArea.hidden = true;
+  retrying = true;
+  updateButton();
+  byId("retrieval-ask").disabled = true;
+  status.textContent = method === "semantic" || method === "hybrid"
+    ? "Pencarian lokal dan penilaian bukti sedang berlangsung."
+    : "Pencarian dan penilaian bukti sedang berlangsung.";
+  try {
+    const payload = {
+      question,
+      method,
+      top_k: topK,
+      documents: documents.map((doc) => ({
+        id: doc.id,
+        name: docName(doc),
+        text: doc.text,
+        pages: doc.pages,
+      })),
+    };
+    const result = await call("POST", "/retrieve", JSON.stringify(payload),
+      {"Content-Type": "application/json"});
+    const title = document.createElement("h2");
+    title.textContent = result.status === "abstained" ? "Belum ada jawaban terverifikasi" : "Jawaban";
+    const answer = document.createElement("p");
+    answer.textContent = result.answer || result.message || "Tidak ada jawaban.";
+    resultArea.append(title, answer);
+    for (const claim of result.claims || []) {
+      const card = document.createElement("div");
+      card.className = "box";
+      const text = document.createElement("p");
+      text.textContent = claim.text + " — " + claim.verdict;
+      const reason = document.createElement("p");
+      reason.className = "soft";
+      reason.textContent = claim.reason;
+      card.append(text, reason);
+      if (claim.citation) {
+        const citation = document.createElement("p");
+        citation.textContent = "“" + claim.citation.quote + "” · " +
+          claim.citation.document_name + " · offset " + claim.citation.start +
+          (claim.citation.page_start
+            ? " · PDF page " + claim.citation.page_start +
+              (claim.citation.page_end !== claim.citation.page_start
+                ? "–" + claim.citation.page_end : "")
+            : "");
+        card.append(citation);
+      }
+      resultArea.append(card);
+    }
+    const methods = {
+      whole: "Whole-document baseline",
+      lexical: "BM25 lexical",
+      semantic: "MiniLM semantic",
+      hybrid: "Reciprocal-rank hybrid",
+    };
+    const list = document.createElement("p");
+    list.className = "soft";
+    list.textContent = methods[result.method] + " · top-k " + result.top_k +
+      " · " + (result.retrieved || []).length + " passages examined" +
+      (result.segmentation === "single_answer_fallback"
+        ? " · single-answer fallback; claim boundaries may need review" : "");
+    resultArea.append(list);
+    if (result.limitations) {
+      const limitation = document.createElement("p");
+      limitation.className = "soft";
+      limitation.textContent = result.limitations;
+      resultArea.append(limitation);
+    }
+    resultArea.hidden = false;
+    status.textContent = result.message || "Pencarian selesai.";
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    retrying = false;
+    byId("retrieval-ask").disabled = false;
+    updateButton();
+  }
+});
+
+byId("pilot-metrics").addEventListener("change", async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  const report = byId("pilot-report");
+  try {
+    if (file.size > 1024 * 1024) throw new Error("File terlalu besar.");
+    const data = JSON.parse(await file.text());
+    if (!Number.isInteger(data.n) || data.n < 1 || !data.rates ||
+        typeof data.model !== "string") throw new Error("Format laporan tidak valid.");
+    report.replaceChildren();
+    const heading = document.createElement("p");
+    heading.textContent = "Model: " + data.model + " · Kasus: " + data.n +
+      " · Adapter: " + (typeof data.adapter === "string" ? data.adapter : "baseline");
+    report.append(heading);
+    for (const [key, label] of [
+      ["valid_json", "JSON valid"], ["answer_exact", "Jawaban tepat"],
+      ["evidence_exact", "Kutipan tepat"], ["joint_exact", "Keduanya tepat"],
+      ["unsupported_evidence", "Kutipan di luar sumber"],
+    ]) {
+      const value = data.rates[key];
+      if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1)
+        throw new Error("Metrik tidak valid.");
+      const row = document.createElement("p");
+      row.textContent = label + ": " + (100 * value).toFixed(1) + "%";
+      report.append(row);
+    }
+    const note = document.createElement("p");
+    note.className = "soft";
+    note.textContent = "Hasil berasal dari file yang dipilih. Periksa data dan protokol sebelum membandingkan model.";
+    report.append(note);
+  } catch (error) {
+    report.textContent = error instanceof SyntaxError ? "JSON tidak valid." : error.message;
+  }
+});
+
+byId("evaluation-file").addEventListener("change", async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  const report = byId("evaluation-report");
+  try {
+    if (file.size > 2 * 1024 * 1024) throw new Error("Dataset terlalu besar.");
+    const rows = JSON.parse(await file.text());
+    if (!Array.isArray(rows) || !rows.length || rows.some((row) =>
+      !row || !["reference", "prediction", "source", "quote"].every((key) => typeof row[key] === "string") ||
+      typeof row.expectedAbstain !== "boolean" || typeof row.abstained !== "boolean")) {
+      throw new Error("Format dataset tidak valid.");
+    }
+    const norm = (text) => text.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+    const answered = rows.filter((row) => !row.abstained);
+    const exact = rows.filter((row) => row.expectedAbstain === row.abstained &&
+      (row.abstained || norm(row.reference) === norm(row.prediction))).length;
+    const quoted = answered.filter((row) => row.quote.trim() && row.source.includes(row.quote)).length;
+    const abstain = rows.filter((row) => row.expectedAbstain === row.abstained).length;
+    const expectedAnswers = rows.filter((row) => !row.expectedAbstain);
+    const falseAnswers = rows.filter((row) => row.expectedAbstain && !row.abstained).length;
+    const falseAbstains = expectedAnswers.filter((row) => row.abstained).length;
+    function tokenF1(reference, prediction) {
+      const gold = norm(reference).split(" ").filter(Boolean);
+      const predicted = norm(prediction).split(" ").filter(Boolean);
+      if (!gold.length || !predicted.length) return 0;
+      const remaining = [...gold];
+      let matched = 0;
+      for (const token of predicted) {
+        const index = remaining.indexOf(token);
+        if (index >= 0) { matched++; remaining.splice(index, 1); }
+      }
+      return 2 * matched / (gold.length + predicted.length);
+    }
+    const f1 = expectedAnswers.reduce((sum, row) =>
+      sum + (row.abstained ? 0 : tokenF1(row.reference, row.prediction)), 0);
+    const mean = expectedAnswers.length ? (100 * f1 / expectedAnswers.length).toFixed(1) + "%" : "N/A";
+    report.textContent = [
+      `Kasus: ${rows.length} · Exact match: ${exact}/${rows.length}`,
+      `Token F1 rata-rata: ${mean}`,
+      `Keputusan abstain cocok: ${abstain}/${rows.length}`,
+      `Jawaban keliru pada kasus abstain: ${falseAnswers}/${rows.length - expectedAnswers.length}`,
+      `Abstain keliru pada kasus terjawab: ${falseAbstains}/${expectedAnswers.length}`,
+      `Kutipan ditemukan: ${quoted}/${answered.length} jawaban`,
+      "Keberadaan kutipan belum membuktikan dukungan semantik.",
+    ].join("\n");
+  } catch (error) {
+    report.textContent = error instanceof SyntaxError ? "JSON tidak valid." : error.message;
+  }
+});
+
+byId("retrieval-metrics").addEventListener("change", async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  const report = byId("retrieval-metrics-report");
+  report.replaceChildren();
+  try {
+    if (file.size > 1024 * 1024) throw new Error("Hasil evaluasi terlalu besar.");
+    const result = JSON.parse(await file.text());
+    const methods = ["whole", "lexical", "semantic", "hybrid"];
+    const splits = ["development", "heldout"];
+    if (!result || typeof result !== "object" || !result.metrics ||
+        !splits.every((split) => result.metrics[split] &&
+          result.top_k_settings.every((k) => result.metrics[split][String(k)] &&
+            methods.every((method) => result.metrics[split][String(k)][method] &&
+              Number.isInteger(result.metrics[split][String(k)][method].queries) &&
+              Array.isArray(result.metrics[split][String(k)][method].rows))))) {
+      throw new Error("Format hasil retrieval tidak valid.");
+    }
+    const heading = document.createElement("p");
+    heading.textContent = result.title + " · frozen " + result.frozen_on;
+    report.append(heading);
+    for (const split of splits) {
+      const subheading = document.createElement("h3");
+      subheading.textContent = split === "heldout" ? "Held-out cases" : "Development cases";
+      report.append(subheading);
+      for (const k of result.top_k_settings) {
+        const label = document.createElement("p");
+        label.textContent = "Top-k " + k;
+        report.append(label);
+        const table = document.createElement("table");
+        const header = document.createElement("tr");
+        for (const name of ["Metode", "Evidence Recall@K", "MRR", "p50 ms", "p95 ms", "Retrieval failures"]) {
+          const cell = document.createElement("th");
+          cell.scope = "col";
+          cell.textContent = name;
+          header.append(cell);
+        }
+        table.append(header);
+        for (const method of methods) {
+          const data = result.metrics[split][String(k)][method];
+          const row = document.createElement("tr");
+          const values = [method, data.evidence_recall_at_k, data.mrr,
+            data.latency_ms_p50, data.latency_ms_p95, data.retrieval_failures];
+          for (let index = 0; index < values.length; index++) {
+            const cell = document.createElement(index === 0 ? "th" : "td");
+            if (index === 0) cell.scope = "row";
+            const value = values[index];
+            if (index === 1 || index === 2) {
+              if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1)
+                throw new Error("Metrik retrieval tidak valid.");
+              cell.textContent = (100 * value).toFixed(1) + "%";
+            } else if (index === 3 || index === 4) {
+              if (typeof value !== "number" || !Number.isFinite(value) || value < 0)
+                throw new Error("Latency tidak valid.");
+              cell.textContent = value.toFixed(1);
+            } else cell.textContent = String(value);
+            row.append(cell);
+          }
+          table.append(row);
+        }
+        report.append(table);
+      }
+    }
+    const note = document.createElement("p");
+    note.className = "soft";
+    note.textContent = result.evaluation_note || "Ranking metrics only.";
+    report.append(note);
+  } catch (error) {
+    report.textContent = error instanceof SyntaxError ? "JSON tidak valid." : error.message;
+  }
+});
+
+byId("live-metrics").addEventListener("change", async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  const report = byId("live-metrics-report");
+  report.replaceChildren();
+  try {
+    if (file.size > 2 * 1024 * 1024) throw new Error("Hasil evaluasi terlalu besar.");
+    const result = JSON.parse(await file.text());
+    const data = result && result.aggregation;
+    const methods = ["whole", "lexical", "semantic", "hybrid"];
+    if (!result || typeof result !== "object" || !data ||
+        !Number.isInteger(data.runs) || !Array.isArray(result.cases) ||
+        !result.by_method || !methods.every((method) => result.by_method[method])) {
+      throw new Error("Format hasil evaluasi generasi tidak valid.");
+    }
+    const heading = document.createElement("p");
+    heading.textContent = result.model_id + " · top-k " + result.top_k +
+      " · " + result.cases.length + " kasus beku · " + result.run_at_utc;
+    report.append(heading);
+    const table = document.createElement("table");
+    for (const [label, key] of [
+      ["Jawaban tepat", "answer_exact_rate"],
+      ["Token F1 rata-rata", "answer_token_f1_mean"],
+      ["Kutipan valid", "citation_validity"],
+      ["Dukungan klaim benar", "claim_support_correctness"],
+      ["Abstensi benar", "correct_abstention_rate"],
+      ["Jawaban tanpa dukungan", "unsupported_answer_rate"],
+      ["Abstensi keliru", "false_abstention_rate"],
+      ["Evidence recall", "mean_retrieved_evidence_fraction"],
+    ]) {
+      const row = document.createElement("tr");
+      const name = document.createElement("th");
+      name.scope = "row";
+      name.textContent = label;
+      const value = document.createElement("td");
+      const metric = data[key];
+      if (metric === null) value.textContent = "N/A";
+      else if (typeof metric === "number" && Number.isFinite(metric) && metric >= 0 && metric <= 1)
+        value.textContent = (100 * metric).toFixed(1) + "%";
+      else throw new Error("Metrik generasi tidak valid.");
+      row.append(name, value);
+      table.append(row);
+    }
+    for (const [label, key] of [["p50 ms", "latency_ms_p50"], ["p95 ms", "latency_ms_p95"]]) {
+      const row = document.createElement("tr");
+      const name = document.createElement("th");
+      name.scope = "row";
+      name.textContent = label;
+      const value = document.createElement("td");
+      if (typeof data[key] !== "number" || !Number.isFinite(data[key]) || data[key] < 0)
+        throw new Error("Latency tidak valid.");
+      value.textContent = data[key].toFixed(1);
+      row.append(name, value);
+      table.append(row);
+    }
+    report.append(table);
+    const perMethod = document.createElement("div");
+    for (const method of methods) {
+      const metrics = result.by_method[method];
+      const line = document.createElement("p");
+      function percent(value) {
+        if (value === null) return "N/A";
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1)
+          throw new Error("Metrik metode tidak valid.");
+        return (100 * value).toFixed(1) + "%";
+      }
+      line.textContent = method + " · exact " + percent(metrics.answer_exact_rate) +
+        " · F1 " + percent(metrics.answer_token_f1_mean) +
+        " · citation " + percent(metrics.citation_validity) +
+        " · claim support " + percent(metrics.claim_support_correctness) +
+        " · correct abstention " + percent(metrics.correct_abstention_rate) +
+        " · p50 " + metrics.latency_ms_p50 + " ms";
+      perMethod.append(line);
+    }
+    report.append(perMethod);
+    const note = document.createElement("p");
+    note.className = "soft";
+    note.textContent = result.method_note || "Small synthetic evaluation; inspect per-case rows.";
+    report.append(note);
+  } catch (error) {
+    report.textContent = error instanceof SyntaxError ? "JSON tidak valid." : error.message;
+  }
+});
+
+document.querySelectorAll("[data-panel]").forEach((button) => {
+  button.addEventListener("click", () => goPanel(button.dataset.panel));
+});
+document.querySelectorAll("[data-go]").forEach((button) => {
+  button.addEventListener("click", () => goPanel(button.dataset.go));
+});
+byId("inspect-doc").addEventListener("change", inspectSource);
+byId("review-accept").addEventListener("click", () => saveReview("Reviewed"));
+byId("review-follow").addEventListener("click", () => saveReview("Needs review"));
+byId("library-search").addEventListener("input", renderLibrary);
+byId("check-doc").addEventListener("change", renderChecks);
+byId("experiment-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const plan = {
+    model: byId("exp-model").value.trim(),
+    method: byId("exp-method").value,
+    dataset: byId("exp-data").value.trim(),
+    seed: Number(byId("exp-seed").value),
+    status: "planned",
+  };
+  const blob = new Blob([JSON.stringify(plan, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "trustdoc-experiment-plan.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  byId("experiment-status").textContent = "Rencana disiapkan untuk diunduh. Pelatihan belum dijalankan.";
+});
+
+byId("retry").addEventListener("click", retry);
+byId("file").addEventListener("click", () => { byId("file").value = ""; });
+byId("file").addEventListener("change", handleFileChange);
+byId("text").addEventListener("input", handleTextChange);
+byId("question").addEventListener("input", updateButton);
+byId("form").addEventListener("submit", ask);
+byId("documents").addEventListener("click", handleDocumentsClick);
+byId("answer-area").addEventListener("click", handleAnswerAreaClick);
+byId("stop").addEventListener("click", handleStop);
+byId("save").addEventListener("click", handleSave);
+byId("quit").addEventListener("click", quit);
+
+byId("text").value = "";
+byId("question").value = "";
+byId("file").value = "";
+watchState();
+</script>
+</body>
+</html>

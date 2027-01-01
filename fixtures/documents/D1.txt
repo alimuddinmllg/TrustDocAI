@@ -1,0 +1,6 @@
+Fictional document. Storage service agreement SA-01.
+1. The provider, Lumen Café Storage, keeps boxes for the client, Maple Test Studio.
+2. The monthly fee is 240 credits.
+3. The late fee is 15 credits for each week of delay.
+4. The client may end this agreement with 30 days of written notice.
+5. The provider may end this agreement with 10 days of written notice if two fees are unpaid.

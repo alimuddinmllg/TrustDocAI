@@ -1,0 +1,161 @@
+[
+  {
+    "name": "example",
+    "args": [
+      "fixtures/parts/example.jsonl"
+    ],
+    "exit": 0,
+    "text": "example.txt"
+  },
+  {
+    "name": "all-exact",
+    "args": [
+      "fixtures/parts/all-exact.jsonl"
+    ],
+    "exit": 0,
+    "text": "all-exact.txt"
+  },
+  {
+    "name": "content",
+    "args": [
+      "fixtures/parts/content.jsonl"
+    ],
+    "exit": 0,
+    "text": "content.txt"
+  },
+  {
+    "name": "content-more",
+    "args": [
+      "fixtures/parts/content-more.jsonl"
+    ],
+    "exit": 0,
+    "text": "content-more.txt"
+  },
+  {
+    "name": "content-edges",
+    "args": [
+      "fixtures/parts/content-edges.jsonl"
+    ],
+    "exit": 0,
+    "text": "content-edges.txt"
+  },
+  {
+    "name": "quote",
+    "args": [
+      "fixtures/parts/quote.jsonl"
+    ],
+    "exit": 0,
+    "text": "quote.txt"
+  },
+  {
+    "name": "quote-more",
+    "args": [
+      "fixtures/parts/quote-more.jsonl"
+    ],
+    "exit": 0,
+    "text": "quote-more.txt"
+  },
+  {
+    "name": "quote-edges",
+    "args": [
+      "fixtures/parts/quote-edges.jsonl"
+    ],
+    "exit": 0,
+    "text": "quote-edges.txt"
+  },
+  {
+    "name": "form",
+    "args": [
+      "fixtures/parts/form.jsonl"
+    ],
+    "exit": 0,
+    "text": "form.txt"
+  },
+  {
+    "name": "form-more",
+    "args": [
+      "fixtures/parts/form-more.jsonl"
+    ],
+    "exit": 0,
+    "text": "form-more.txt"
+  },
+  {
+    "name": "form-edges",
+    "args": [
+      "fixtures/parts/form-edges.jsonl"
+    ],
+    "exit": 0,
+    "text": "form-edges.txt"
+  },
+  {
+    "name": "skipped-lines",
+    "args": [
+      "fixtures/parts/skipped-lines.jsonl"
+    ],
+    "exit": 0,
+    "text": "skipped-lines.txt"
+  },
+  {
+    "name": "no-argument",
+    "args": [],
+    "exit": 2,
+    "stderr": "Cara pakai: python -m answer_check.parts RESULTS\n"
+  },
+  {
+    "name": "two-arguments",
+    "args": [
+      "fixtures/parts/example.jsonl",
+      "fixtures/parts/example.jsonl"
+    ],
+    "exit": 2,
+    "stderr": "Cara pakai: python -m answer_check.parts RESULTS\n"
+  },
+  {
+    "name": "missing-file",
+    "args": [
+      "fixtures/parts/missing-file.jsonl"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak bisa dibuka: fixtures/parts/missing-file.jsonl\n"
+  },
+  {
+    "name": "folder",
+    "args": [
+      "fixtures/parts"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak bisa dibuka: fixtures/parts\n"
+  },
+  {
+    "name": "not-utf-8",
+    "args": [
+      "fixtures/parts/not-utf-8.jsonl"
+    ],
+    "exit": 2,
+    "stderr": "File hasil bukan teks UTF-8: fixtures/parts/not-utf-8.jsonl\n"
+  },
+  {
+    "name": "empty-file",
+    "args": [
+      "fixtures/parts/empty-file.jsonl"
+    ],
+    "exit": 2,
+    "stderr": "File hasil kosong: fixtures/parts/empty-file.jsonl\n"
+  },
+  {
+    "name": "bad-line",
+    "args": [
+      "fixtures/parts/bad-line.jsonl"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 3.\n"
+  },
+  {
+    "name": "repeated-id",
+    "args": [
+      "fixtures/parts/repeated-id.jsonl"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 2.\n"
+  }
+]

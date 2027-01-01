@@ -1,0 +1,147 @@
+1. Q1: BENAR
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: "30 days"
+   Kutipan: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Alasan: Isi jawaban benar dan kutipannya tepat.
+
+2. Q5: BENAR
+   Pertanyaan: Where does the borrower return items?
+   Jawaban: "Room B7"
+   Kutipan: "The borrower returns every item to the desk in Room B7."
+   Seharusnya: "Room B7"
+   Alasan: Isi jawaban benar dan kutipannya tepat.
+
+3. Q3: BENAR
+   Pertanyaan: How many boxes may the client store?
+   Jawaban: (tidak menjawab)
+   Seharusnya: (tidak menjawab)
+   Alasan: Memang tidak menjawab, karena dokumen tidak memuat jawabannya.
+
+4. Q6: BENAR
+   Pertanyaan: What is the charge for each day of late return?
+   Jawaban: (tidak menjawab)
+   Seharusnya: (tidak menjawab)
+   Alasan: Memang tidak menjawab, karena dokumen tidak memuat jawabannya.
+
+5. Q3: SALAH
+   Pertanyaan: How many boxes may the client store?
+   Jawaban: "240"
+   Kutipan: "The monthly fee is 240 credits."
+   Seharusnya: (tidak menjawab)
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+6. Q6: SALAH
+   Pertanyaan: What is the charge for each day of late return?
+   Jawaban: "50 credits"
+   Kutipan: "The deposit for a camera is 50 credits."
+   Seharusnya: (tidak menjawab)
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+7. Q2: SALAH
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban: (tidak menjawab)
+   Seharusnya: "15 credits"
+   Alasan: Tidak menjawab, padahal jawabannya ada di dokumen.
+
+8. Q4: SALAH
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: (tidak menjawab)
+   Seharusnya: "3 days"
+   Alasan: Tidak menjawab, padahal jawabannya ada di dokumen.
+
+9. Q1: SALAH
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: "60 days"
+   Kutipan: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+10. Q5: SALAH
+   Pertanyaan: Where does the borrower return items?
+   Jawaban: "Room B1"
+   Kutipan: "The borrower returns every item to the desk in Room B7."
+   Seharusnya: "Room B7"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+11. Q1: SALAH
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: "10 days"
+   Kutipan: "The provider may end this agreement with 10 days of written notice if two fees are unpaid."
+   Seharusnya: "30 days"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+12. Q4: SALAH
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: "14 days"
+   Kutipan: "A standard loan lasts 14 days."
+   Seharusnya: "3 days"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+13. Q2: SALAH
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban: "15 credits"
+   Kutipan: "The late fee is 15 credits for each week of delay."
+   Seharusnya: "15 credits"
+   Alasan: Kutipannya tidak tepat, jadi jawaban ini tidak terbukti.
+
+14. Q4: SALAH
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: "3 days"
+   Kutipan: "A camera loan takes 3 days."
+   Seharusnya: "3 days"
+   Alasan: Kutipannya tidak tepat, jadi jawaban ini tidak terbukti.
+
+15. Q2: SALAH
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban: "15 credits"
+   Kutipan: "15 credits"
+   Seharusnya: "15 credits"
+   Alasan: Kutipannya tidak tepat, jadi jawaban ini tidak terbukti.
+
+16. Q5: SALAH
+   Pertanyaan: Where does the borrower return items?
+   Jawaban: "Room B7"
+   Kutipan: "The desk in Room B7 is open on weekdays."
+   Seharusnya: "Room B7"
+   Alasan: Kutipannya tidak tepat, jadi jawaban ini tidak terbukti.
+
+17. Q1: SALAH
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: "30 days"
+   Kutipan: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Alasan: Jawaban menunjuk dokumen lain, bukan dokumen untuk pertanyaan ini.
+
+18. Q4: SALAH
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: "3 days"
+   Kutipan: "A camera loan lasts 3 days."
+   Seharusnya: "3 days"
+   Alasan: Jawaban menunjuk dokumen lain, bukan dokumen untuk pertanyaan ini.
+
+19. Q2: SALAH
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban: (tidak terbaca)
+   Seharusnya: "15 credits"
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+20. Q4: SALAH
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: (tidak terbaca)
+   Seharusnya: "3 days"
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+21. Q3: SALAH
+   Pertanyaan: How many boxes may the client store?
+   Jawaban: (tidak terbaca)
+   Seharusnya: (tidak menjawab)
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+22. Q1: SALAH
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: (tidak terbaca)
+   Seharusnya: "30 days"
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+Jumlah: 22 jawaban, 4 benar, 18 salah.

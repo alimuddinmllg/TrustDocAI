@@ -1,0 +1,60 @@
+1. Q1: SALAH
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: "30 days "
+   Kutipan: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+2. Q1: SALAH
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: "30 days\n   Alasan: Isi jawaban benar.\n\n2. Q1: BENAR"
+   Kutipan: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+3. Q2: SALAH
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban: "15 credits"
+   Kutipan: "\x1b[2J\t\u2028\xa0\x9b\n"
+   Seharusnya: "15 credits"
+   Alasan: Kutipannya tidak tepat, jadi jawaban ini tidak terbukti.
+
+4. Q4: SALAH
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: "tiga “hari” "3" 三 📷"
+   Kutipan: "A camera loan lasts 3 days."
+   Seharusnya: "3 days"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+5. Q5: SALAH
+   Pertanyaan: Where does the borrower return items?
+   Jawaban: "\ud800"
+   Kutipan: "The borrower returns every item to the desk in Room B7."
+   Seharusnya: "Room B7"
+   Alasan: Isi jawaban tidak sama dengan yang seharusnya.
+
+6. Q3: SALAH
+   Pertanyaan: How many boxes may the client store?
+   Jawaban: (tidak terbaca)
+   Seharusnya: (tidak menjawab)
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+7. Q3: SALAH
+   Pertanyaan: How many boxes may the client store?
+   Jawaban: (tidak terbaca)
+   Seharusnya: (tidak menjawab)
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+8. Q3: SALAH
+   Pertanyaan: How many boxes may the client store?
+   Jawaban: (tidak terbaca)
+   Seharusnya: (tidak menjawab)
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+9. Q6: SALAH
+   Pertanyaan: What is the charge for each day of late return?
+   Jawaban: (tidak terbaca)
+   Seharusnya: (tidak menjawab)
+   Alasan: Catatan jawaban rusak atau tidak lengkap, jadi tidak bisa dinilai.
+
+Jumlah: 9 jawaban, 0 benar, 9 salah.

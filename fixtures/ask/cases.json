@@ -1,0 +1,785 @@
+{
+ "documents": [
+  {
+   "name": "txt-utf8",
+   "file": "a.txt",
+   "hex": "202042696179612073657761203430206b72656469742e0d0a4261726973206475610d0a",
+   "text": "Biaya sewa 40 kredit.\nBaris dua"
+  },
+  {
+   "name": "txt-upper-name",
+   "file": "A.B.TXT",
+   "hex": "782079",
+   "text": "x y"
+  },
+  {
+   "name": "txt-bom",
+   "file": "a.txt",
+   "hex": "efbbbfc3a9",
+   "text": "\u00e9"
+  },
+  {
+   "name": "txt-utf16",
+   "file": "a.txt",
+   "hex": "fffee9000d006200",
+   "text": "\u00e9\nb"
+  },
+  {
+   "name": "txt-utf16-be",
+   "file": "a.txt",
+   "hex": "feff00e9",
+   "text": "\u00e9"
+  },
+  {
+   "name": "txt-1252",
+   "file": "a.txt",
+   "hex": "636166e920937894",
+   "text": "caf\u00e9 \u201cx\u201d"
+  },
+  {
+   "name": "txt-undecodable",
+   "file": "a.txt",
+   "hex": "81ff",
+   "error": "File teks ini tidak bisa dibaca."
+  },
+  {
+   "name": "txt-nul",
+   "file": "a.txt",
+   "hex": "610062",
+   "error": "File teks ini tidak bisa dibaca."
+  },
+  {
+   "name": "txt-odd-utf16",
+   "file": "a.txt",
+   "hex": "fffe61",
+   "error": "File teks ini tidak bisa dibaca."
+  },
+  {
+   "name": "txt-empty",
+   "file": "a.txt",
+   "hex": "200d0a20",
+   "error": "Dokumen ini tidak berisi teks yang bisa dibaca."
+  },
+  {
+   "name": "old-word",
+   "file": "a.doc",
+   "hex": "78",
+   "error": "Jenis file ini belum bisa dibaca. Pilih file .docx, .pdf atau .txt, atau tempel teksnya."
+  },
+  {
+   "name": "no-ending",
+   "file": "txt",
+   "hex": "78",
+   "error": "Jenis file ini belum bisa dibaca. Pilih file .docx, .pdf atau .txt, atau tempel teksnya."
+  },
+  {
+   "name": "txt-limit",
+   "file": "a.txt",
+   "fill": [
+    "a",
+    120000
+   ],
+   "text": [
+    "a",
+    120000
+   ]
+  },
+  {
+   "name": "txt-over",
+   "file": "a.txt",
+   "fill": [
+    "a",
+    120001
+   ],
+   "error": "Dokumen ini terlalu panjang: 120001 karakter. Batasnya 120000. Tempel bagian yang Anda perlukan saja."
+  },
+  {
+   "name": "txt-huge",
+   "file": "a.txt",
+   "fill": [
+    "a",
+    10485761
+   ],
+   "error": "File ini terlalu besar."
+  },
+  {
+   "name": "word-lines",
+   "file": "s.DOCX",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Satu</w:t></w:r><w:r><w:t xml:space=\"preserve\"> dua</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Tiga</w:t></w:r></w:p></w:body></w:document>",
+   "text": "Satu dua\nTiga"
+  },
+  {
+   "name": "word-strict",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://purl.oclc.org/ooxml/wordprocessingml/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Satu</w:t></w:r></w:p></w:body></w:document>",
+   "text": "Satu"
+  },
+  {
+   "name": "word-marks",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:pPr><w:tabs><w:tab w:val=\"left\" w:pos=\"1\"/></w:tabs></w:pPr><w:r><w:t>a</w:t><w:tab/><w:t>b</w:t><w:br/><w:t>c</w:t><w:cr/><w:t>d</w:t><w:noBreakHyphen/><w:t>e</w:t></w:r></w:p></w:body></w:document>",
+   "text": "a\tb\nc\nd-e"
+  },
+  {
+   "name": "word-table",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Tarif</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p><w:r><w:t xml:space=\"preserve\">Sewa</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t xml:space=\"preserve\">40 kredit</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">per hari</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:p><w:r><w:t xml:space=\"preserve\">Denda</w:t></w:r></w:p></w:tc><w:tc><w:tbl><w:tr><w:tc><w:p><w:r><w:t xml:space=\"preserve\">5</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t xml:space=\"preserve\">6</w:t></w:r></w:p></w:tc></w:tr></w:tbl></w:tc><w:tc><w:p><w:r><w:t xml:space=\"preserve\">7</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t xml:space=\"preserve\">Akhir</w:t></w:r></w:p></w:body></w:document>",
+   "text": "Tarif\nSewa\t40 kredit per hari\nDenda\t5 6\t7\nAkhir"
+  },
+  {
+   "name": "word-left-out",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Tetap </w:t></w:r><w:del><w:r><w:delText>lama</w:delText></w:r></w:del><w:ins><w:r><w:t xml:space=\"preserve\">baru </w:t></w:r></w:ins><w:moveFrom><w:r><w:t>pindah</w:t></w:r></w:moveFrom><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:txbxContent><w:p><w:r><w:t>kotak</w:t></w:r></w:p></w:txbxContent></mc:Choice><mc:Fallback><w:t>cadangan</w:t></mc:Fallback></mc:AlternateContent><w:t>x</w:t></w:r></w:p></w:body></w:document>",
+   "text": "Tetap baru x"
+  },
+  {
+   "name": "word-markup-as-text",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">&lt;script&gt;alert(1)&lt;/script&gt; &amp; x</w:t></w:r></w:p></w:body></w:document>",
+   "text": "<script>alert(1)</script> & x"
+  },
+  {
+   "name": "word-doctype",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><!DOCTYPE d [<!ENTITY e \"aaaa\">]><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">&e;</w:t></w:r></w:p></w:body></w:document>",
+   "error": "File Word ini tidak bisa dibaca."
+  },
+  {
+   "name": "word-external",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><!DOCTYPE d [<!ENTITY e SYSTEM \"file:///C:/Windows/win.ini\">]><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">&e;</w:t></w:r></w:p></w:body></w:document>",
+   "error": "File Word ini tidak bisa dibaca."
+  },
+  {
+   "name": "word-broken",
+   "file": "s.docx",
+   "xml": "<w:document>",
+   "error": "File Word ini tidak bisa dibaca."
+  },
+  {
+   "name": "word-not-zip",
+   "file": "s.docx",
+   "hex": "68656c6c6f",
+   "error": "File Word ini tidak bisa dibaca."
+  },
+  {
+   "name": "word-no-main",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">a</w:t></w:r></w:p></w:body></w:document>",
+   "part": "word/other.xml",
+   "error": "File Word ini tidak bisa dibaca."
+  },
+  {
+   "name": "word-other-xml",
+   "file": "s.docx",
+   "xml": "<a><t>x</t></a>",
+   "error": "Dokumen ini tidak berisi teks yang bisa dibaca."
+  },
+  {
+   "name": "word-bomb",
+   "file": "s.docx",
+   "xml_fill": 22020096,
+   "error": "File ini terlalu besar."
+  },
+  {
+   "name": "word-empty",
+   "file": "s.docx",
+   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><w:t xml:space=\"preserve\"></w:t></w:r></w:p></w:body></w:document>",
+   "error": "Dokumen ini tidak berisi teks yang bisa dibaca."
+  }
+ ],
+ "answers": [
+  {
+   "name": "once",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"50 credits\", \"evidence\": \"The deposit is 50 credits.\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "50 credits",
+    "quote": "The deposit is 50 credits.",
+    "parts": [
+     [
+      "The deposit is 50 credits.",
+      true
+     ],
+     [
+      " The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "twice",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"15 credits\", \"evidence\": \"The fee is 15 credits.\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "15 credits",
+    "quote": "The fee is 15 credits.",
+    "parts": [
+     [
+      "The deposit is 50 credits. ",
+      false
+     ],
+     [
+      "The fee is 15 credits.",
+      true
+     ],
+     [
+      "\nReturn it to Room B7. ",
+      false
+     ],
+     [
+      "The fee is 15 credits.",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "name": "fenced",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "```json\n{\"answer\": \"50 credits\", \"evidence\": \"The deposit is 50 credits.\"}\n```",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "50 credits",
+    "quote": "The deposit is 50 credits.",
+    "parts": [
+     [
+      "The deposit is 50 credits.",
+      true
+     ],
+     [
+      " The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "other-white-space",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \" B7 \", \"evidence\": \" credits. Return  it \"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "B7",
+    "quote": "credits. Return  it",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 ",
+      false
+     ],
+     [
+      "credits.\nReturn it",
+      true
+     ],
+     [
+      " to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "not-found",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"NOT_FOUND\", \"evidence\": \"\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "not_found",
+    "message": "Model tidak menemukan jawabannya di dokumen. Jawabannya mungkin tetap ada, jadi periksa sendiri kalau penting.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "not-found-other-case",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \" not_found \", \"evidence\": \" \"}",
+   "finish": "stop",
+   "expected": {
+    "status": "not_found",
+    "message": "Model tidak menemukan jawabannya di dokumen. Jawabannya mungkin tetap ada, jadi periksa sendiri kalau penting.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "not-found-with-quote",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"NOT_FOUND\", \"evidence\": \"The deposit is 50 credits.\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "empty-answer",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \" \", \"evidence\": \"The deposit is 50 credits.\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "cut-off",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"50 credits\", \"evidence\": \"The deposit is 50 credits.\"}",
+   "finish": "length",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "no-finish",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"50 credits\", \"evidence\": \"The deposit is 50 credits.\"}",
+   "finish": null,
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "plain-text",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "50 credits",
+   "finish": "stop",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "empty",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "",
+   "finish": "stop",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "more-fields",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\":\"a\",\"evidence\":\"b\",\"x\":\"c\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "twice-a-field",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\":\"a\",\"answer\":\"b\",\"evidence\":\"c\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "number",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\":50,\"evidence\":\"x\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "unusable",
+    "message": "Tidak ada jawaban yang bisa dipakai. Coba tanyakan lagi atau ubah pertanyaannya.",
+    "answer": "",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "no-quote",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"50 credits\", \"evidence\": \"\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Model tidak memberi kutipan yang bisa diperiksa.",
+    "answer": "50 credits",
+    "quote": "",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "short-quote",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"50 credits\", \"evidence\": \"50\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Model tidak memberi kutipan yang bisa diperiksa.",
+    "answer": "50 credits",
+    "quote": "50",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "only-signs",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"a\", \"evidence\": \" ... ,,, \"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Model tidak memberi kutipan yang bisa diperiksa.",
+    "answer": "a",
+    "quote": "... ,,,",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "invented",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"60 credits\", \"evidence\": \"The deposit is 60 credits.\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Kutipannya tidak ada di dokumen.",
+    "answer": "60 credits",
+    "quote": "The deposit is 60 credits.",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "other-case",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"50\", \"evidence\": \"the deposit is 50\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Kutipannya tidak ada di dokumen.",
+    "answer": "50",
+    "quote": "the deposit is 50",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "changed-order",
+   "document": "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+   "prediction": "{\"answer\": \"50\", \"evidence\": \"is The deposit 50\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Kutipannya tidak ada di dokumen.",
+    "answer": "50",
+    "quote": "is The deposit 50",
+    "parts": [
+     [
+      "The deposit is 50 credits. The fee is 15 credits.\nReturn it to Room B7. The fee is 15 credits.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "inside-a-word",
+   "document": "Notice is 13 days. Or 3 days.",
+   "prediction": "{\"answer\": \"3 days\", \"evidence\": \"3 days\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "3 days",
+    "quote": "3 days",
+    "parts": [
+     [
+      "Notice is 13 days. Or ",
+      false
+     ],
+     [
+      "3 days",
+      true
+     ],
+     [
+      ".",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "only-inside-a-word",
+   "document": "Notice is 13 days.",
+   "prediction": "{\"answer\": \"3 days\", \"evidence\": \"3 days\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Kutipannya tidak ada di dokumen.",
+    "answer": "3 days",
+    "quote": "3 days",
+    "parts": [
+     [
+      "Notice is 13 days.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ends-inside-a-word",
+   "document": "It is 3 days.",
+   "prediction": "{\"answer\": \"3 day\", \"evidence\": \"is 3 day\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Kutipannya tidak ada di dokumen.",
+    "answer": "3 day",
+    "quote": "is 3 day",
+    "parts": [
+     [
+      "It is 3 days.",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "other-signs",
+   "document": "Pemilik\u2019s \u201csewa\u201d \u2013 40 kredit",
+   "prediction": "{\"answer\": \"40\", \"evidence\": \"Pemilik's \\\"sewa\\\" - 40\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "40",
+    "quote": "Pemilik's \"sewa\" - 40",
+    "parts": [
+     [
+      "Pemilik\u2019s \u201csewa\u201d \u2013 40",
+      true
+     ],
+     [
+      " kredit",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "overlap",
+   "document": "aaa bbb aaa bbb aaa c",
+   "prediction": "{\"answer\": \"x\", \"evidence\": \"aaa bbb aaa\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "x",
+    "quote": "aaa bbb aaa",
+    "parts": [
+     [
+      "aaa bbb aaa bbb aaa",
+      true
+     ],
+     [
+      " c",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pattern-signs",
+   "document": "(a+b)* [c]? $5.00",
+   "prediction": "{\"answer\": \"x\", \"evidence\": \"(a+b)* [c]? $5.00\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "x",
+    "quote": "(a+b)* [c]? $5.00",
+    "parts": [
+     [
+      "(a+b)* [c]? $5.00",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pattern-is-not-one",
+   "document": "5x00 kr",
+   "prediction": "{\"answer\": \"x\", \"evidence\": \"5.00 kr\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "no_quote",
+    "message": "Jangan andalkan jawaban ini. Kutipannya tidak ada di dokumen.",
+    "answer": "x",
+    "quote": "5.00 kr",
+    "parts": [
+     [
+      "5x00 kr",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "name": "markup",
+   "document": "a <b>tebal</b>",
+   "prediction": "{\"answer\": \"<img src=x onerror=alert(1)>\", \"evidence\": \"<b>tebal</b>\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "<img src=x onerror=alert(1)>",
+    "quote": "<b>tebal</b>",
+    "parts": [
+     [
+      "a ",
+      false
+     ],
+     [
+      "<b>tebal</b>",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "name": "emoji",
+   "document": "\ud83d\ude00 satu \ud83d\ude00 dua tiga",
+   "prediction": "{\"answer\": \"x\", \"evidence\": \"\ud83d\ude00 dua tiga\"}",
+   "finish": "stop",
+   "expected": {
+    "status": "found",
+    "message": "Kutipan ini ada di dokumen. Baca kutipannya dan putuskan sendiri apakah benar mendukung jawaban.",
+    "answer": "x",
+    "quote": "\ud83d\ude00 dua tiga",
+    "parts": [
+     [
+      "\ud83d\ude00 satu ",
+      false
+     ],
+     [
+      "\ud83d\ude00 dua tiga",
+      true
+     ]
+    ]
+   }
+  }
+ ]
+}

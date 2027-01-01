@@ -1,0 +1,8 @@
+1. Q4: BENAR
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: "3 days"
+   Kutipan: "A camera loan lasts 3 days."
+   Seharusnya: "3 days"
+   Alasan: Isi jawaban benar dan kutipannya tepat.
+
+Jumlah: 1 jawaban, 1 benar, 0 salah.

@@ -1,0 +1,32 @@
+1. Q6
+   Pertanyaan: What is the charge for each day of late return?
+   Jawaban model: (tidak menjawab)
+   Kutipan model: (tidak ada)
+   Seharusnya: (tidak menjawab)
+   Nilai isi: Benar: memang tidak ada di dokumen
+   Nilai kutipan: Tidak diperlukan
+   Nilai bentuk: Sesuai
+   Putusan ketat: BENAR
+
+2. Q1
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban model: "30 days"
+   Kutipan model: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Nilai isi: Benar
+   Nilai kutipan: Tepat
+   Nilai bentuk: Sesuai
+   Putusan ketat: BENAR
+
+Jumlah: 2 jawaban.
+Isi
+   1 Benar
+   1 Benar: memang tidak ada di dokumen
+Kutipan
+   1 Tepat
+   1 Tidak diperlukan
+Bentuk
+   2 Sesuai
+Putusan ketat
+   2 BENAR
+Posisi kutipan dan nama dokumen tidak diperiksa, karena model tidak memberikannya.

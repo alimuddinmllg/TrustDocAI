@@ -1,0 +1,41 @@
+1. Q1: BENAR
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban: "30 days"
+   Kutipan: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Alasan: Isi jawaban benar dan kutipannya tepat.
+
+2. Q2: BENAR
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban: "15 credits"
+   Kutipan: "The late fee is 15 credits for each week of delay."
+   Seharusnya: "15 credits"
+   Alasan: Isi jawaban benar dan kutipannya tepat.
+
+3. Q3: BENAR
+   Pertanyaan: How many boxes may the client store?
+   Jawaban: (tidak menjawab)
+   Seharusnya: (tidak menjawab)
+   Alasan: Memang tidak menjawab, karena dokumen tidak memuat jawabannya.
+
+4. Q4: BENAR
+   Pertanyaan: How long does a camera loan last?
+   Jawaban: "3 days"
+   Kutipan: "A camera loan lasts 3 days."
+   Seharusnya: "3 days"
+   Alasan: Isi jawaban benar dan kutipannya tepat.
+
+5. Q5: BENAR
+   Pertanyaan: Where does the borrower return items?
+   Jawaban: "Room B7"
+   Kutipan: "The borrower returns every item to the desk in Room B7."
+   Seharusnya: "Room B7"
+   Alasan: Isi jawaban benar dan kutipannya tepat.
+
+6. Q6: BENAR
+   Pertanyaan: What is the charge for each day of late return?
+   Jawaban: (tidak menjawab)
+   Seharusnya: (tidak menjawab)
+   Alasan: Memang tidak menjawab, karena dokumen tidak memuat jawabannya.
+
+Jumlah: 6 jawaban, 6 benar, 0 salah.

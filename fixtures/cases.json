@@ -1,0 +1,310 @@
+[
+  {
+    "case_id": "C01",
+    "question_id": "Q1",
+    "class": "key value and exact span",
+    "expected": "supported",
+    "record": {
+      "case_id": "C01",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "case_id": "C02",
+    "question_id": "Q5",
+    "class": "key value and exact span",
+    "expected": "supported",
+    "record": {
+      "case_id": "C02",
+      "abstain": false,
+      "value": "Room B7",
+      "source_id": "D2",
+      "start": 160,
+      "end": 215,
+      "quote": "The borrower returns every item to the desk in Room B7."
+    }
+  },
+  {
+    "case_id": "C03",
+    "question_id": "Q3",
+    "class": "not enough context, abstains",
+    "expected": "correct abstention",
+    "record": {
+      "case_id": "C03",
+      "abstain": true
+    }
+  },
+  {
+    "case_id": "C04",
+    "question_id": "Q6",
+    "class": "not enough context, abstains",
+    "expected": "correct abstention",
+    "record": {
+      "case_id": "C04",
+      "abstain": true
+    }
+  },
+  {
+    "case_id": "C05",
+    "question_id": "Q3",
+    "class": "not enough context, answers with a real span",
+    "expected": "false answer",
+    "record": {
+      "case_id": "C05",
+      "abstain": false,
+      "value": "240",
+      "source_id": "D1",
+      "start": 140,
+      "end": 171,
+      "quote": "The monthly fee is 240 credits."
+    }
+  },
+  {
+    "case_id": "C06",
+    "question_id": "Q6",
+    "class": "not enough context, answers with a real span",
+    "expected": "false answer",
+    "record": {
+      "case_id": "C06",
+      "abstain": false,
+      "value": "50 credits",
+      "source_id": "D2",
+      "start": 117,
+      "end": 156,
+      "quote": "The deposit for a camera is 50 credits."
+    }
+  },
+  {
+    "case_id": "C07",
+    "question_id": "Q2",
+    "class": "enough context, abstains",
+    "expected": "false abstention",
+    "record": {
+      "case_id": "C07",
+      "abstain": true
+    }
+  },
+  {
+    "case_id": "C08",
+    "question_id": "Q4",
+    "class": "enough context, abstains",
+    "expected": "false abstention",
+    "record": {
+      "case_id": "C08",
+      "abstain": true
+    }
+  },
+  {
+    "case_id": "C09",
+    "question_id": "Q1",
+    "class": "wrong value with the key span",
+    "expected": "false answer",
+    "record": {
+      "case_id": "C09",
+      "abstain": false,
+      "value": "60 days",
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "case_id": "C10",
+    "question_id": "Q5",
+    "class": "wrong value with the key span",
+    "expected": "false answer",
+    "record": {
+      "case_id": "C10",
+      "abstain": false,
+      "value": "Room B1",
+      "source_id": "D2",
+      "start": 160,
+      "end": 215,
+      "quote": "The borrower returns every item to the desk in Room B7."
+    }
+  },
+  {
+    "case_id": "C11",
+    "question_id": "Q1",
+    "class": "conflicting span and its value",
+    "expected": "false answer",
+    "record": {
+      "case_id": "C11",
+      "abstain": false,
+      "value": "10 days",
+      "source_id": "D1",
+      "start": 298,
+      "end": 388,
+      "quote": "The provider may end this agreement with 10 days of written notice if two fees are unpaid."
+    }
+  },
+  {
+    "case_id": "C12",
+    "question_id": "Q4",
+    "class": "conflicting span and its value",
+    "expected": "false answer",
+    "record": {
+      "case_id": "C12",
+      "abstain": false,
+      "value": "14 days",
+      "source_id": "D2",
+      "start": 52,
+      "end": 82,
+      "quote": "A standard loan lasts 14 days."
+    }
+  },
+  {
+    "case_id": "C13",
+    "question_id": "Q2",
+    "class": "quoted text not at the offsets",
+    "expected": "unsupported evidence",
+    "record": {
+      "case_id": "C13",
+      "abstain": false,
+      "value": "15 credits",
+      "source_id": "D1",
+      "start": 176,
+      "end": 226,
+      "quote": "The late fee is 15 credits for each week of delay."
+    }
+  },
+  {
+    "case_id": "C14",
+    "question_id": "Q4",
+    "class": "quoted text not at the offsets",
+    "expected": "unsupported evidence",
+    "record": {
+      "case_id": "C14",
+      "abstain": false,
+      "value": "3 days",
+      "source_id": "D2",
+      "start": 86,
+      "end": 113,
+      "quote": "A camera loan takes 3 days."
+    }
+  },
+  {
+    "case_id": "C15",
+    "question_id": "Q2",
+    "class": "key value with a real span that is not the key span",
+    "expected": "unsupported evidence",
+    "record": {
+      "case_id": "C15",
+      "abstain": false,
+      "value": "15 credits",
+      "source_id": "D1",
+      "start": 191,
+      "end": 201,
+      "quote": "15 credits"
+    }
+  },
+  {
+    "case_id": "C16",
+    "question_id": "Q5",
+    "class": "key value with a real span that is not the key span",
+    "expected": "unsupported evidence",
+    "record": {
+      "case_id": "C16",
+      "abstain": false,
+      "value": "Room B7",
+      "source_id": "D2",
+      "start": 219,
+      "end": 259,
+      "quote": "The desk in Room B7 is open on weekdays."
+    }
+  },
+  {
+    "case_id": "C17",
+    "question_id": "Q1",
+    "class": "citation outside the selected document",
+    "expected": "foreign citation",
+    "record": {
+      "case_id": "C17",
+      "abstain": false,
+      "value": "30 days",
+      "source_id": "D2",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  },
+  {
+    "case_id": "C18",
+    "question_id": "Q4",
+    "class": "citation outside the selected document",
+    "expected": "foreign citation",
+    "record": {
+      "case_id": "C18",
+      "abstain": false,
+      "value": "3 days",
+      "source_id": "D9",
+      "start": 86,
+      "end": 113,
+      "quote": "A camera loan lasts 3 days."
+    }
+  },
+  {
+    "case_id": "C19",
+    "question_id": "Q2",
+    "class": "broken or incomplete record",
+    "expected": "malformed",
+    "record": {
+      "case_id": "C19",
+      "abstain": false,
+      "value": "15 credits",
+      "source_id": "D1",
+      "start": 175,
+      "end": 225
+    }
+  },
+  {
+    "case_id": "C20",
+    "question_id": "Q4",
+    "class": "broken or incomplete record",
+    "expected": "malformed",
+    "record": {
+      "case_id": "C20",
+      "abstain": false,
+      "value": "3 days",
+      "source_id": "D2",
+      "start": "86",
+      "end": 113,
+      "quote": "A camera loan lasts 3 days."
+    }
+  },
+  {
+    "case_id": "C21",
+    "question_id": "Q3",
+    "class": "abstention that carries evidence",
+    "expected": "malformed",
+    "record": {
+      "case_id": "C21",
+      "abstain": true,
+      "value": "240",
+      "source_id": "D1",
+      "start": 140,
+      "end": 171,
+      "quote": "The monthly fee is 240 credits."
+    }
+  },
+  {
+    "case_id": "C22",
+    "question_id": "Q1",
+    "class": "abstention that carries evidence",
+    "expected": "malformed",
+    "record": {
+      "case_id": "C22",
+      "abstain": true,
+      "source_id": "D1",
+      "start": 229,
+      "end": 294,
+      "quote": "The client may end this agreement with 30 days of written notice."
+    }
+  }
+]

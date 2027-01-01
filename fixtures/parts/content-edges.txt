@@ -1,0 +1,73 @@
+1. Q1
+   Pertanyaan: How many days of written notice must the client give to end the agreement?
+   Jawaban model: "30 days.."
+   Kutipan model: "The client may end this agreement with 30 days of written notice."
+   Seharusnya: "30 days"
+   Nilai isi: Perlu dilihat: memuat jawaban yang diharapkan
+   Nilai kutipan: Tepat
+   Nilai bentuk: Sesuai
+   Putusan ketat: SALAH
+
+2. Q2
+   Pertanyaan: What is the late fee for each week of delay?
+   Jawaban model: "15 creditsé"
+   Kutipan model: "The late fee is 15 credits for each week of delay."
+   Seharusnya: "15 credits"
+   Nilai isi: Tidak cocok dengan kunci
+   Nilai kutipan: Tepat
+   Nilai bentuk: Sesuai
+   Putusan ketat: SALAH
+
+3. Q3
+   Pertanyaan: How many boxes may the client store?
+   Jawaban model: "0"
+   Kutipan model: "The monthly fee is 240 credits."
+   Seharusnya: (tidak menjawab)
+   Nilai isi: Tidak cocok dengan kunci: dokumen tidak memuat jawabannya
+   Nilai kutipan: Ada di dokumen, tetapi bukan bukti yang diharapkan
+   Nilai bentuk: Sesuai
+   Putusan ketat: SALAH
+
+4. Q4
+   Pertanyaan: How long does a camera loan last?
+   Jawaban model: "_3  days_"
+   Kutipan model: "A camera loan lasts 3 days."
+   Seharusnya: "3 days"
+   Nilai isi: Perlu dilihat: memuat jawaban yang diharapkan
+   Nilai kutipan: Tepat
+   Nilai bentuk: Sesuai
+   Putusan ketat: SALAH
+
+5. Q5
+   Pertanyaan: Where does the borrower return items?
+   Jawaban model: "B7"
+   Kutipan model: "The borrower returns every item to the desk in Room B7."
+   Seharusnya: "Room B7"
+   Nilai isi: Tidak cocok dengan kunci
+   Nilai kutipan: Tepat
+   Nilai bentuk: Sesuai
+   Putusan ketat: SALAH
+
+6. Q6
+   Pertanyaan: What is the charge for each day of late return?
+   Jawaban model: "."
+   Kutipan model: "The deposit for a camera is 50 credits."
+   Seharusnya: (tidak menjawab)
+   Nilai isi: Tidak cocok dengan kunci: dokumen tidak memuat jawabannya
+   Nilai kutipan: Ada di dokumen, tetapi bukan bukti yang diharapkan
+   Nilai bentuk: Sesuai
+   Putusan ketat: SALAH
+
+Jumlah: 6 jawaban.
+Isi
+   2 Perlu dilihat: memuat jawaban yang diharapkan
+   2 Tidak cocok dengan kunci
+   2 Tidak cocok dengan kunci: dokumen tidak memuat jawabannya
+Kutipan
+   4 Tepat
+   2 Ada di dokumen, tetapi bukan bukti yang diharapkan
+Bentuk
+   6 Sesuai
+Putusan ketat
+   6 SALAH
+Posisi kutipan dan nama dokumen tidak diperiksa, karena model tidak memberikannya.

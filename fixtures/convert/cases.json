@@ -1,0 +1,333 @@
+[
+  {
+    "name": "typical",
+    "args": [
+      "fixtures/convert/typical.jsonl",
+      "OUT"
+    ],
+    "exit": 0,
+    "stdout": "1. Q1: posisi kutipan ditemukan\n2. Q2: posisi kutipan ditemukan\n3. Q3: tidak menjawab\n4. Q4: posisi kutipan ditemukan\n5. Q5: kutipan tidak ada di dokumen, posisi hanya penanda\n6. Q6: bentuk jawaban tidak sesuai\nJumlah: 6 jawaban, 6 masuk laporan.\n",
+    "answers": "typical.answers.json",
+    "verdicts": [
+      "supported",
+      "unsupported evidence",
+      "correct abstention",
+      "false answer",
+      "unsupported evidence",
+      "malformed"
+    ]
+  },
+  {
+    "name": "abstentions",
+    "args": [
+      "fixtures/convert/abstentions.jsonl",
+      "OUT"
+    ],
+    "exit": 0,
+    "stdout": "1. Q1: tidak menjawab\n2. Q3: tidak menjawab tetapi memberi kutipan\n3. Q6: tidak menjawab tetapi memberi kutipan\n4. Q2: jawaban atau kutipan kosong\nJumlah: 4 jawaban, 4 masuk laporan.\n",
+    "answers": "abstentions.answers.json",
+    "verdicts": [
+      "false abstention",
+      "malformed",
+      "malformed",
+      "malformed"
+    ]
+  },
+  {
+    "name": "empty-and-repeated",
+    "args": [
+      "fixtures/convert/empty-and-repeated.jsonl",
+      "OUT"
+    ],
+    "exit": 0,
+    "stdout": "1. Q1: jawaban atau kutipan kosong\n2. Q2: jawaban atau kutipan kosong\n3. Q3: jawaban atau kutipan kosong\n4. Q5: kutipan muncul lebih dari sekali, tidak masuk laporan\n5. Q4: kutipan muncul lebih dari sekali, tidak masuk laporan\n6. Q6: posisi kutipan ditemukan\nJumlah: 6 jawaban, 4 masuk laporan.\n",
+    "answers": "empty-and-repeated.answers.json",
+    "verdicts": [
+      "malformed",
+      "malformed",
+      "malformed",
+      "false answer"
+    ]
+  },
+  {
+    "name": "form",
+    "args": [
+      "fixtures/convert/form.jsonl",
+      "OUT"
+    ],
+    "exit": 0,
+    "stdout": "1. Q1: bentuk jawaban tidak sesuai\n2. Q2: bentuk jawaban tidak sesuai\n3. Q3: bentuk jawaban tidak sesuai\n4. Q4: bentuk jawaban tidak sesuai\n5. Q5: bentuk jawaban tidak sesuai\n6. Q6: bentuk jawaban tidak sesuai\nJumlah: 6 jawaban, 6 masuk laporan.\n",
+    "answers": "form.answers.json",
+    "verdicts": [
+      "malformed",
+      "malformed",
+      "malformed",
+      "malformed",
+      "malformed",
+      "malformed"
+    ]
+  },
+  {
+    "name": "odd-text",
+    "args": [
+      "fixtures/convert/odd-text.jsonl",
+      "OUT"
+    ],
+    "exit": 0,
+    "stdout": "1. Q1: bentuk jawaban tidak sesuai\n2. Q2: posisi kutipan ditemukan\n3. Q3: posisi kutipan ditemukan\n4. Q4: kutipan tidak ada di dokumen, posisi hanya penanda\n5. Q5: kutipan tidak ada di dokumen, posisi hanya penanda\nJumlah: 5 jawaban, 5 masuk laporan.\n",
+    "answers": "odd-text.answers.json",
+    "verdicts": [
+      "malformed",
+      "false answer",
+      "false answer",
+      "unsupported evidence",
+      "unsupported evidence"
+    ]
+  },
+  {
+    "name": "lines-and-fields",
+    "args": [
+      "fixtures/convert/lines-and-fields.jsonl",
+      "OUT"
+    ],
+    "exit": 0,
+    "stdout": "1. Q3: tidak menjawab\n2. Q1: tidak menjawab\nJumlah: 2 jawaban, 2 masuk laporan.\n",
+    "answers": "lines-and-fields.answers.json",
+    "verdicts": [
+      "correct abstention",
+      "false abstention"
+    ]
+  },
+  {
+    "name": "no-argument",
+    "args": [],
+    "exit": 2,
+    "stderr": "Cara pakai: python -m answer_check.convert RESULTS ANSWERS\n"
+  },
+  {
+    "name": "one-argument",
+    "args": [
+      "fixtures/convert/typical.jsonl"
+    ],
+    "exit": 2,
+    "stderr": "Cara pakai: python -m answer_check.convert RESULTS ANSWERS\n"
+  },
+  {
+    "name": "three-arguments",
+    "args": [
+      "fixtures/convert/typical.jsonl",
+      "OUT",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "Cara pakai: python -m answer_check.convert RESULTS ANSWERS\n"
+  },
+  {
+    "name": "missing-file",
+    "args": [
+      "fixtures/convert/missing-file.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak bisa dibuka: fixtures/convert/missing-file.jsonl\n"
+  },
+  {
+    "name": "folder",
+    "args": [
+      "fixtures/convert",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak bisa dibuka: fixtures/convert\n"
+  },
+  {
+    "name": "not-utf-8",
+    "args": [
+      "fixtures/convert/not-utf-8.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil bukan teks UTF-8: fixtures/convert/not-utf-8.jsonl\n"
+  },
+  {
+    "name": "empty-file",
+    "args": [
+      "fixtures/convert/empty-file.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil kosong: fixtures/convert/empty-file.jsonl\n"
+  },
+  {
+    "name": "blank-lines",
+    "args": [
+      "fixtures/convert/blank-lines.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil kosong: fixtures/convert/blank-lines.jsonl\n"
+  },
+  {
+    "name": "not-json",
+    "args": [
+      "fixtures/convert/not-json.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 3.\n"
+  },
+  {
+    "name": "not-object",
+    "args": [
+      "fixtures/convert/not-object.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 2.\n"
+  },
+  {
+    "name": "deep-line",
+    "args": [
+      "fixtures/convert/deep-line.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "no-id",
+    "args": [
+      "fixtures/convert/no-id.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "id-not-text",
+    "args": [
+      "fixtures/convert/id-not-text.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "no-context",
+    "args": [
+      "fixtures/convert/no-context.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "context-not-text",
+    "args": [
+      "fixtures/convert/context-not-text.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "no-question",
+    "args": [
+      "fixtures/convert/no-question.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "question-not-text",
+    "args": [
+      "fixtures/convert/question-not-text.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "no-prediction",
+    "args": [
+      "fixtures/convert/no-prediction.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "prediction-not-text",
+    "args": [
+      "fixtures/convert/prediction-not-text.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "unknown-id",
+    "args": [
+      "fixtures/convert/unknown-id.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "repeated-id",
+    "args": [
+      "fixtures/convert/repeated-id.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 2.\n"
+  },
+  {
+    "name": "other-document",
+    "args": [
+      "fixtures/convert/other-document.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "other-question",
+    "args": [
+      "fixtures/convert/other-question.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File hasil tidak sah pada baris 1.\n"
+  },
+  {
+    "name": "nothing-left",
+    "args": [
+      "fixtures/convert/nothing-left.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "Tidak ada jawaban yang bisa masuk laporan.\n"
+  },
+  {
+    "name": "answers-exists",
+    "args": [
+      "fixtures/convert/typical.jsonl",
+      "OUT"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban tidak bisa dibuat: OUT\n",
+    "exists": true
+  },
+  {
+    "name": "no-output-folder",
+    "args": [
+      "fixtures/convert/typical.jsonl",
+      "OUT/none/a.json"
+    ],
+    "exit": 2,
+    "stderr": "File jawaban tidak bisa dibuat: OUT/none/a.json\n"
+  }
+]

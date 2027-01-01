@@ -1,0 +1,14 @@
+﻿[
+  {
+    "question_id": "Q4",
+    "record": {
+      "case_id": "B1",
+      "abstain": false,
+      "value": "3 days",
+      "source_id": "D2",
+      "start": 86,
+      "end": 113,
+      "quote": "A camera loan lasts 3 days."
+    }
+  }
+]
