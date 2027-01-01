@@ -1,0 +1,19 @@
+flowchart LR
+    U[User in local browser] -->|loaded synthetic or authorized docs| UI[Existing TrustDoc UI]
+    UI -->|POST /retrieve| API[TrustDoc local HTTP server]
+    API --> CH[Deterministic chunking + offsets/pages]
+    CH --> L[BM25 lexical]
+    CH --> E[Cached MiniLM embeddings, offline CPU]
+    L --> H[Whole / lexical / semantic / hybrid top-k]
+    E --> H
+    H -->|retrieved passages| GEN[Configured local OpenAI-compatible chat adapter]
+    GEN --> CLAIM[Claim extraction and exact quote links]
+    CLAIM --> VERIFY[Local claim judgement + numeric conflict safeguard]
+    VERIFY -->|supported claims only; otherwise abstain| UI
+    FIX[Versioned synthetic labeled fixture] --> EVAL[Offline retrieval evaluation]
+    EVAL --> DASH[Existing evaluation dashboard]
+    GEN --> LIVE[Matched live synthetic evaluation]
+    LIVE --> DASH
+
+    LEGACY[Existing whole-document /ask baseline] --> GEN
+    LEGACY --> UI
