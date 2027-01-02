@@ -14,7 +14,7 @@ NO_BROWSER = "Browser tidak bisa dibuka."
 
 
 def configured_model() -> Strata:
-    backend = os.environ.get("TRUSTDOC_LOCAL_BACKEND", "strata").casefold()
+    backend = os.environ.get("TRUSTDOC_LOCAL_BACKEND", "basalt").casefold()
     if backend == "strata":
         return Strata()
     if backend != "basalt":

@@ -25,6 +25,7 @@ class FakeModel:
     def __init__(self) -> None:
         self.reply: tuple[str, str | None] | None = None
         self.replies: list[tuple[str, str | None]] = []
+        self.failure: ModelError | None = None
         self.sent: list[dict[str, str]] = []
         self.started = threading.Event()
         self.closed = False
@@ -45,6 +46,8 @@ class FakeModel:
 
     def ask(self, messages: list[dict[str, str]]) -> tuple[str, str | None]:
         self.sent = messages
+        if self.failure is not None:
+            raise self.failure
         if self.replies:
             return self.replies.pop(0)
         if self.reply is None:
@@ -163,6 +166,24 @@ def test_basalt_configuration_reports_the_selected_model_without_autostart(
     assert model._autostart is False
 
 
+def test_basalt_qwen4_is_the_default_without_starting_the_provider(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("TRUSTDOC_LOCAL_BACKEND", raising=False)
+    monkeypatch.delenv("TRUSTDOC_BASALT_PORT", raising=False)
+    monkeypatch.delenv("TRUSTDOC_BASALT_MODEL", raising=False)
+
+    model = configured_model()
+
+    assert model.info() == {
+        "provider": "Basalt",
+        "model_id": "qwen4",
+        "host": "127.0.0.1",
+        "port": 8081,
+    }
+    assert model._autostart is False
+
+
 @pytest.mark.parametrize(
     ("path", "title", "runs"),
     [
@@ -191,6 +212,29 @@ def test_model_error_and_the_next_question(site: Site) -> None:
     site.model.reply = ("x", "length")
     status, result = site.call("POST", "/ask", body)
     assert (status, result["status"]) == (200, "unusable")
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected_status", "expected_error"),
+    [
+        ("connection", 503, local.MODEL_CONNECTION),
+        ("timeout", 504, local.MODEL_TIMEOUT),
+        ("invalid_response", 502, local.MODEL_INVALID_RESPONSE),
+        ("provider_error", 502, local.MODEL_PROVIDER_ERROR),
+    ],
+)
+def test_model_failures_have_distinct_safe_messages(
+    site: Site, kind: str, expected_status: int, expected_error: str
+) -> None:
+    site.model.failure = ModelError(PRIVATE, kind=kind)
+
+    status, result = site.call(
+        "POST", "/ask", question("contract", "What is the term?")
+    )
+
+    assert status == expected_status
+    assert result == {"error": expected_error}
+    assert PRIVATE not in result["error"]
 
 
 def test_retrieval_endpoint_returns_verified_claim_and_source_offsets(
@@ -448,6 +492,7 @@ def test_page_puts_in_text_only_and_loads_nothing() -> None:
 def test_start(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], opens: bool
 ) -> None:
+    monkeypatch.setenv("TRUSTDOC_LOCAL_BACKEND", "strata")
     model = FakeModel()
     seen: list[tuple[str, bool]] = []
     threads: list[threading.Thread] = []

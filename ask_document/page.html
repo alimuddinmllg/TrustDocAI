@@ -345,6 +345,93 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms !important; scroll-behavior:auto !important; } }
 
+/* Contract review workspace */
+.review-upload { margin:0 0 16px; padding:14px 18px; }
+.review-upload summary { cursor:pointer; color:#27476f; font-weight:700; }
+.review-upload-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr); gap:22px; padding-top:16px; }
+[data-workspace="review"] > .hero { background:#f5f8fc; color:#172b45; padding:14px 18px; border:1px solid #dce5ef; border-radius:10px; margin:0 0 10px; }
+[data-workspace="review"] > .hero .eyebrow { display:none; }
+[data-workspace="review"] > .hero h1 { font-size:1.6rem; margin:0 0 3px; }
+[data-workspace="review"] > .hero p { color:#475b75; margin:0; font-size:.92rem; }
+[data-workspace="review"] > .metrics { display:none; }
+[data-workspace="review"] > .metrics .metric { display:flex; align-items:center; justify-content:space-between; gap:8px; flex:1; padding:8px 12px; }
+[data-workspace="review"] > .metrics .metric strong { font-size:1.15rem; }
+[data-workspace="review"] > .state { padding:6px 12px; margin:0 0 8px; }
+[data-workspace="review"] > .state p { margin:0; }
+.document-review-layout { display:grid; grid-template-columns:minmax(0,1.03fr) minmax(360px,.97fr); align-items:start; gap:16px; }
+.document-review-layout > .card { min-width:0; margin:0; }
+.source-review { position:sticky; top:18px; }
+.source-review-heading,.review-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.source-review-heading label { flex:0 1 250px; margin:0; }
+.source-review-heading h2,.review-panel-heading h2 { margin:0; }
+#inspect-text { min-height:min(58vh, 34rem); max-height:calc(100vh - 180px); overflow:auto; padding:20px; background:#fff; color:#23334a; font: .92rem/1.85 Georgia,"Times New Roman",serif; white-space:pre-wrap; overflow-wrap:anywhere; }
+#inspect-quote { margin:10px 0; }
+.review-answer-source { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+.review-answer-source #view { max-height:22rem; }
+.review-tablist { display:flex; gap:6px; margin:-4px 0 18px; padding-bottom:10px; overflow-x:auto; border-bottom:1px solid #dce4ee; }
+.review-tablist button[role="tab"] { flex:0 0 auto; min-height:38px; padding:7px 12px; color:#475b75; background:transparent; border-color:transparent; box-shadow:none; }
+.review-tablist button[role="tab"][aria-selected="true"] { color:#194d9e; background:#edf3ff; border-color:#ccdaf4; }
+.review-panel-heading { margin-bottom:12px; }
+.review-panel-heading .status-chip { flex:0 0 auto; }
+.review-query-options { display:grid; grid-template-columns:minmax(0,1fr) 140px; gap:12px; }
+.review-question-form { margin:12px 0 18px; padding:14px; background:#f7f9fc; border:1px solid #e1e7ef; border-radius:10px; }
+.review-question-form input[type="text"] { margin-bottom:12px; }
+.review-question-form button { margin-top:2px; }
+.review-clause { margin:10px 0; padding:13px; border:1px solid #e0e7f0; border-radius:10px; background:#fff; }
+.review-clause p { margin:8px 0; white-space:pre-wrap; }
+.review-clause .status-chip { margin:0; }
+.review-clause { cursor:default; }
+.review-clause.is-selected { border-color:#3975df; box-shadow:0 0 0 1px #3975df; }
+.review-clause h3 { margin:0; font-size:1rem; }
+.review-clause .row { justify-content:space-between; }
+.review-clause-list { max-height:none; overflow:visible; padding:3px 2px; }
+.review-clause .clause-actions { justify-content:flex-start; gap:8px; }
+.review-clause .clause-actions button { font-size:.85rem; min-height:32px; padding:5px 9px; }
+
+.review-log-list { margin-top:18px; }
+.review-log-entry { margin-top:10px; padding:12px; border-left:3px solid #3b6fce; background:#f5f8fd; border-radius:7px; }
+.review-log-entry p:last-child { margin-bottom:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.whole-baseline { margin:18px 0 4px; padding-top:14px; border-top:1px solid var(--line); }
+.whole-baseline summary { cursor:pointer; color:#2858a8; font-weight:700; }
+.review-evidence-results { max-height:54vh; overflow:auto; padding-right:4px; }
+@media (max-width:1100px) {
+  .document-review-layout { grid-template-columns:minmax(0,1fr); }
+  .source-review { position:static; }
+  #inspect-text { min-height:38vh; max-height:55vh; }
+}
+@media (max-width:760px) {
+  .review-upload-grid { grid-template-columns:1fr; }
+  .source-review-heading { align-items:flex-start; flex-direction:column; }
+  .source-review-heading label { width:100%; flex-basis:auto; }
+  .review-query-options { grid-template-columns:1fr; gap:0; }
+  .review-panel-heading { align-items:flex-start; flex-direction:column; }
+}
+
+
+.review-document-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px; margin-bottom:14px; border:1px solid #dce5ef; border-radius:10px; background:#fff; }
+.preview-toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; color:#475b75; font-size:.85rem; }
+.preview-toolbar button { min-height:28px; padding:2px 8px; }
+#inspect-text { font-size:calc(.92rem * var(--preview-scale, 1)); }
+.workspace-table-wrap { overflow-x:auto; }
+.workspace-table { width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; }
+.workspace-table th { background:#eef2f7; color:#425773; font-weight:600; }
+.workspace-table th,.workspace-table td { padding:13px 10px; border-bottom:1px solid #dce5ee; vertical-align:middle; }
+.workspace-table td button,.workspace-table td select { width:auto; margin:0; min-height:32px; padding:5px 9px; }
+.workspace-table td select { max-width:150px; }
+.library-toolbar { display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.library-toolbar > label { flex:0 1 250px; min-width:160px; margin:0; }
+.library-toolbar h2 { margin:0 auto 0 0; }
+.library-tools summary { cursor:pointer; color:#2858a8; }
+.library-toolbar input,.library-toolbar select { margin:4px 0 0; }
+.library-tools { margin-top:16px; }
+#inspect-text { background:#fff; border:1px solid #d6e0eb; box-shadow:0 3px 12px #14263b12; padding:clamp(16px,2.2vw,34px); }
+#inspect-text mark { background:#ffedb4; color:#392b09; }
+.research-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.research-layout .experiment-status { grid-template-columns:1fr; grid-column:2; grid-row:1; }
+.research-layout .experiment-plan { grid-column:1; grid-row:1; }
+.research-layout .experiment-status article { border-top:0; border-left:3px solid #3d72cf; }
+@media(max-width:900px) { .research-layout { grid-template-columns:1fr; } .research-layout .experiment-plan,.research-layout .experiment-status { grid-column:auto; grid-row:auto; } }
+
 </style>
 </head>
 <body>
@@ -364,7 +451,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
       <button type="button" data-panel="library"><span aria-hidden="true">DL</span> Document library</button>
       <button type="button" data-panel="review"><span aria-hidden="true">DR</span> Document review</button>
       <button type="button" data-panel="evidence"><span aria-hidden="true">ES</span> Evidence Studio</button>
-      <button type="button" data-panel="compliance"><span aria-hidden="true">CL</span> Compliance checklist</button>
+      <button type="button" data-panel="compliance"><span aria-hidden="true">CL</span> Compliance checks</button>
       <div class="sidebar-label">RESEARCH</div>
       <button type="button" data-panel="lab"><span aria-hidden="true">EX</span> Experiment lab</button>
       <button type="button" data-panel="evaluation"><span aria-hidden="true">ME</span> Model evaluation</button>
@@ -397,103 +484,145 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
     <section class="hero" aria-labelledby="dashboard-title">
       <div class="eyebrow">Document intelligence</div>
       <h1 id="dashboard-title">Document review</h1>
-      <p>Add source documents, ask a question, and inspect exact citations in this local session.</p>
+      <p>Inspect contract clauses, trace supporting evidence, and record reviewer decisions.</p>
     </section>
     <section class="metrics" aria-label="Session metrics">
       <div class="metric"><span>Ready documents</span><strong id="metric-docs">0</strong></div>
       <div class="metric"><span>Answers available</span><strong id="metric-answers">0</strong></div>
       <div class="metric"><span>Evidence checks</span><strong id="metric-support">0</strong></div>
     </section>
-    <nav class="workspace-nav" aria-label="Review sections">
-      <a href="#document-title">Sources</a>
-      <a href="#question-title">Question</a>
-      <a href="#answer-area">Answer</a>
-    </nav>
     <section class="card state" aria-label="Local model state">
       <p id="state" role="status">Checking local model.</p>
       <button type="button" id="retry" class="quiet" hidden>Retry</button>
     </section>
-
-    <div class="workspace">
-    <section class="card" aria-labelledby="document-title">
-      <h2 id="document-title">1. Add source documents</h2>
-      <label for="file">Choose .docx, .pdf, or .txt files</label>
-      <input type="file" id="file" accept=".docx,.pdf,.txt" multiple autocomplete="off"
-        aria-describedby="file-help">
-      <div id="file-help" class="soft">
-        <p>Word files: main text and tables are read. Headers, footers, notes, comments, text boxes, images, embedded documents, and automatic numbering are not included.</p>
-        <p>PDF files: text only. Scans and images are not read. Column or table order and OCR text may be inaccurate. Page numbers are counted from the start of the file and may differ from printed numbering. Files up to 30 MB are supported; long PDFs can be limited to a page range.</p>
-      </div>
-      <label for="text">Or paste text</label>
-      <textarea id="text" rows="8" autocomplete="off" spellcheck="false"
-        writingsuggestions="false" aria-describedby="document-status"></textarea>
-      <p id="document-status" class="soft" role="status">No documents loaded.</p>
-      <div id="notice-area" role="status">
-        <p id="document-notice" class="box warning" hidden></p>
-      </div>
-      <div id="documents" aria-label="Source documents" aria-live="polite"></div>
-    </section>
-
-    <section class="card" aria-labelledby="question-title">
-      <h2 id="question-title">2. Ask a question</h2>
-      <form id="form">
-        <label for="question">What would you like to know from the documents?</label>
-        <input type="text" id="question" maxlength="1000" autocomplete="off"
-          spellcheck="false" writingsuggestions="false">
-        <div class="row">
-          <button type="submit" id="ask" disabled>Ask documents</button>
-          <button type="button" id="stop" class="quiet" hidden disabled>Stop after this document</button>
-          <p id="ask-status" class="soft" role="status"></p>
-          <p id="seconds" class="soft" hidden></p>
-        </div>
-      </form>
-    </section>
-
-    </div>
-    <div id="answer-area" aria-live="polite"></div>
-
-    <section id="view-card" class="card" aria-labelledby="view-title" hidden>
-      <h2 id="view-title">4. Source text</h2>
-      <div id="view" tabindex="0" role="region" aria-labelledby="view-title"></div>
-    </section>
-
-    <section class="card" id="inspector" hidden>
-      <h2>Source inspector</h2>
-      <p class="soft">Select a document to inspect its source text and citations.</p>
-      <label for="inspect-doc">Document</label>
-      <select id="inspect-doc"></select>
-      <div class="inspect-grid">
-        <div><h3>Document text</h3><pre id="inspect-text" tabindex="0"></pre></div>
-        <div><h3>Evidence &amp; review</h3><p id="inspect-quote" class="box"></p>
-          <label for="review-note">Reviewer note</label>
-          <textarea id="review-note" rows="3" placeholder="Notes for this session"></textarea>
-          <div class="row">
-            <button type="button" id="review-accept">Reviewed</button>
-            <button type="button" class="quiet" id="review-follow">Needs review</button>
+    <details class="card review-upload">
+      <summary>Add or replace documents</summary>
+      <div class="review-upload-grid">
+        <div>
+          <label for="file">Choose .docx, .pdf, or .txt files</label>
+          <input type="file" id="file" accept=".docx,.pdf,.txt" multiple autocomplete="off"
+            aria-describedby="file-help">
+          <div id="file-help" class="soft">
+            <p>Word files: main text and tables are read. Headers, footers, notes, comments, text boxes, images, embedded documents, and automatic numbering are not included.</p>
+            <p>PDF files: text only. Scans and images are not read. Column or table order and OCR text may be inaccurate. Page numbers are counted from the start of the file and may differ from printed numbering. Files up to 30 MB are supported; long PDFs can be limited to a page range.</p>
           </div>
-          <p id="review-state" role="status" class="soft"></p>
+          <label for="text">Or paste text</label>
+          <textarea id="text" rows="5" autocomplete="off" spellcheck="false"
+            writingsuggestions="false" aria-describedby="document-status"></textarea>
+          <p id="document-status" class="soft" role="status">No documents loaded.</p>
+          <div id="notice-area" role="status">
+            <p id="document-notice" class="box warning" hidden></p>
+          </div>
+        </div>
+        <div>
+          <h2 id="document-title">Session documents</h2>
+          <div id="documents" aria-label="Source documents" aria-live="polite"></div>
         </div>
       </div>
-    </section>
+    </details>
+
+    <div class="review-document-bar">
+      <div><strong id="review-document-name">No document selected</strong><div class="soft">Document review workspace</div></div>
+      <button type="button" class="quiet" id="export-review-toolbar">Export report</button>
+    </div>
+    <div class="document-review-layout">
+      <section class="card source-review" id="inspector" aria-labelledby="review-source-title">
+        <div class="source-review-heading">
+          <div><div class="section-kicker">Source document</div><h2 id="review-source-title">Document preview</h2></div>
+          <label for="inspect-doc">Document<select id="inspect-doc"></select></label>
+        </div>
+        <p id="review-source-meta" class="soft" role="status">Add a document to begin review.</p>
+        <p id="inspect-quote" class="box" hidden></p>
+        <div class="preview-toolbar"><span>Source text preview</span><div class="row">
+          <button type="button" class="quiet" id="preview-minus" aria-label="Zoom out">−</button>
+          <span id="preview-percent">100%</span>
+          <button type="button" class="quiet" id="preview-plus" aria-label="Zoom in">+</button>
+        </div></div>
+        <pre id="inspect-text" tabindex="0" aria-label="Document source text"></pre>
+        <div id="view-card" class="review-answer-source" aria-labelledby="view-title" hidden>
+          <h3 id="view-title">Whole-document answer source</h3>
+          <div id="view" tabindex="0" role="region" aria-labelledby="view-title"></div>
+        </div>
+      </section>
+
+      <section class="card review-workspace" aria-label="Contract review workspace">
+        <div class="review-tablist" role="tablist" aria-label="Document review panels">
+          <button type="button" role="tab" id="review-tab-clauses" aria-controls="review-panel-clauses" aria-selected="true" data-review-tab="clauses">Clause findings</button>
+          <button type="button" role="tab" id="review-tab-evidence" aria-controls="review-panel-evidence" aria-selected="false" tabindex="-1" data-review-tab="evidence">Evidence Q&amp;A</button>
+          <button type="button" role="tab" id="review-tab-log" aria-controls="review-panel-log" aria-selected="false" tabindex="-1" data-review-tab="log">Review log</button>
+        </div>
+
+        <section role="tabpanel" id="review-panel-clauses" aria-labelledby="review-tab-clauses" data-review-panel="clauses">
+          <div class="review-panel-heading"><div><div class="section-kicker">Source-derived text</div><h2>Clause findings</h2></div><span class="status-chip">Human review required</span></div>
+          <p class="soft">Select a clause to highlight its source, or review it and record a decision.</p>
+          <div id="review-clause-list" class="review-clause-list" aria-live="polite"></div>
+        </section>
+
+        <section role="tabpanel" id="review-panel-evidence" aria-labelledby="review-tab-evidence" data-review-panel="evidence" hidden>
+          <div class="review-panel-heading"><div><div class="section-kicker">Verified retrieval</div><h2>Evidence Q&amp;A</h2></div></div>
+          <p class="soft">Answers use the loaded documents, passage citations, and claim checks. Review model judgements against the source.</p>
+          <form id="review-evidence-form" class="review-question-form">
+            <label for="review-evidence-question">Question about this document set</label>
+            <input id="review-evidence-question" type="text" maxlength="1000" required placeholder="Ask about an obligation, date, fee, or amendment">
+            <div class="review-query-options">
+              <label for="review-evidence-method">Retrieval method<select id="review-evidence-method">
+                <option value="whole">Whole-document baseline</option><option value="lexical">BM25 lexical</option>
+                <option value="semantic">MiniLM semantic</option><option value="hybrid" selected>Hybrid</option>
+              </select></label>
+              <label for="review-evidence-top-k">Top-k passages<input id="review-evidence-top-k" type="number" min="1" max="10" value="3"></label>
+            </div>
+            <button type="submit" id="review-evidence-ask">Retrieve and verify</button>
+            <p id="review-evidence-status" class="soft" role="status"></p>
+          </form>
+          <div id="review-evidence-results" class="review-evidence-results" aria-live="polite" hidden></div>
+          <details class="whole-baseline">
+            <summary>Whole-document question baseline</summary>
+            <form id="form">
+              <label for="question">Ask the original whole-document path</label>
+              <input type="text" id="question" maxlength="1000" autocomplete="off" spellcheck="false" writingsuggestions="false">
+              <div class="row"><button type="submit" id="ask" disabled>Ask documents</button>
+                <button type="button" id="stop" class="quiet" hidden disabled>Stop after this document</button>
+                <p id="ask-status" class="soft" role="status"></p><p id="seconds" class="soft" hidden></p></div>
+            </form>
+            <div id="answer-area" aria-live="polite"></div>
+          </details>
+        </section>
+
+        <section role="tabpanel" id="review-panel-log" aria-labelledby="review-tab-log" data-review-panel="log" hidden>
+          <div class="review-panel-heading"><div><div class="section-kicker">Session activity</div><h2>Review log</h2></div><span id="review-state" class="status-chip">Not reviewed</span></div>
+          <p class="soft">Review status and notes stay in this browser session and are cleared when the workbench closes.</p>
+          <p id="review-target" class="soft">Document review</p>
+          <label for="review-note">Reviewer note</label>
+          <textarea id="review-note" rows="5" placeholder="Record what you checked or what needs follow-up"></textarea>
+          <div class="row"><button type="button" id="review-accept">Reviewed</button>
+            <button type="button" class="quiet" id="review-follow">Needs review</button></div>
+          <button type="button" class="quiet" id="export-review-report">Export review report</button>
+          <div id="review-log-list" class="review-log-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </div>
     </div>
     <section data-workspace="library" hidden>
       <div class="crumb">Workspace / Document library</div>
       <h1>Document library</h1>
       <p class="soft">Session-scoped documents, available only in this browser while the workbench is open.</p>
       <div class="card">
-        <label for="library-search">Search document names or text</label>
-        <input id="library-search" type="text" placeholder="Search this session">
-        <label for="library-filter">Show</label>
-        <select id="library-filter"><option value="all">All ready documents</option><option value="answered">Answers available</option><option value="unanswered">Ready for questions</option></select>
-        <div class="row">
+        <div class="library-toolbar">
+          <h2>All documents</h2>
+          <label for="library-search">Search documents<input id="library-search" type="text" placeholder="Search this session"></label>
           <button type="button" data-go="review">Add documents</button>
-          <button type="button" id="library-export" class="quiet">Export text library</button>
         </div>
-        <label for="library-import">Import a text library (.json)</label>
-        <input type="file" id="library-import" accept=".json,application/json">
-        <p class="soft">Exports contain document text. Store exported files securely. PDF page references are not retained when importing plain text.</p>
-        <p id="library-status" role="status" class="soft"></p>
         <div id="library-list"></div>
+        <details class="library-tools"><summary>Library import and export</summary>
+          <label for="library-filter">Show</label>
+          <select id="library-filter"><option value="all">All ready documents</option><option value="answered">Answers available</option><option value="unanswered">Ready for questions</option></select>
+          <button type="button" id="library-export" class="quiet">Export text library</button>
+          <label for="library-import">Import a text library (.json)</label>
+          <input type="file" id="library-import" accept=".json,application/json">
+          <p class="soft">Exports contain document text. PDF page references are not retained when importing plain text.</p>
+          <p id="library-status" role="status" class="soft"></p>
+        </details>
+
       </div>
     </section>
     <section data-workspace="evidence" hidden>
@@ -526,11 +655,13 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
       </section>
     </section>
     <section data-workspace="compliance" hidden>
-      <div class="crumb">Workspace / Compliance checklist</div>
-      <h1>Compliance checklist</h1>
-      <p class="soft">A manual review aid only. It does not provide legal advice or determine compliance.</p>
+      <div class="crumb">Workspace / Compliance checks</div>
+      <h1>Compliance checks</h1>
+      <p class="soft">Review control questions against source clauses. Status is recorded manually and does not determine legal compliance.</p>
       <div class="card">
+        <h2>Control checklist</h2>
         <label for="check-doc">Document under review</label><select id="check-doc"></select>
+        <p id="check-status" class="soft" role="status"></p>
         <div id="check-list"></div>
       </div>
     </section>
@@ -538,7 +669,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
       <div class="crumb">Research / Experiment lab</div>
       <h1>Experiment lab</h1>
       <p class="soft">Status reflects work actually completed in this repository. A plan download does not run an experiment.</p>
-      <div class="experiment-status">
+      <div class="research-layout"><div class="experiment-status">
         <article class="done"><h3>Completed</h3><p><strong>Synthetic retrieval benchmark</strong></p><p class="soft">25 labeled cases across four retrieval methods and top-k 1, 3, and 5.</p><p><strong>Matched generation pilot</strong></p><p class="soft">24 local Basalt/Qwen runs on six held-out cases.</p></article>
         <article class="planned"><h3>Planned</h3><p><strong>LoRA comparison</strong></p><p class="soft">Run only after a compatible training checkpoint and approved PEFT environment are available.</p></article>
         <article class="blocked"><h3>Not completed</h3><p><strong>Fine-tuning</strong></p><p class="soft">No training result exists. PEFT and training weights are unavailable in the approved local environment.</p></article>
@@ -551,7 +682,8 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
         <label for="exp-seed">Random seed</label><input id="exp-seed" type="number" value="42" required min="0" max="2147483647">
         <button type="submit">Download experiment plan</button>
         <p id="experiment-status" class="soft" role="status"></p>
-      </form>
+      </form></div>
+      <div class="card"><h2>Experiment history</h2><p class="soft">Plans downloaded in this session.</p><div id="plan-history">No plans saved in this session.</div></div>
     </section>
     <section data-workspace="evaluation" hidden>
       <div class="crumb">Research / Model evaluation</div>
@@ -617,10 +749,14 @@ const STATES = {
   lost: "The workbench connection was lost. Close and reopen this tab.",
 };
 const NO_CONNECTION = "The workbench did not respond. Retry or close and reopen it.";
+const REQUEST_TIMEOUT = "The request to the local workbench timed out. Check the model and retry.";
+const INVALID_WORKBENCH_RESPONSE = "The workbench returned an invalid response. Retry or reopen the application.";
 const NO_FILE = "This file could not be opened. It may have moved, changed, or be in use. Select it again.";
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_PDF_BYTES = 30 * 1024 * 1024;
 const MAX_DOCS = 5;
+const MODEL_REQUEST_TIMEOUT_MS = 310000;
+const WORKBENCH_REQUEST_TIMEOUT_MS = 15000;
 
 const byId = (id) => document.getElementById(id);
 const key = new URLSearchParams(location.search).get("key") || "";
@@ -635,6 +771,8 @@ let retrying = false;
 let serverUnreachable = false;
 let ended = false;
 let docList = [];
+let retrievalAnswers = 0;
+let retrievalChecks = 0;
 let docCounter = 0;
 let askQueue = [];
 let askIndex = 0;
@@ -650,23 +788,46 @@ class ConnectionError extends Error {}
 
 async function call(method, path, body, headers = {}) {
   let response;
-  let content;
+  const controller = new AbortController();
+  const timeoutMs = method === "POST" && ["/ask", "/support", "/retrieve"].includes(path)
+    ? MODEL_REQUEST_TIMEOUT_MS : WORKBENCH_REQUEST_TIMEOUT_MS;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    response = await fetch(path, {
-      method,
-      body,
-      headers: { ...headers, "X-Ask-Key": key },
-      cache: "no-store",
-      referrerPolicy: "same-origin",
-    });
-    content = await response.json();
-  } catch {
-    throw new ConnectionError(NO_CONNECTION);
+    try {
+      response = await fetch(path, {
+        method,
+        body,
+        headers: { ...headers, "X-Ask-Key": key },
+        cache: "no-store",
+        referrerPolicy: "same-origin",
+        signal: controller.signal,
+      });
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        throw new Error(REQUEST_TIMEOUT);
+      }
+      throw new ConnectionError(NO_CONNECTION);
+    }
+    let content;
+    try {
+      content = await response.json();
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        throw new Error(REQUEST_TIMEOUT);
+      }
+      throw new Error(INVALID_WORKBENCH_RESPONSE);
+    }
+    if (!content || typeof content !== "object" || Array.isArray(content)) {
+      throw new Error(INVALID_WORKBENCH_RESPONSE);
+    }
+    if (!response.ok) {
+      const message = typeof content.error === "string" ? content.error : `Request failed (${response.status}).`;
+      throw Object.assign(new Error(message), content);
+    }
+    return content;
+  } finally {
+    clearTimeout(timer);
   }
-  if (!response.ok) {
-    throw Object.assign(new Error(content.error), content);
-  }
-  return content;
 }
 
 function say(id, text, isError = false) {
@@ -682,12 +843,18 @@ function updateDashboard() {
   const answers = docList.filter((d) => d.answer).length;
   const assessed = docList.filter((d) => d.answer?.support).length;
   byId("metric-docs").textContent = String(ready);
-  byId("metric-answers").textContent = String(answers);
-  byId("metric-support").textContent = String(assessed);
+  byId("metric-answers").textContent = String(answers + retrievalAnswers);
+  byId("metric-support").textContent = String(assessed + retrievalChecks);
   byId("overview-docs").textContent = String(ready);
-  byId("overview-answers").textContent = String(answers);
-  byId("overview-verified").textContent = String(assessed);
+  byId("overview-answers").textContent = String(answers + retrievalAnswers);
+  byId("overview-verified").textContent = String(assessed + retrievalChecks);
   renderWorkspace();
+}
+
+function recordRetrievalMetrics(result) {
+  if (result.answer && result.status !== "abstained") retrievalAnswers++;
+  retrievalChecks += (result.claims || []).filter(claim => Boolean(claim.verdict)).length;
+  updateDashboard();
 }
 
 function updateButton() {
@@ -1769,7 +1936,11 @@ async function quit() {
 let panel = "overview";
 let workspaceSignature = "";
 const reviews = new WeakMap();
+const reviewEvents = new Map();
+const clauseReviews = new Map();
+let selectedClause = null;
 const checks = new WeakMap();
+let activeReviewTab = "clauses";
 const controls = [
   "Scope and obligations",
   "Term and termination",
@@ -1782,6 +1953,7 @@ function docName(doc) {
   return doc.isPasted ? "Pasted text" : doc.name;
 }
 
+let bundledEvaluationRequested = false;
 function goPanel(next) {
   panel = next;
   document.querySelectorAll("[data-workspace]").forEach((section) => {
@@ -1816,6 +1988,11 @@ function inspectSource() {
   const doc = docList.find((item) => item.id === byId("inspect-doc").value && item.ready);
   const source = byId("inspect-text");
   const text = doc?.text || "";
+  byId("review-document-name").textContent = doc ? docName(doc) : "No document selected";
+  byId("export-review-toolbar").disabled = !doc;
+  byId("review-source-meta").textContent = doc
+    ? `${docName(doc)} · ${text.length.toLocaleString()} characters${doc.pages ? ` · ${doc.pages} PDF pages` : ""} · source text only`
+    : "Add a .docx, .pdf, or .txt document to begin review.";
   const quote = doc?.answer?.quote || "";
   const selection = doc && reviewCitation?.document_id === doc.id ? reviewCitation : null;
   const start = selection && Number.isInteger(selection.start) ? selection.start : -1;
@@ -1837,101 +2014,289 @@ function inspectSource() {
     ? `PDF page ${selection.page_start}${selection.page_end && selection.page_end !== selection.page_start ? `–${selection.page_end}` : ""}`
     : doc?.answer?.pages;
   const citationText = selection ? highlighted : quote;
+  byId("inspect-quote").hidden = !citationText;
   byId("inspect-quote").textContent = citationText
     ? `${citationText}${pages ? ` · ${pages}` : ""}${selection ? ` · offset ${selection.start}–${selection.end} · ${selection.passage_id}` : ""}`
-    : "No citation is available for this document.";
+    : "";
   if (position >= 0 && selection) {
     source.querySelector("mark")?.scrollIntoView({block: "center"});
   }
-  const review = doc && reviews.get(doc);
-  const valid = review && review.answer === doc.answer;
+  const target = selectedClause && selectedClause.document_id === doc?.id ? selectedClause : null;
+  const review = target ? clauseReviews.get(target.key) : doc && reviews.get(doc);
+  byId("review-target").textContent = target ? `Clause review · ${target.title}` : "Document review";
+  const valid = Boolean(review);
   byId("review-note").value = valid ? review.note : "";
-  byId("review-state").textContent = valid ? review.status : "Not reviewed yet.";
+  byId("review-state").textContent = valid ? review.status : "Not reviewed";
+  byId("review-state").dataset.state = valid ? "ready" : "";
+  renderReviewLog(doc);
 }
 
 function saveReview(status) {
   const doc = docList.find((item) => item.id === byId("inspect-doc").value && item.ready);
   if (!doc || asking || reading || retrying) return;
-  reviews.set(doc, {status, note: byId("review-note").value.trim(), answer: doc.answer});
+  const note = byId("review-note").value.trim();
+  const entry = {status, note, at: new Date().toISOString()};
+  const target = selectedClause && selectedClause.document_id === doc.id ? selectedClause : null;
+  if (target) {
+    entry.clauseKey = target.key;
+    entry.clauseTitle = target.title;
+    clauseReviews.set(target.key, entry);
+  } else {
+    reviews.set(doc, entry);
+  }
+  const history = reviewEvents.get(doc.id) || [];
+  history.push(entry);
+  reviewEvents.set(doc.id, history);
   byId("review-state").textContent = status;
+  byId("review-state").dataset.state = status === "Reviewed" ? "ready" : "failed";
+  renderReviewLog(doc);
+  renderClauseFindings(doc);
 }
 
+function renderReviewLog(doc) {
+  const list = byId("review-log-list");
+  if (!list) return;
+  list.replaceChildren();
+  if (!doc) {
+    list.textContent = "Select a document to view its review activity.";
+    return;
+  }
+  const entries = reviewEvents.get(doc.id) || [];
+  if (!entries.length) {
+    list.textContent = "No review actions recorded for this document in the current session.";
+    return;
+  }
+  for (const entry of [...entries].reverse()) {
+    const item = document.createElement("article");
+    item.className = "review-log-entry";
+    const heading = document.createElement("strong");
+    heading.textContent = entry.clauseTitle ? `${entry.clauseTitle} · ${entry.status}` : entry.status;
+    const time = document.createElement("p");
+    time.className = "soft";
+    time.textContent = new Date(entry.at).toLocaleString();
+    item.append(heading, time);
+    if (entry.note) {
+      const note = document.createElement("p");
+      note.textContent = entry.note;
+      item.append(note);
+    }
+    list.append(item);
+  }
+}
+
+// Identify explicit section headings and keep their following text together.
+function extractReviewClauses(doc) {
+  const text = doc.text;
+  const lines = [...text.matchAll(/[^\r\n]+/g)];
+  const headings = [];
+  for (const line of lines) {
+    const value = line[0].trim();
+    const match = value.match(/^(?:clause\s+|section\s+)?(\d+(?:\.\d+)*|[A-Z])(?:[.)]\s+|\s*[:–—]\s*)(.{2,100})$/i);
+    if (!match) continue;
+    const start = (line.index ?? 0) + line[0].indexOf(value);
+    // A heading may include its clause body on the same line.
+    const heading = match[2].split(/(?<=[.!?])\s+/)[0];
+    headings.push({start, title: heading, number: match[1]});
+  }
+  if (!headings.length) {
+    for (const line of lines) {
+      const value = line[0].trim();
+      if (value.length < 35 || /^SYNTHETIC DEMONSTRATION DOCUMENT/i.test(value)) continue;
+      const start = (line.index ?? 0) + line[0].indexOf(value);
+      headings.push({start, title: `Source section ${headings.length + 1}`, number: null});
+    }
+  }
+  return headings.map((heading, i) => {
+    let end = headings[i + 1]?.start ?? text.length;
+    while (end > heading.start && /\s/.test(text[end - 1])) end--;
+    return {...heading, end, text: text.slice(heading.start, end),
+      key: JSON.stringify([doc.id, heading.start, end, text.slice(heading.start, end)]), document_id: doc.id};
+  });
+}
+
+function renderClauseFindings(doc) {
+  const list = byId("review-clause-list");
+  list.replaceChildren();
+  if (!doc) {
+    list.textContent = "Add a document to review its clauses.";
+    return;
+  }
+  const clauses = extractReviewClauses(doc);
+  const summary = document.createElement("p");
+  summary.className = "soft";
+  summary.textContent = `${clauses.length} sections identified from source text. Review the wording and boundaries.`;
+  list.append(summary);
+  if (!clauses.length) {
+    list.append("No identifiable sections found. Inspect the document preview manually.");
+    return;
+  }
+  for (const clause of clauses) {
+    const item = document.createElement("article");
+    item.className = "review-clause" + (selectedClause?.key === clause.key ? " is-selected" : "");
+    const top = document.createElement("div");
+    top.className = "row";
+    const title = document.createElement("h3");
+    title.textContent = clause.title;
+    const status = document.createElement("span");
+    status.className = "status-chip";
+    const review = clauseReviews.get(clause.key);
+    status.textContent = review?.status || "Needs human review";
+    status.dataset.state = review?.status === "Reviewed" ? "ready" : "";
+    top.append(title, status);
+    const passage = document.createElement("p");
+    const firstBreak = clause.text.indexOf("\n");
+    passage.textContent = clause.number && firstBreak >= 0 ? clause.text.slice(firstBreak + 1).trim() : clause.text;
+    const meta = document.createElement("p");
+    meta.className = "soft";
+    meta.textContent = `Source · ${docName(doc)}${clause.number ? ` · Clause ${clause.number}` : ""} · Characters ${clause.start}–${clause.end}`;
+    const actions = document.createElement("div");
+    actions.className = "row clause-actions";
+    const select = () => {
+      selectedClause = clause;
+      reviewCitation = {document_id: doc.id, start: clause.start, end: clause.end,
+        passage_id: `clause-${clause.number || clause.start}`};
+      byId("inspect-doc").value = doc.id;
+      inspectSource();
+      renderClauseFindings(doc);
+    };
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "quiet";
+    open.textContent = "Highlight in document";
+    open.addEventListener("click", select);
+    const reviewButton = document.createElement("button");
+    reviewButton.type = "button";
+    reviewButton.className = "quiet";
+    reviewButton.textContent = "Review clause";
+    reviewButton.addEventListener("click", () => { select(); setReviewTab("log"); });
+    actions.append(open, reviewButton);
+    item.addEventListener("click", (event) => { if (!event.target.closest("button")) select(); });
+    item.append(top, passage, meta, actions);
+    list.append(item);
+  }
+}
+
+function setReviewTab(tab) {
+  activeReviewTab = tab;
+  document.querySelectorAll("[data-review-tab]").forEach((button) => {
+    const selected = button.dataset.reviewTab === tab;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  });
+  document.querySelectorAll("[data-review-panel]").forEach((section) => {
+    section.hidden = section.dataset.reviewPanel !== tab;
+  });
+  if (tab === "log") renderReviewLog(docList.find((item) => item.id === byId("inspect-doc").value));
+}
+
+const sessionAdded = new WeakMap();
+function addedTime(doc) {
+  if (!sessionAdded.has(doc)) sessionAdded.set(doc, new Date());
+  return sessionAdded.get(doc).toLocaleString();
+}
+function openDocumentReview(doc, clause = null) {
+  goPanel("review");
+  selectedClause = null;
+  reviewCitation = null;
+  byId("inspect-doc").value = doc.id;
+  if (clause) {
+    selectedClause = clause;
+    reviewCitation = {document_id:doc.id, start:clause.start, end:clause.end,
+      passage_id: "clause-" + (clause.number || clause.start)};
+  }
+  inspectSource();
+  renderClauseFindings(doc);
+  setReviewTab("clauses");
+  byId("inspector").scrollIntoView({block:"start"});
+}
+function makeWorkspaceTable(columns) {
+  const wrap = document.createElement("div");
+  wrap.className = "workspace-table-wrap";
+  const table = document.createElement("table");
+  table.className = "workspace-table";
+  const header = table.createTHead().insertRow();
+  for (const name of columns) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = name;
+    header.append(th);
+  }
+  const body = table.createTBody();
+  wrap.append(table);
+  return {wrap, body};
+}
+function tableButton(cell, label, action) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "quiet";
+  button.textContent = label;
+  button.addEventListener("click", action);
+  cell.append(button);
+}
 function renderLibrary() {
   const list = byId("library-list");
   const query = byId("library-search").value.toLocaleLowerCase();
-  list.replaceChildren();
   const filter = byId("library-filter").value;
-  const docs = docList.filter((doc) => doc.ready && (
-    docName(doc).toLocaleLowerCase().includes(query) ||
-    doc.text.toLocaleLowerCase().includes(query)
-  ) && (filter === "all" || (filter === "answered" ? Boolean(doc.answer) : !doc.answer)));
-  if (!docs.length) {
-    const p = document.createElement("p");
-    p.className = "soft";
-    p.textContent = "No documents match this search. Add documents in Document review.";
-    list.append(p);
-  }
-  for (const doc of docs) {
-    const row = document.createElement("div");
-    row.className = "list-item";
-    const title = document.createElement("strong");
-    title.textContent = docName(doc);
-    const detail = document.createElement("p");
-    detail.className = "soft";
-    detail.textContent = `${doc.answer ? "Answer available" : "Ready for questions"} | ${doc.text.length.toLocaleString()} characters${doc.pages ? ` | ${doc.pages} pages` : ""}`;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "quiet";
-    button.textContent = "Inspect source";
-    button.addEventListener("click", () => {
-      goPanel("review");
-      byId("inspect-doc").value = doc.id;
-      inspectSource();
-      byId("inspector").scrollIntoView();
-    });
-    row.append(title, detail);
-    const match = query ? doc.text.toLocaleLowerCase().indexOf(query) : -1;
-    if (match >= 0) {
-      const excerpt = document.createElement("p");
-      excerpt.className = "box";
-      excerpt.textContent = doc.text.slice(Math.max(0, match - 80), match + query.length + 120);
-      row.append(excerpt);
-    }
-    row.append(button);
-    list.append(row);
-  }
-}
-
-function renderChecks() {
-  const doc = docList.find((item) => item.id === byId("check-doc").value && item.ready);
-  const list = byId("check-list");
   list.replaceChildren();
-  if (!doc) {
-    list.textContent = "Add a document in Document review first.";
+  const docs = docList.filter(doc => doc.ready &&
+    (docName(doc).toLocaleLowerCase().includes(query) || doc.text.toLocaleLowerCase().includes(query)) &&
+    (filter === "all" || (filter === "answered" ? Boolean(doc.answer) : !doc.answer)));
+  if (!docs.length) {
+    list.textContent = "No matching documents. Add documents or import a text library.";
     return;
   }
+  const {wrap, body} = makeWorkspaceTable(["Document","Format","Added to session","Status","Action"]);
+  for (const doc of docs) {
+    const row = body.insertRow();
+    const name = row.insertCell();
+    tableButton(name, docName(doc), () => openDocumentReview(doc));
+    row.insertCell().textContent = doc.file?.name?.split(".").pop()?.toUpperCase() ||
+      (doc.name?.includes(".") ? doc.name.split(".").pop().toUpperCase() : "Text");
+    row.insertCell().textContent = addedTime(doc);
+    const status = document.createElement("span");
+    status.className = "status-chip";
+    status.textContent = doc.answer ? "Answer available" : "Ready";
+    status.dataset.state = "ready";
+    row.insertCell().append(status);
+    tableButton(row.insertCell(), "Review", () => openDocumentReview(doc));
+  }
+  list.append(wrap);
+}
+function renderChecks() {
+  const doc = docList.find(item => item.id === byId("check-doc").value && item.ready);
+  const list = byId("check-list");
+  byId("check-status").textContent = "";
+  list.replaceChildren();
+  if (!doc) { list.textContent = "Add a document in Document review first."; return; }
   const values = checks.get(doc) || {};
+  const {wrap, body} = makeWorkspaceTable(["Control","Document","Reviewer status","Action"]);
+  const terms = [/scope|service/i, /terminat|term/i, /confidential|privacy|protection/i,
+    /payment|fee|availability|service level/i, /unclear/i];
+  const clauses = extractReviewClauses(doc);
   controls.forEach((control, index) => {
-    const row = document.createElement("div");
-    row.className = "list-item";
-    const label = document.createElement("label");
-    label.textContent = control;
+    const row = body.insertRow();
+    row.insertCell().textContent = control;
+    row.insertCell().textContent = docName(doc);
     const select = document.createElement("select");
-    for (const status of ["Not reviewed", "Evidence found", "Needs review"]) {
+    select.setAttribute("aria-label", control + " review status");
+    for (const status of ["Not reviewed","Evidence found","Needs review"]) {
       const option = document.createElement("option");
-      option.value = status;
-      option.textContent = status;
+      option.value = option.textContent = status;
       select.append(option);
     }
     select.value = values[index] || "Not reviewed";
-    select.addEventListener("change", () => {
-      values[index] = select.value;
-      checks.set(doc, values);
+    select.addEventListener("change", () => { values[index] = select.value; checks.set(doc, values); });
+    row.insertCell().append(select);
+    tableButton(row.insertCell(), "Inspect", () => {
+      const candidate = clauses.find(clause => terms[index].test(clause.title));
+      if (!candidate) {
+        byId("check-status").textContent = `No matching source section found for ${control}. Review the document manually.`;
+        return;
+      }
+      openDocumentReview(doc, candidate);
     });
-    label.append(select);
-    row.append(label);
-    list.append(row);
   });
+  list.append(wrap);
 }
 
 function renderWorkspace() {
@@ -1940,10 +2305,13 @@ function renderWorkspace() {
   if (signature === workspaceSignature) return;
   workspaceSignature = signature;
   const docs = docList.filter((doc) => doc.ready);
+  docs.forEach(addedTime);
   if (panel === "review") {
-    byId("inspector").hidden = docs.length === 0;
     fillDocSelect("inspect-doc");
     inspectSource();
+    const doc = docs.find((item) => item.id === byId("inspect-doc").value);
+    renderClauseFindings(doc);
+    setReviewTab(activeReviewTab);
   } else if (panel === "library") {
     renderLibrary();
   } else if (panel === "evidence") {
@@ -1953,10 +2321,8 @@ function renderWorkspace() {
     fillDocSelect("check-doc");
     renderChecks();
   } else if (panel === "evaluation") {
-    const answered = docs.filter((doc) => doc.answer).length;
-    const assessed = docs.filter((doc) => doc.answer?.support).length;
     byId("evaluation-results").textContent =
-      `Ready documents: ${docs.length} | Answers available: ${answered} | Evidence checks: ${assessed}`;
+      "Evaluation protocol · Compare retrieval and generation on the same held-out questions. Review sample sizes and metric definitions in each report below.";
   } else if (panel === "settings") {
     updateProviderUI(state);
   }
@@ -2065,6 +2431,7 @@ function citationButton(citation, label) {
 }
 
 function openCitation(button) {
+  selectedClause = null;
   reviewCitation = {
     document_id: button.dataset.documentId,
     start: Number(button.dataset.start),
@@ -2078,6 +2445,144 @@ function openCitation(button) {
   renderEvidenceSource();
   byId("evidence-source").scrollIntoView({block: "start"});
 }
+
+function reviewCitationButton(citation, label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "quiet";
+  button.dataset.openReviewCitation = "true";
+  button.dataset.documentId = citation.document_id;
+  button.dataset.start = String(citation.start);
+  button.dataset.end = String(citation.end);
+  button.dataset.passageId = citation.passage_id || "";
+  button.dataset.pageStart = citation.page_start ? String(citation.page_start) : "";
+  button.dataset.pageEnd = citation.page_end ? String(citation.page_end) : "";
+  button.textContent = label;
+  return button;
+}
+
+function openReviewCitation(button) {
+  selectedClause = null;
+  reviewCitation = {
+    document_id: button.dataset.documentId,
+    start: Number(button.dataset.start),
+    end: Number(button.dataset.end),
+    passage_id: button.dataset.passageId,
+    page_start: Number(button.dataset.pageStart) || null,
+    page_end: Number(button.dataset.pageEnd) || null,
+  };
+  byId("inspect-doc").value = reviewCitation.document_id;
+  setReviewTab("evidence");
+  inspectSource();
+}
+
+byId("review-evidence-results").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-open-review-citation]");
+  if (button) openReviewCitation(button);
+});
+
+byId("review-evidence-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (asking || reading || retrying) return;
+  const question = byId("review-evidence-question").value.trim();
+  if (!question) return;
+  const documents = docList.filter((doc) => doc.ready);
+  if (!documents.length) {
+    byId("review-evidence-status").textContent = "Add a readable document first.";
+    return;
+  }
+  const method = byId("review-evidence-method").value;
+  const topK = Number(byId("review-evidence-top-k").value);
+  if (!Number.isInteger(topK) || topK < 1 || topK > 10) {
+    byId("review-evidence-status").textContent = "Top-k must be between 1 and 10.";
+    return;
+  }
+  const status = byId("review-evidence-status");
+  const results = byId("review-evidence-results");
+  results.replaceChildren();
+  results.hidden = true;
+  retrying = true;
+  updateButton();
+  byId("review-evidence-ask").disabled = true;
+  status.textContent = "Retrieving source passages and verifying claims with the configured local model.";
+  try {
+    const payload = {
+      question,
+      method,
+      top_k: topK,
+      documents: documents.map((doc) => ({
+        id: doc.id,
+        name: docName(doc),
+        text: doc.text,
+        pages: doc.pages,
+      })),
+    };
+    const result = await call("POST", "/retrieve", JSON.stringify(payload),
+      {"Content-Type": "application/json"});
+    recordRetrievalMetrics(result);
+    const title = document.createElement("h3");
+    title.textContent = result.status === "abstained" ? "No verified answer" : "Evidence-grounded answer";
+    const answer = document.createElement("p");
+    answer.textContent = result.answer || result.message || "The model did not return a supported answer.";
+    results.append(title, answer);
+    for (const claim of result.claims || []) {
+      const card = document.createElement("article");
+      card.className = "claim-card";
+      card.dataset.verdict = claim.verdict;
+      const verdict = document.createElement("span");
+      verdict.className = "claim-verdict";
+      verdict.textContent = claim.verdict;
+      const text = document.createElement("p");
+      text.textContent = claim.text;
+      const reason = document.createElement("p");
+      reason.className = "soft";
+      reason.textContent = claim.reason;
+      card.append(verdict, text, reason);
+      if (claim.citation) {
+        const citation = document.createElement("p");
+        citation.className = "soft";
+        citation.textContent = `Source: ${claim.citation.document_name} · ${claim.citation.passage_id} · characters ${claim.citation.start}-${claim.citation.end}${claim.citation.page_start ? ` · PDF page ${claim.citation.page_start}${claim.citation.page_end !== claim.citation.page_start ? `-${claim.citation.page_end}` : ""}` : ""}`;
+        card.append(citation, reviewCitationButton(claim.citation, "Highlight cited source"));
+      } else {
+        const missing = document.createElement("p");
+        missing.className = "soft";
+        missing.textContent = "No valid source citation was returned for this claim.";
+        card.append(missing);
+      }
+      results.append(card);
+    }
+    if ((result.retrieved || []).length) {
+      const heading = document.createElement("h3");
+      heading.textContent = "Retrieved evidence";
+      results.append(heading);
+      for (const passage of result.retrieved) {
+        const card = document.createElement("article");
+        card.className = "evidence-passage";
+        const name = document.createElement("strong");
+        name.textContent = `${passage.document_name} · ${passage.passage_id}`;
+        const meta = document.createElement("p");
+        meta.className = "soft";
+        meta.textContent = `Characters ${passage.start}-${passage.end}${passage.page_start ? ` · PDF page ${passage.page_start}` : ""}`;
+        const text = document.createElement("p");
+        text.textContent = passage.text;
+        card.append(name, meta, text, reviewCitationButton(passage, "Highlight passage in source"));
+        results.append(card);
+      }
+    }
+    const limitation = document.createElement("p");
+    limitation.className = "soft";
+    limitation.textContent = result.limitations || "Model support judgements require human review.";
+    results.append(limitation);
+    results.hidden = false;
+    status.textContent = result.message || "Retrieval and claim verification complete.";
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    retrying = false;
+    byId("review-evidence-ask").disabled = false;
+    updateButton();
+  }
+});
 
 byId("retrieval-results").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-open-citation]");
@@ -2124,6 +2629,7 @@ byId("retrieval-form").addEventListener("submit", async (event) => {
     };
     const result = await call("POST", "/retrieve", JSON.stringify(payload),
       {"Content-Type": "application/json"});
+    recordRetrievalMetrics(result);
     const title = document.createElement("h2");
     title.textContent = result.status === "abstained" ? "No verified answer" : "Answer";
     const answer = document.createElement("p");
@@ -2384,7 +2890,38 @@ byId("live-metrics").addEventListener("change", async (event) => {
         " · p50 " + metrics.latency_ms_p50 + " ms";
       perMethod.append(line);
     }
-    report.append(perMethod);
+    const charts = document.createElement("div");
+    charts.className = "research-layout";
+    for (const [label, key] of [["Answer token F1", "answer_token_f1_mean"], ["Unsupported answer rate", "unsupported_answer_rate"]]) {
+      const card = document.createElement("section");
+      card.className = "card";
+      const title = document.createElement("h3");
+      title.textContent = label;
+      card.append(title);
+      const chart = document.createElement("div");
+      chart.className = "metric-bars";
+      for (const method of methods) {
+        const value = result.by_method[method][key];
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1) continue;
+        const row = document.createElement("div");
+        row.className = "metric-bar-row";
+        const name = document.createElement("span");
+        name.textContent = method;
+        const track = document.createElement("div");
+        track.className = "metric-track";
+        const fill = document.createElement("div");
+        fill.className = "metric-fill";
+        fill.style.width = (100 * value) + "%";
+        track.append(fill);
+        const number = document.createElement("strong");
+        number.textContent = (100 * value).toFixed(1) + "%";
+        row.append(name, track, number);
+        chart.append(row);
+      }
+      card.append(chart);
+      charts.append(card);
+    }
+    report.append(charts, perMethod);
     const note = document.createElement("p");
     note.className = "soft";
     note.textContent = result.method_note || "Small synthetic evaluation; inspect per-case rows. Results do not establish generalisation or production readiness.";
@@ -2453,11 +2990,54 @@ byId("load-live-report").addEventListener("click", () =>
 document.querySelectorAll("[data-panel]").forEach((button) => {
   button.addEventListener("click", () => goPanel(button.dataset.panel));
 });
+document.querySelectorAll("[data-review-tab]").forEach((button, index, buttons) => {
+  button.addEventListener("click", () => setReviewTab(button.dataset.reviewTab));
+  button.addEventListener("keydown", (event) => {
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+    else if (event.key === "ArrowLeft") next = (index + buttons.length - 1) % buttons.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = buttons.length - 1;
+    else return;
+    event.preventDefault();
+    buttons[next].focus();
+    setReviewTab(buttons[next].dataset.reviewTab);
+  });
+});
 document.querySelectorAll("[data-go]").forEach((button) => {
   button.addEventListener("click", () => goPanel(button.dataset.go));
 });
 
-byId("inspect-doc").addEventListener("change", () => { reviewCitation = null; inspectSource(); });
+byId("inspect-doc").addEventListener("change", () => {
+  selectedClause = null;
+  reviewCitation = null;
+  inspectSource();
+  const doc = docList.find((item) => item.id === byId("inspect-doc").value && item.ready);
+  renderClauseFindings(doc);
+});
+function exportReviewReport() {
+  const doc = docList.find((item) => item.id === byId("inspect-doc").value && item.ready);
+  if (!doc) return;
+  downloadJson({
+    document: docName(doc), exported_at: new Date().toISOString(),
+    scope: "Session review of source sections. Human review required.",
+    clauses: extractReviewClauses(doc).map((clause) => ({
+      title: clause.title, start: clause.start, end: clause.end, text: clause.text,
+      review: clauseReviews.get(clause.key) || null
+    })),
+    activity: reviewEvents.get(doc.id) || []
+  }, "trustdoc-review-report.json");
+}
+byId("export-review-report").addEventListener("click", exportReviewReport);
+byId("export-review-toolbar").addEventListener("click", exportReviewReport);
+let previewScale = 100;
+function updatePreviewZoom(delta) {
+  previewScale = Math.max(80, Math.min(160, previewScale + delta));
+  byId("inspect-text").style.setProperty("--preview-scale", String(previewScale / 100));
+  byId("preview-percent").textContent = previewScale + "%";
+}
+byId("preview-minus").addEventListener("click", () => updatePreviewZoom(-10));
+byId("preview-plus").addEventListener("click", () => updatePreviewZoom(10));
 byId("review-accept").addEventListener("click", () => saveReview("Reviewed"));
 byId("review-follow").addEventListener("click", () => saveReview("Needs review"));
 byId("library-search").addEventListener("input", renderLibrary);
@@ -2506,6 +3086,14 @@ byId("experiment-form").addEventListener("submit", (event) => {
   link.download = "trustdoc-experiment-plan.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const history = byId("plan-history");
+  if (!history.querySelector("table")) {
+    const {wrap, body} = makeWorkspaceTable(["Model","Method","Dataset","Seed","Status"]);
+    history.replaceChildren(wrap);
+  }
+  const row = history.querySelector("tbody").insertRow();
+  for (const value of [plan.model, plan.method, plan.dataset, plan.seed, "Plan downloaded"])
+    row.insertCell().textContent = String(value);
   byId("experiment-status").textContent = "Plan downloaded. No training was run.";
 });
 

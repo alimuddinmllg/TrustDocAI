@@ -334,31 +334,44 @@ def test_basalt_selection_is_opt_in_and_local_only(
 
 
 @pytest.mark.parametrize(
-    ("status", "answer"),
+    ("status", "answer", "kind"),
     [
-        (500, REPLY),
-        (200, b"{"),
-        (200, []),
-        (200, {"choices": []}),
-        (200, {"choices": [{"message": {"content": "x"}}]}),
-        (200, {"choices": [{"message": {"content": None}, "finish_reason": "stop"}]}),
-        (200, {"choices": [{"message": {"content": "x"}, "finish_reason": 1}]}),
+        (500, REPLY, "provider_error"),
+        (200, b"{", "invalid_response"),
+        (200, [], "invalid_response"),
+        (200, {"choices": []}, "invalid_response"),
+        (200, {"choices": [{"message": {"content": "x"}}]}, "invalid_response"),
+        (
+            200,
+            {"choices": [{"message": {"content": None}, "finish_reason": "stop"}]},
+            "invalid_response",
+        ),
+        (
+            200,
+            {"choices": [{"message": {"content": "x"}, "finish_reason": 1}]},
+            "invalid_response",
+        ),
     ],
 )
-def test_reply_that_is_not_usable(serve: Serve, status: int, answer: object) -> None:
+def test_reply_that_is_not_usable(
+    serve: Serve, status: int, answer: object, kind: str
+) -> None:
     server = serve(status, answer)
-    with pytest.raises(ModelError):
+    with pytest.raises(ModelError) as failure:
         Strata(server.server_port).ask([])
+    assert failure.value.kind == kind
     assert len(server.sent) == 1
 
 
 def test_no_reply(serve: Serve) -> None:
-    with pytest.raises(ModelError):
+    with pytest.raises(ModelError) as disconnected:
         Strata(free_port()).ask([])
+    assert disconnected.value.kind == "connection"
     server = serve(200, REPLY)
     server.wait = 2
-    with pytest.raises(ModelError):
+    with pytest.raises(ModelError) as delayed:
         Strata(server.server_port, ask_seconds=0.3).ask([])
+    assert delayed.value.kind == "timeout"
     assert len(server.sent) == 1
 
 

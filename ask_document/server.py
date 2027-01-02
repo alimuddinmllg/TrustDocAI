@@ -65,6 +65,18 @@ NO_QUESTION = "Tulis pertanyaan dulu, paling banyak 1000 karakter."
 STILL_ASKING = "Pertanyaan sebelumnya masih dikerjakan."
 NOT_READY = "Model belum siap."
 NO_REPLY = "Model tidak menjawab. Coba lagi."
+MODEL_CONNECTION = (
+    "Could not connect to the configured local model. Check that its endpoint "
+    "is running, then retry."
+)
+MODEL_TIMEOUT = (
+    "The local model request timed out. Try again or reduce the document context."
+)
+MODEL_INVALID_RESPONSE = (
+    "The local model returned an invalid response. Check its model and API "
+    "compatibility, then retry."
+)
+MODEL_PROVIDER_ERROR = "The local model endpoint returned an error. Check it and retry."
 
 FIXED_HEADERS = {
     "Cache-Control": "no-store",
@@ -104,6 +116,17 @@ class _RefusalError(Exception):
         super().__init__(text)
         self.status = status
         self.text = text
+
+
+def _model_refusal(error: ModelError) -> _RefusalError:
+    failures = {
+        "connection": (HTTPStatus.SERVICE_UNAVAILABLE, MODEL_CONNECTION),
+        "timeout": (HTTPStatus.GATEWAY_TIMEOUT, MODEL_TIMEOUT),
+        "invalid_response": (HTTPStatus.BAD_GATEWAY, MODEL_INVALID_RESPONSE),
+        "provider_error": (HTTPStatus.BAD_GATEWAY, MODEL_PROVIDER_ERROR),
+    }
+    status, text = failures.get(error.kind, (HTTPStatus.BAD_GATEWAY, NO_REPLY))
+    return _RefusalError(status, text)
 
 
 class _Server(ThreadingHTTPServer):
@@ -328,8 +351,8 @@ class _Handler(BaseHTTPRequestHandler):
             if self.server.model.state() != "ready":
                 raise _RefusalError(HTTPStatus.SERVICE_UNAVAILABLE, NOT_READY)
             content, reason = self.server.model.ask(messages(document, question))
-        except ModelError:
-            raise _RefusalError(HTTPStatus.BAD_GATEWAY, NO_REPLY) from None
+        except ModelError as error:
+            raise _model_refusal(error) from None
         finally:
             self.server.asking.release()
         result = judge(document, content, reason)
@@ -380,8 +403,8 @@ class _Handler(BaseHTTPRequestHandler):
             content, reason = self.server.model.ask(
                 support.messages(question, answer, quote)
             )
-        except ModelError:
-            raise _RefusalError(HTTPStatus.BAD_GATEWAY, NO_REPLY) from None
+        except ModelError as error:
+            raise _model_refusal(error) from None
         finally:
             self.server.asking.release()
         result = support.parse(content, reason)
@@ -556,8 +579,8 @@ class _Handler(BaseHTTPRequestHandler):
                     "claims": claims,
                     "segmentation": segmentation,
                 }
-        except ModelError:
-            raise _RefusalError(HTTPStatus.BAD_GATEWAY, NO_REPLY) from None
+        except ModelError as error:
+            raise _model_refusal(error) from None
         finally:
             self.server.asking.release()
         return {
@@ -617,30 +640,29 @@ class _Handler(BaseHTTPRequestHandler):
                 "The cited quote could not be verified.",
             )
             if passage is not None and position >= 0:
-                if has_numeric_conflict(claim["text"], hits):
+                if has_numeric_conflict(claim["text"], hits, evidence):
                     verdict = "contradicted"
                     reason = (
                         "Retrieved source passages give conflicting numeric values."
                     )
                 else:
-                    try:
-                        content, finish = self.server.model.ask(
-                            assessment_messages(
-                                question,
-                                claim["text"],
-                                evidence,
-                                [
-                                    {
-                                        "passage_id": hit.passage.identifier,
-                                        "text": hit.passage.text,
-                                    }
-                                    for hit in hits
-                                ],
-                            )
+                    content, finish = self.server.model.ask(
+                        assessment_messages(
+                            question,
+                            claim["text"],
+                            evidence,
+                            [
+                                {
+                                    "passage_id": hit.passage.identifier,
+                                    "text": hit.passage.text,
+                                }
+                                for hit in hits
+                            ],
                         )
-                        result = parse_assessment(content, finish)
-                    except ModelError:
-                        result = None
+                    )
+                    result = parse_assessment(content, finish)
+                    if result is None:
+                        raise ModelError(kind="invalid_response")
                     if result is not None:
                         verdict, reason = result["verdict"], result["reason"]
                 start = passage.start + position

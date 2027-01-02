@@ -44,7 +44,11 @@ PROCESS_RIGHTS = 0x0001 | 0x0100 | 0x0800
 
 
 class ModelError(Exception):
-    """The model gave no usable reply."""
+    """A local model request failed; ``kind`` is safe for UI error mapping."""
+
+    def __init__(self, message: str = "model request failed", *, kind: str = "unknown"):
+        super().__init__(message)
+        self.kind = kind
 
 
 class _SilentError(Exception):
@@ -171,25 +175,23 @@ class Strata:
                 self._ask_seconds,
             )
             if status != 200:
-                raise ModelError(f"status {status}")
-            choice = json.loads(data)["choices"][0]
-            content, reason = choice["message"]["content"], choice["finish_reason"]
-        except (
-            _SilentError,
-            OSError,
-            http.client.HTTPException,
-            ValueError,
-            LookupError,
-            TypeError,
-            RecursionError,
-        ) as error:
-            # Only the kind, because the text of an error can hold a part of the reply.
-            raise ModelError(type(error).__name__) from None
+                raise ModelError(kind="provider_error")
+            try:
+                choice = json.loads(data)["choices"][0]
+                content, reason = choice["message"]["content"], choice["finish_reason"]
+            except (ValueError, LookupError, TypeError, RecursionError):
+                raise ModelError(kind="invalid_response") from None
+        except _SilentError:
+            raise ModelError(kind="connection") from None
+        except TimeoutError:
+            raise ModelError(kind="timeout") from None
+        except (OSError, http.client.HTTPException):
+            raise ModelError(kind="connection") from None
         finally:
             with self._lock:
                 self._asking -= 1
         if not isinstance(content, str) or not isinstance(reason, str | None):
-            raise ModelError("reply without text")
+            raise ModelError(kind="invalid_response")
         return content, reason
 
     def close(self) -> None:

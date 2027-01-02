@@ -80,6 +80,39 @@ def test_evidence_studio_and_synthetic_demo_are_wired() -> None:
     assert "if (docList.some((doc) => doc.ready))" in TEXT
 
 
+def test_document_review_uses_uploaded_text_and_verified_retrieval() -> None:
+    assert 'class="document-review-layout"' in TEXT
+    assert 'id="inspect-text"' in TEXT
+    assert 'role="tab"' in TEXT
+    assert 'data-review-tab="clauses"' in TEXT
+    assert 'data-review-tab="evidence"' in TEXT
+    assert 'data-review-tab="log"' in TEXT
+    assert "function renderClauseFindings(doc)" in TEXT
+    assert "textContent = value" in TEXT
+    assert 'call("POST", "/retrieve"' in TEXT
+    assert "data-open-review-citation" in TEXT
+    assert 'id="review-accept"' in TEXT
+    assert 'id="review-follow"' in TEXT
+    assert 'id="review-note"' in TEXT
+    assert "Review the wording and boundaries." in TEXT
+    assert "Human review required" in TEXT
+
+
+def test_review_citations_highlight_source_offsets() -> None:
+    assert "function openReviewCitation(button)" in TEXT
+    assert 'document.createElement("mark")' in TEXT
+    assert 'source.querySelector("mark")?.scrollIntoView({block: "center"})' in TEXT
+
+
+def test_model_request_timeout_is_distinct_from_connection_and_response_errors() -> (
+    None
+):
+    assert "MODEL_REQUEST_TIMEOUT_MS = 310000" in TEXT
+    assert "REQUEST_TIMEOUT" in TEXT
+    assert "NO_CONNECTION" in TEXT
+    assert "INVALID_WORKBENCH_RESPONSE" in TEXT
+
+
 def test_library_filter_and_live_case_explorer_use_report_data() -> None:
     assert 'id="library-filter"' in TEXT
     assert "function renderLibrary()" in TEXT

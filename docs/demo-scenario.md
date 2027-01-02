@@ -2,10 +2,10 @@
 
 ## Start the local workbench
 
-From the repository root, run `Buka TrustDoc AI.cmd` to start the default
-Strata configuration. To inspect Basalt without starting or stopping it, set
-the verified local configuration in the same PowerShell session, then run
-`python -m ask_document`:
+From the repository root, run `Buka TrustDoc AI.cmd`. The workbench defaults to
+the Basalt adapter at `127.0.0.1:8081` with model identifier `qwen4`; it does
+not start the provider. The same defaults apply when running
+`python -m ask_document` directly. To set them explicitly in PowerShell:
 
 ```powershell
 $env:TRUSTDOC_LOCAL_BACKEND = "basalt"
@@ -17,7 +17,35 @@ $env:TRUSTDOC_BASALT_MODEL = "qwen4"
 The Overview and Settings pages show the selected provider and model ID. The
 connection badge changes to **Connected and verified** only when the adapter
 confirms that the configured model is available. Basalt uses `autostart=false`.
-The app does not expose credentials in the UI.
+If the adapter cannot reach the endpoint, the request times out, or the
+endpoint returns an incompatible response, Document Review and Evidence Studio
+show distinct connection, timeout, and invalid-response messages. The app does
+not expose credentials in the UI.
+
+## Contract document review
+
+1. Open **Document review** and add an agreement and any amendment as separate
+   `.docx`, `.pdf`, or `.txt` files. The workbench reads them into the current
+   browser session; it does not edit or replace the original files.
+2. Choose a document in the source preview. The Clause findings tab shows
+   source passages extracted from the readable text with character offsets.
+   Use **Highlight in document** to check a passage. These are not automated
+   legal findings; absent, scanned, or uncertain content still needs a human
+   reviewer.
+3. Open **Evidence Q&A**, enter a question that compares the agreement and
+   amendment, choose the retrieval method and top-k, and select **Retrieve and
+   verify**. The existing retrieval route returns cited passages and
+   claim-level supported, contradicted, or insufficient-evidence outcomes.
+4. Select a cited source action to open the referenced document and highlight
+   its cited offsets. Check the highlighted text against the claim; a valid
+   citation does not establish that the model's interpretation is correct.
+5. In **Review log**, enter reviewer notes and choose **Reviewed** or **Needs
+   review**. Status and notes are held in memory for this browser session only
+   and are cleared when the workbench closes.
+
+For a quick fictional example without selecting files, **Load synthetic demo**
+adds an agreement and amendment to an empty current session. The demo content is
+portfolio-only data, not a substitute for testing uploaded document parsing.
 
 ## Synthetic Evidence Studio workflow
 
@@ -36,8 +64,7 @@ The app does not expose credentials in the UI.
    aid, not legal advice or a compliance determination.
 
 Documents remain in this browser session. The question and loaded text are sent
-only to the configured local endpoint. Use synthetic text for portfolio
-screenshots and demonstrations.
+only to the configured local endpoint. Use synthetic text for demonstrations.
 
 ## Evaluation and research status
 
@@ -53,7 +80,3 @@ The **Experiment lab** distinguishes completed retrieval and generation
 experiments from planned LoRA work. Fine-tuning is marked not completed because
 the required training checkpoint and PEFT environment are unavailable. The
 planning form downloads a plan only; it does not train a model.
-
-## Portfolio screenshots
-
-The requested gallery should contain genuine running-app captures in `docs/screenshots/`: Overview, Document library, populated Evidence Studio, claim verification with cited-source highlighting, Model evaluation, and Experiment lab. Capture only the fictional demo documents and bundled results. Exclude browser address bars, local access tokens, private documents, and unrelated desktop content. The exact release allowlist controls publication.

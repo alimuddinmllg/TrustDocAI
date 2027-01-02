@@ -23,9 +23,9 @@ whole-document question path and dashboard.
 ## Run the application
 
 On the authorized Windows development machine, use `Buka TrustDoc AI.cmd`.
-The default generation adapter remains Strata. To use an already-running local
-Basalt server, set these variables in the same PowerShell session before
-starting the app:
+The default generation adapter is Basalt at `127.0.0.1:8081` with model ID
+`qwen4`. It connects only to an already-running local server and does not
+start or stop it. These variables can also be set explicitly in PowerShell:
 
 ```powershell
 $env:TRUSTDOC_LOCAL_BACKEND = "basalt"
@@ -33,10 +33,9 @@ $env:TRUSTDOC_BASALT_PORT = "8081"
 $env:TRUSTDOC_BASALT_MODEL = "qwen4"
 ```
 
-The Basalt option probes and calls loopback and does not start or stop the
-server. Clear the variables to restore the default Strata configuration. The
-current verified local Basalt response uses the OpenAI-compatible
-`/v1/chat/completions` shape and model ID `qwen4`.
+The current verified local Basalt response uses the OpenAI-compatible
+`/v1/chat/completions` shape and model ID `qwen4`. Set
+`TRUSTDOC_LOCAL_BACKEND=strata` to use the preserved Strata adapter.
 
 Semantic retrieval uses the cached `sentence-transformers/all-MiniLM-L6-v2`
 checkpoint with already-installed PyTorch and Transformers, in a local CPU
@@ -49,6 +48,11 @@ Overview provides a one-click fictional two-document case with a superseding
 amendment, so retrieval, claim checks, citations, and source highlighting can
 be demonstrated without loading private files. The Evidence Studio keeps the
 question controls, results, and source viewer together.
+Document Review provides a split source preview and review panel. It extracts
+readable source passages with offsets, supports evidence Q&A and linked source
+highlights, and records reviewer status and notes for the current browser
+session. Passage extraction is not legal analysis; reviewer decisions are not
+saved after the workbench closes.
 Provider status comes from the local adapter. The evaluation page loads the
 checked-in synthetic retrieval and matched-generation JSON through fixed
 read-only local routes. See the [demonstration guide](docs/demo-scenario.md)
@@ -136,13 +140,13 @@ necessary.
 5. Open Experiment lab to see completed evaluation work and the explicitly
    uncompleted LoRA experiment.
 
-See [demo scenario and local setup](docs/demo-scenario.md). A screenshot
-gallery will be included here when genuine application captures are available:
-`docs/screenshots/`.
+See [demo scenario and local setup](docs/demo-scenario.md) for uploaded
+agreement/amendment review steps and session limitations.
 
 ## Validation
 
-Latest recorded full regression run: **766 passed**. Ruff checks passed, Ruff
-format reported 46 files already formatted, mypy reported no issues in 16
-source files, and `pip check` reported no broken requirements. These checks
-used the existing Python 3.12.10 environment; no dependencies were installed.
+Current working-tree validation after the Document Review changes: **775
+passed**. Ruff lint and formatting passed (62 files), mypy reported no issues
+in 16 source files, and `pip check` reported no broken requirements. The
+checks used the existing Python 3.12.10 environment; no dependencies were
+installed. These changes have not been published as a new release.
