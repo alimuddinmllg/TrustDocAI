@@ -8,6 +8,7 @@ import re
 import secrets
 import socket
 import socketserver
+import sqlite3
 import threading
 import time
 from contextlib import suppress
@@ -46,6 +47,11 @@ from ask_document.retrieval import (
     SemanticUnavailable,
     SourceDocument,
     search,
+)
+from ask_document.workspace_store import (
+    MAX_SNAPSHOT_BYTES,
+    WorkspaceConflict,
+    WorkspaceStore,
 )
 
 HOST = "127.0.0.1"
@@ -95,7 +101,7 @@ class Model(Protocol):
     def ask(self, messages: list[dict[str, str]]) -> tuple[str, str | None]: ...
 
 
-def make_server(model: Model, port: int = 0) -> tuple[ThreadingHTTPServer, str]:
+def make_server(model: Model, port: int = 0) -> tuple["_Server", str]:
     """Return the server, which already listens, and the key for its requests."""
     server = _Server(model, port)
     return server, server.key
@@ -138,6 +144,7 @@ class _Server(ThreadingHTTPServer):
         self.key = secrets.token_urlsafe(32)
         self.asking = threading.Lock()
         self.embedding = LocalEmbeddingWorker()
+        self.workspace = WorkspaceStore()
         super().__init__((HOST, port), _Handler)
 
     def server_close(self) -> None:
@@ -164,6 +171,12 @@ class _Handler(BaseHTTPRequestHandler):
         self._handle()
 
     def do_POST(self) -> None:
+        self._handle()
+
+    def do_PUT(self) -> None:
+        self._handle()
+
+    def do_DELETE(self) -> None:
         self._handle()
 
     def send_error(
@@ -215,6 +228,8 @@ class _Handler(BaseHTTPRequestHandler):
             if not callable(info):
                 raise _RefusalError(HTTPStatus.NOT_FOUND, UNKNOWN)
             self._send_json(HTTPStatus.OK, info())
+        elif path == "/workspace" and self.command in {"GET", "PUT", "DELETE"}:
+            self._workspace(query)
         elif request in {"GET /evaluation/retrieval", "GET /evaluation/live"}:
             filename = (
                 "retrieval-benchmark-2027-01.json"
@@ -251,6 +266,75 @@ class _Handler(BaseHTTPRequestHandler):
             self.server.shutdown()
         else:
             raise _RefusalError(HTTPStatus.NOT_FOUND, UNKNOWN)
+
+    def _workspace(self, query: str) -> None:
+        """Read or atomically save a local recovery point."""
+        try:
+            if self.command == "GET":
+                if query and not re.fullmatch(r"revision=[1-9][0-9]{0,15}", query):
+                    raise _RefusalError(HTTPStatus.BAD_REQUEST, BROKEN)
+                revision = int(query.split("=")[1]) if query else None
+                result = self.server.workspace.load(revision)
+            elif self.command == "DELETE":
+                if query:
+                    raise _RefusalError(HTTPStatus.BAD_REQUEST, BROKEN)
+                data = json.loads(self._read_body(1024, TEXT_TOO_BIG))
+                if (
+                    not isinstance(data, dict)
+                    or type(data.get("revision")) is not int
+                    or data["revision"] < 0
+                ):
+                    raise _RefusalError(HTTPStatus.BAD_REQUEST, BROKEN)
+                result = self.server.workspace.clear(data["revision"])
+            elif self.command == "PUT":
+                if query:
+                    raise _RefusalError(HTTPStatus.BAD_REQUEST, BROKEN)
+                try:
+                    data = json.loads(
+                        self._read_body(MAX_SNAPSHOT_BYTES + 1024, TEXT_TOO_BIG)
+                    )
+                except (ValueError, UnicodeDecodeError):
+                    raise _RefusalError(HTTPStatus.BAD_REQUEST, BROKEN) from None
+                if not isinstance(data, dict):
+                    raise _RefusalError(HTTPStatus.BAD_REQUEST, BROKEN)
+                revision, snapshot = data.get("revision"), data.get("snapshot")
+                if (
+                    type(revision) is not int
+                    or revision < 0
+                    or not isinstance(snapshot, dict)
+                    or snapshot.get("version") != 1
+                    or not isinstance(snapshot.get("documents"), list)
+                    or len(snapshot["documents"]) > 5
+                    or any(
+                        not isinstance(doc, dict)
+                        or not isinstance(doc.get("id"), str)
+                        or not isinstance(doc.get("name"), str)
+                        or not isinstance(doc.get("text"), str)
+                        or len(doc["text"]) > MAX_CHARACTERS
+                        for doc in snapshot["documents"]
+                    )
+                ):
+                    raise _RefusalError(HTTPStatus.BAD_REQUEST, BROKEN)
+                result = self.server.workspace.save(revision, snapshot)
+            else:
+                raise _RefusalError(HTTPStatus.METHOD_NOT_ALLOWED, UNKNOWN)
+        except WorkspaceConflict:
+            raise _RefusalError(
+                HTTPStatus.CONFLICT, "A newer workspace was saved in another tab."
+            ) from None
+        except KeyError:
+            raise _RefusalError(
+                HTTPStatus.NOT_FOUND, "Recovery point not found."
+            ) from None
+        except ValueError:
+            raise _RefusalError(
+                HTTPStatus.BAD_REQUEST, "Invalid workspace snapshot."
+            ) from None
+        except (OSError, sqlite3.Error):
+            raise _RefusalError(
+                HTTPStatus.SERVICE_UNAVAILABLE, "Local recovery storage is unavailable."
+            ) from None
+        self._send_json(HTTPStatus.OK, result)
 
     def _check_access(self, query: str | None) -> None:
         """Refuse other pages and programs. The query is that of the page or None."""

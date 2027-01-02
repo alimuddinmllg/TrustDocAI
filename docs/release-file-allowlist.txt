@@ -21,6 +21,7 @@ ask_document/retrieval.py
 ask_document/retrieval_eval.py
 ask_document/server.py
 ask_document/support.py
+ask_document/workspace_store.py
 Buka TrustDoc AI.cmd
 docs/architecture.mmd
 docs/demo-scenario.md
@@ -163,6 +164,7 @@ tests/test_report.py
 tests/test_retrieval.py
 tests/test_retrieval_eval.py
 tests/test_trustdoc_identity.py
+tests/test_workspace_store.py
 TrustDoc AI/Buat pintasan.ps1
 TrustDoc AI/Panduan.md
 TrustDoc AI/TrustDoc AI.cmd

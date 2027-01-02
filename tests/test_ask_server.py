@@ -16,6 +16,7 @@ from ask_document.__main__ import configured_model, main
 from ask_document.document import MAX_FILE_BYTES, TOO_BIG
 from ask_document.model import ModelError
 from ask_document.server import make_server
+from ask_document.workspace_store import WorkspaceStore
 
 ROOT = Path(__file__).parent.parent
 PRIVATE = "Rahasia fiktif"
@@ -95,15 +96,45 @@ class Site:
 
 
 @pytest.fixture
-def site() -> Iterator[Site]:
+def site(tmp_path: Path) -> Iterator[Site]:
     model = FakeModel()
     server, key = make_server(model)
+    server.workspace = WorkspaceStore(tmp_path / "workspace.sqlite3")
     thread = threading.Thread(target=server.serve_forever, args=(0.02,))
     thread.start()
     yield Site(model, server.server_port, key)
     server.shutdown()
     thread.join()
     server.server_close()
+
+
+def test_workspace_recovery_round_trip_and_conflict(site: Site) -> None:
+    snapshot = {
+        "version": 1,
+        "documents": [{"id": "1", "name": "test.txt", "text": "Synthetic contract"}],
+        "reviewDrafts": [["doc:1", "Check notice"]],
+    }
+    assert site.call("GET", "/workspace")[1]["revision"] == 0
+    status, saved = site.call(
+        "PUT", "/workspace", json.dumps({"revision": 0, "snapshot": snapshot}).encode()
+    )
+    assert (status, saved["revision"]) == (200, 1)
+    assert site.call("GET", "/workspace")[1]["snapshot"] == snapshot
+    assert site.call("GET", "/workspace?revision=1")[1]["snapshot"] == snapshot
+    assert (
+        site.call(
+            "PUT",
+            "/workspace",
+            json.dumps({"revision": 0, "snapshot": snapshot}).encode(),
+        )[0]
+        == 409
+    )
+    assert site.call("GET", "/workspace?revision=99")[0] == 404
+    assert site.call("PUT", "/workspace", b'{"revision":1,"snapshot":{}}')[0] == 400
+    assert site.call("DELETE", "/workspace", b'{"revision":0}')[0] == 409
+    assert site.call("DELETE", "/workspace", b'{"revision":1}')[0] == 200
+    assert site.call("GET", "/workspace")[1]["snapshot"]["documents"] == []
+    assert site.call("GET", "/workspace?revision=1")[0] == 404
 
 
 def question(document: str, text: str) -> bytes:

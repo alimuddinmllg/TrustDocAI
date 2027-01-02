@@ -50,13 +50,34 @@ be demonstrated without loading private files. The Evidence Studio keeps the
 question controls, results, and source viewer together.
 Document Review provides a split source preview and review panel. It extracts
 readable source passages with offsets, supports evidence Q&A and linked source
-highlights, and records reviewer status and notes for the current browser
-session. Passage extraction is not legal analysis; reviewer decisions are not
-saved after the workbench closes.
+highlights, and records reviewer status and notes. Passage extraction is not
+legal analysis. Workspace changes are checkpointed locally for recovery.
 Provider status comes from the local adapter. The evaluation page loads the
 checked-in synthetic retrieval and matched-generation JSON through fixed
 read-only local routes. See the [demonstration guide](docs/demo-scenario.md)
 for the fictional evidence workflow and research limitations.
+
+## Workspace recovery
+
+The workbench automatically saves documents' extracted text, questions, results,
+review decisions, draft notes, checklist statuses and experiment plans to a local
+SQLite database. Restarting the workbench restores the latest saved point.
+The default Windows location is `%LOCALAPPDATA%\TrustDocAI\workspace.sqlite3`.
+The original uploaded files are not copied. To read a different PDF page range
+after recovery, select the original PDF again.
+
+Settings → Workspace recovery offers manual checkpoints, the last five recovery
+points, backup download/import, and deletion of saved workspace data. The
+database and backups contain document text in plaintext. Protect your Windows
+account and backup files. Removing a document from the current workspace can
+leave it in earlier recovery points. Use **Delete saved workspace** to remove
+the saved history.
+
+The sidebar shows the save status. Changes pending at the instant of a crash
+may be lost before the next checkpoint completes. A failed save is reported.
+If another tab has saved a newer revision, download a backup and use **Reload
+latest saved workspace** to resolve the conflict. Shutdown is available only
+in Settings and asks for confirmation.
 
 ## Reproduce evaluation
 
@@ -145,8 +166,8 @@ agreement/amendment review steps and session limitations.
 
 ## Validation
 
-Current working-tree validation after the Document Review changes: **775
-passed**. Ruff lint and formatting passed (62 files), mypy reported no issues
-in 16 source files, and `pip check` reported no broken requirements. The
+Current working-tree validation after the recovery changes: **780
+passed**. Ruff lint and formatting passed (65 files), mypy reported no issues
+in 53 source files, and `pip check` reported no broken requirements. The
 checks used the existing Python 3.12.10 environment; no dependencies were
 installed. These changes have not been published as a new release.

@@ -457,7 +457,9 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
       <button type="button" data-panel="evaluation"><span aria-hidden="true">ME</span> Model evaluation</button>
       <button type="button" data-panel="settings"><span aria-hidden="true">ST</span> Settings</button>
     </nav>
-    <div class="sidebar-foot"><strong>TrustDoc AI</strong><br>Local evidence workbench</div>
+    <div class="sidebar-foot"><strong>TrustDoc AI</strong><br>Local evidence workbench
+      <p id="workspace-status" role="status" aria-live="polite">Checking local recovery point.</p>
+    </div>
   </header>
   <main id="main">
     <section data-workspace="overview">
@@ -590,7 +592,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
 
         <section role="tabpanel" id="review-panel-log" aria-labelledby="review-tab-log" data-review-panel="log" hidden>
           <div class="review-panel-heading"><div><div class="section-kicker">Session activity</div><h2>Review log</h2></div><span id="review-state" class="status-chip">Not reviewed</span></div>
-          <p class="soft">Review status and notes stay in this browser session and are cleared when the workbench closes.</p>
+          <p class="soft">Review status and notes are included in the local recovery point.</p>
           <p id="review-target" class="soft">Document review</p>
           <label for="review-note">Reviewer note</label>
           <textarea id="review-note" rows="5" placeholder="Record what you checked or what needs follow-up"></textarea>
@@ -721,16 +723,45 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,s
         </dl>
         <p class="soft">A connected state is shown only after the local adapter verifies that its configured model is available. No credentials are displayed.</p>
       </div>
+      <div class="card">
+        <h2>Workspace recovery</h2>
+        <p class="soft">Work is saved automatically on this computer. Recovery files contain document text and notes. Use a trusted Windows account.</p>
+        <div class="row">
+          <button type="button" id="workspace-save" class="quiet">Save recovery point now</button>
+          <button type="button" id="workspace-download" class="quiet">Download workspace backup</button>
+        </div>
+        <label for="workspace-history">Previous recovery points</label>
+        <select id="workspace-history"></select>
+        <button type="button" id="workspace-restore" class="quiet">Restore selected point</button>
+        <button type="button" id="workspace-reload" class="quiet">Reload latest saved workspace</button>
+        <label for="workspace-import">Import a workspace backup</label>
+        <input type="file" id="workspace-import" accept=".json,application/json">
+        <button type="button" id="workspace-clear" class="quiet">Delete saved workspace</button>
+        <p id="workspace-settings-status" class="soft" role="status"></p>
+      </div>
+      <div class="card">
+        <h2>Application controls</h2>
+        <p class="soft">Shutting down stops the local workbench for all its tabs. Your saved recovery point remains on this computer.</p>
+        <button type="button" id="quit" class="quiet">Shut down workbench</button>
+        <p id="quit-status" class="error" role="status"></p>
+      </div>
     </section>
     <footer class="card">
-      <p class="soft">Documents and questions are sent only to the configured local endpoint. Answers are kept in this browser session unless you export them.</p>
+      <p class="soft">Documents and questions are sent only to the configured local endpoint.</p>
       <div class="row">
         <button type="button" id="save" class="quiet" disabled>Save answers</button>
         <p id="save-status" class="soft" role="status"></p>
-        <button type="button" id="quit" class="quiet">Close workbench</button>
-        <p id="quit-status" class="error" role="status"></p>
       </div>
     </footer>
+    <dialog id="quit-dialog" aria-labelledby="quit-title">
+      <h2 id="quit-title">Shut down TrustDoc AI?</h2>
+      <p>This stops the local server for all tabs. Your latest recovery point will be kept.</p>
+      <div class="row">
+        <button type="button" id="quit-cancel" class="quiet">Keep working</button>
+        <button type="button" id="quit-confirm">Save and shut down</button>
+        <button type="button" id="quit-unsaved" class="quiet" hidden>Shut down without saving latest changes</button>
+      </div>
+    </dialog>
   </main>
 
   <div id="end" class="card" tabindex="-1" hidden>
@@ -874,6 +905,7 @@ function updateButton() {
   byId("stop").hidden = !asking;
   byId("stop").disabled = !asking;
   byId("quit").disabled = asking || reading || retrying;
+  scheduleWorkspaceSave();
 }
 
 function showState(next) {
@@ -1932,7 +1964,7 @@ async function quit() {
 }
 
 
-// Workspace records live only in this browser session and are cleared on exit.
+// Workspace records are checkpointed locally for recovery.
 let panel = "overview";
 let workspaceSignature = "";
 const reviews = new WeakMap();
@@ -1940,6 +1972,7 @@ const reviewEvents = new Map();
 const clauseReviews = new Map();
 let selectedClause = null;
 const checks = new WeakMap();
+const reviewDrafts = new Map();
 let activeReviewTab = "clauses";
 const controls = [
   "Scope and obligations",
@@ -1956,6 +1989,7 @@ function docName(doc) {
 let bundledEvaluationRequested = false;
 function goPanel(next) {
   panel = next;
+  scheduleWorkspaceSave();
   document.querySelectorAll("[data-workspace]").forEach((section) => {
     section.hidden = section.dataset.workspace !== next;
   });
@@ -2025,7 +2059,8 @@ function inspectSource() {
   const review = target ? clauseReviews.get(target.key) : doc && reviews.get(doc);
   byId("review-target").textContent = target ? `Clause review · ${target.title}` : "Document review";
   const valid = Boolean(review);
-  byId("review-note").value = valid ? review.note : "";
+  const draftKey = target?.key || (doc ? "doc:" + doc.id : "");
+  byId("review-note").value = reviewDrafts.get(draftKey) ?? (valid ? review.note : "");
   byId("review-state").textContent = valid ? review.status : "Not reviewed";
   byId("review-state").dataset.state = valid ? "ready" : "";
   renderReviewLog(doc);
@@ -2037,6 +2072,7 @@ function saveReview(status) {
   const note = byId("review-note").value.trim();
   const entry = {status, note, at: new Date().toISOString()};
   const target = selectedClause && selectedClause.document_id === doc.id ? selectedClause : null;
+  reviewDrafts.delete(target?.key || "doc:" + doc.id);
   if (target) {
     entry.clauseKey = target.key;
     entry.clauseTitle = target.title;
@@ -2051,6 +2087,7 @@ function saveReview(status) {
   byId("review-state").dataset.state = status === "Reviewed" ? "ready" : "failed";
   renderReviewLog(doc);
   renderClauseFindings(doc);
+  scheduleWorkspaceSave();
 }
 
 function renderReviewLog(doc) {
@@ -2178,6 +2215,7 @@ function renderClauseFindings(doc) {
 
 function setReviewTab(tab) {
   activeReviewTab = tab;
+  scheduleWorkspaceSave();
   document.querySelectorAll("[data-review-tab]").forEach((button) => {
     const selected = button.dataset.reviewTab === tab;
     button.setAttribute("aria-selected", String(selected));
@@ -2285,7 +2323,11 @@ function renderChecks() {
       select.append(option);
     }
     select.value = values[index] || "Not reviewed";
-    select.addEventListener("change", () => { values[index] = select.value; checks.set(doc, values); });
+    select.addEventListener("change", () => {
+      values[index] = select.value;
+      checks.set(doc, values);
+      scheduleWorkspaceSave();
+    });
     row.insertCell().append(select);
     tableButton(row.insertCell(), "Inspect", () => {
       const candidate = clauses.find(clause => terms[index].test(clause.title));
@@ -2520,61 +2562,8 @@ byId("review-evidence-form").addEventListener("submit", async (event) => {
     const result = await call("POST", "/retrieve", JSON.stringify(payload),
       {"Content-Type": "application/json"});
     recordRetrievalMetrics(result);
-    const title = document.createElement("h3");
-    title.textContent = result.status === "abstained" ? "No verified answer" : "Evidence-grounded answer";
-    const answer = document.createElement("p");
-    answer.textContent = result.answer || result.message || "The model did not return a supported answer.";
-    results.append(title, answer);
-    for (const claim of result.claims || []) {
-      const card = document.createElement("article");
-      card.className = "claim-card";
-      card.dataset.verdict = claim.verdict;
-      const verdict = document.createElement("span");
-      verdict.className = "claim-verdict";
-      verdict.textContent = claim.verdict;
-      const text = document.createElement("p");
-      text.textContent = claim.text;
-      const reason = document.createElement("p");
-      reason.className = "soft";
-      reason.textContent = claim.reason;
-      card.append(verdict, text, reason);
-      if (claim.citation) {
-        const citation = document.createElement("p");
-        citation.className = "soft";
-        citation.textContent = `Source: ${claim.citation.document_name} · ${claim.citation.passage_id} · characters ${claim.citation.start}-${claim.citation.end}${claim.citation.page_start ? ` · PDF page ${claim.citation.page_start}${claim.citation.page_end !== claim.citation.page_start ? `-${claim.citation.page_end}` : ""}` : ""}`;
-        card.append(citation, reviewCitationButton(claim.citation, "Highlight cited source"));
-      } else {
-        const missing = document.createElement("p");
-        missing.className = "soft";
-        missing.textContent = "No valid source citation was returned for this claim.";
-        card.append(missing);
-      }
-      results.append(card);
-    }
-    if ((result.retrieved || []).length) {
-      const heading = document.createElement("h3");
-      heading.textContent = "Retrieved evidence";
-      results.append(heading);
-      for (const passage of result.retrieved) {
-        const card = document.createElement("article");
-        card.className = "evidence-passage";
-        const name = document.createElement("strong");
-        name.textContent = `${passage.document_name} · ${passage.passage_id}`;
-        const meta = document.createElement("p");
-        meta.className = "soft";
-        meta.textContent = `Characters ${passage.start}-${passage.end}${passage.page_start ? ` · PDF page ${passage.page_start}` : ""}`;
-        const text = document.createElement("p");
-        text.textContent = passage.text;
-        card.append(name, meta, text, reviewCitationButton(passage, "Highlight passage in source"));
-        results.append(card);
-      }
-    }
-    const limitation = document.createElement("p");
-    limitation.className = "soft";
-    limitation.textContent = result.limitations || "Model support judgements require human review.";
-    results.append(limitation);
-    results.hidden = false;
-    status.textContent = result.message || "Retrieval and claim verification complete.";
+    savedReviewResult = {result, question, method, topK};
+    renderSavedReviewResult(result);
   } catch (error) {
     status.textContent = error.message;
   } finally {
@@ -2630,77 +2619,8 @@ byId("retrieval-form").addEventListener("submit", async (event) => {
     const result = await call("POST", "/retrieve", JSON.stringify(payload),
       {"Content-Type": "application/json"});
     recordRetrievalMetrics(result);
-    const title = document.createElement("h2");
-    title.textContent = result.status === "abstained" ? "No verified answer" : "Answer";
-    const answer = document.createElement("p");
-    answer.textContent = result.answer || result.message || "No answer was returned.";
-    resultArea.append(title, answer);
-    for (const claim of result.claims || []) {
-      const card = document.createElement("article");
-      card.className = "claim-card";
-      card.dataset.verdict = claim.verdict;
-      const verdict = document.createElement("span");
-      verdict.className = "claim-verdict";
-      verdict.textContent = claim.verdict;
-      const text = document.createElement("p");
-      text.textContent = claim.text;
-      const reason = document.createElement("p");
-      reason.className = "soft";
-      reason.textContent = claim.reason;
-      card.append(verdict, text, reason);
-      if (claim.citation) {
-        const citation = document.createElement("p");
-        citation.className = "soft";
-        citation.textContent = `Source: ${claim.citation.document_name} | passage ${claim.citation.passage_id} | offsets ${claim.citation.start}-${claim.citation.end}${claim.citation.page_start ? ` | PDF page ${claim.citation.page_start}${claim.citation.page_end !== claim.citation.page_start ? `-${claim.citation.page_end}` : ""}` : ""}`;
-        const open = citationButton(claim.citation, "Open cited source");
-        card.append(citation, open);
-      } else {
-        const missing = document.createElement("p");
-        missing.className = "soft";
-        missing.textContent = "No valid source citation was returned for this claim.";
-        card.append(missing);
-      }
-      resultArea.append(card);
-    }
-    const methods = {
-      whole: "Whole-document baseline",
-      lexical: "BM25 lexical",
-      semantic: "MiniLM semantic",
-      hybrid: "Reciprocal-rank hybrid",
-    };
-    const list = document.createElement("p");
-    list.className = "soft";
-    list.textContent = methods[result.method] + " · top-k " + result.top_k +
-      " · " + (result.retrieved || []).length + " passages examined" +
-      (result.segmentation === "single_answer_fallback"
-        ? " · single-answer fallback; claim boundaries may need review" : "");
-    resultArea.append(list);
-    if ((result.retrieved || []).length) {
-      const evidenceTitle = document.createElement("h3");
-      evidenceTitle.textContent = "Retrieved evidence passages";
-      resultArea.append(evidenceTitle);
-      for (const passage of result.retrieved) {
-        const card = document.createElement("article");
-        card.className = "evidence-passage";
-        const heading = document.createElement("h3");
-        heading.textContent = `${passage.document_name} | ${passage.passage_id}`;
-        const meta = document.createElement("p");
-        meta.className = "soft";
-        meta.textContent = `Character offsets ${passage.start}-${passage.end}${passage.page_start ? ` | PDF page ${passage.page_start}${passage.page_end !== passage.page_start ? `-${passage.page_end}` : ""}` : ""}`;
-        const text = document.createElement("p");
-        text.textContent = passage.text;
-        card.append(heading, meta, text, citationButton(passage, "Review passage in source"));
-        resultArea.append(card);
-      }
-    }
-    if (result.limitations) {
-      const limitation = document.createElement("p");
-      limitation.className = "soft";
-      limitation.textContent = result.limitations;
-      resultArea.append(limitation);
-    }
-    resultArea.hidden = false;
-    status.textContent = result.message || "Retrieval complete.";
+    savedRetrievalResult = {result, question, method, topK};
+    renderSavedRetrievalResult(result);
   } catch (error) {
     status.textContent = error.message;
   } finally {
@@ -3086,15 +3006,283 @@ byId("experiment-form").addEventListener("submit", (event) => {
   link.download = "trustdoc-experiment-plan.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  const history = byId("plan-history");
-  if (!history.querySelector("table")) {
-    const {wrap, body} = makeWorkspaceTable(["Model","Method","Dataset","Seed","Status"]);
-    history.replaceChildren(wrap);
-  }
-  const row = history.querySelector("tbody").insertRow();
-  for (const value of [plan.model, plan.method, plan.dataset, plan.seed, "Plan downloaded"])
-    row.insertCell().textContent = String(value);
+  planHistory.push(plan);
+  renderPlanHistory();
+  scheduleWorkspaceSave();
   byId("experiment-status").textContent = "Plan downloaded. No training was run.";
+});
+
+let savedReviewResult = null;
+let savedRetrievalResult = null;
+let planHistory = [];
+let workspaceReady = false;
+let workspaceBlocked = false;
+let workspaceRevision = 0;
+let workspaceTimer = null;
+let workspaceWrite = Promise.resolve(true);
+let lastWorkspace = "";
+const workspaceFields = [
+  "text", "question", "retrieval-question", "retrieval-method", "retrieval-top-k",
+  "review-evidence-question", "review-evidence-method", "review-evidence-top-k",
+  "exp-model", "exp-method", "exp-data", "exp-seed", "library-search", "library-filter",
+  "inspect-doc", "check-doc", "evidence-source-doc",
+];
+
+function renderPlanHistory() {
+  const history = byId("plan-history");
+  if (!planHistory.length) {
+    history.textContent = "No plans saved in this session.";
+    return;
+  }
+  const {wrap, body} = makeWorkspaceTable(["Model","Method","Dataset","Seed","Status"]);
+  for (const plan of planHistory) {
+    const row = body.insertRow();
+    for (const value of [plan.model, plan.method, plan.dataset, plan.seed, "Plan downloaded"])
+      row.insertCell().textContent = String(value);
+  }
+  history.replaceChildren(wrap);
+}
+
+function captureWorkspace() {
+  const documents = docList.filter(doc => doc.ready).map(doc => ({
+    id: doc.id, number: doc.number, name: doc.name, text: doc.text,
+    isPasted: Boolean(doc.isPasted), pages: doc.pages || null,
+    partText: doc.partText || "", notice: doc.notice || "", status: doc.status || "",
+    answer: doc.answer || null, question: doc.question || null,
+    timestamp: doc.timestamp || null, failureMessage: doc.failureMessage || "",
+    review: reviews.get(doc) || null, checks: checks.get(doc) || null,
+  }));
+  return {
+    version: 1, documents, docCounter, panel, activeReviewTab,
+    selectedClauseKey: selectedClause?.key || null,
+    fields: Object.fromEntries(workspaceFields.map(id => [id, byId(id).value])),
+    clauseReviews: [...clauseReviews], reviewEvents: [...reviewEvents],
+    reviewDrafts: [...reviewDrafts], batchSnapshot, savedReviewResult,
+    savedRetrievalResult, planHistory, retrievalAnswers, retrievalChecks,
+  };
+}
+
+function showWorkspaceStatus(message, error = false) {
+  say("workspace-status", message, error);
+  say("workspace-settings-status", message, error);
+}
+
+function showWorkspaceHistory(history) {
+  const select = byId("workspace-history");
+  select.replaceChildren();
+  for (const point of history || []) {
+    const option = document.createElement("option");
+    option.value = String(point.revision);
+    option.textContent = `Revision ${point.revision} · ${new Date(point.saved_at).toLocaleString()}`;
+    select.append(option);
+  }
+  byId("workspace-restore").disabled = !select.options.length;
+}
+
+function restoreWorkspace(snapshot) {
+  if (!snapshot || snapshot.version !== 1 || !Array.isArray(snapshot.documents)
+      || snapshot.documents.length > MAX_DOCS || snapshot.documents.some(doc =>
+        !doc || typeof doc.id !== "string" || typeof doc.name !== "string"
+        || typeof doc.text !== "string" || doc.text.length > 120000))
+    throw new Error("Invalid workspace backup.");
+  docList = snapshot.documents.map(doc => ({
+    ...doc, ready: true, file: null, total: 0, part: null,
+    rangeFirst: 0, rangeLast: 0, rangeNote: "",
+  }));
+  docCounter = Math.max(Number(snapshot.docCounter) || 0,
+    ...docList.map(doc => Number(doc.number) || 0));
+  clauseReviews.clear();
+  reviewEvents.clear();
+  reviewDrafts.clear();
+  for (const [key, value] of snapshot.clauseReviews || []) clauseReviews.set(key, value);
+  for (const [key, value] of snapshot.reviewEvents || []) reviewEvents.set(key, value);
+  for (const [key, value] of snapshot.reviewDrafts || []) reviewDrafts.set(key, value);
+  for (const doc of docList) {
+    if (doc.review) reviews.set(doc, {...doc.review, answer: doc.answer});
+    if (doc.checks) checks.set(doc, doc.checks);
+    delete doc.review;
+    delete doc.checks;
+  }
+  batchSnapshot = snapshot.batchSnapshot || null;
+  savedReviewResult = snapshot.savedReviewResult || null;
+  savedRetrievalResult = snapshot.savedRetrievalResult || null;
+  planHistory = Array.isArray(snapshot.planHistory) ? snapshot.planHistory : [];
+  retrievalAnswers = Number(snapshot.retrievalAnswers) || 0;
+  retrievalChecks = Number(snapshot.retrievalChecks) || 0;
+  selectedClause = null;
+  reviewCitation = null;
+  for (const id of ["inspect-doc", "check-doc", "evidence-source-doc"]) fillDocSelect(id);
+  for (const id of workspaceFields) {
+    if (snapshot.fields && typeof snapshot.fields[id] === "string")
+      byId(id).value = snapshot.fields[id];
+  }
+  const selected = docList.find(doc => doc.id === byId("inspect-doc").value);
+  selectedClause = selected
+    ? extractReviewClauses(selected).find(clause => clause.key === snapshot.selectedClauseKey) || null
+    : null;
+  if (selectedClause) reviewCitation = {document_id: selected.id, start: selectedClause.start,
+    end: selectedClause.end, passage_id: "clause-" + (selectedClause.number || selectedClause.start)};
+  activeReviewTab = ["clauses", "evidence", "log"].includes(snapshot.activeReviewTab)
+    ? snapshot.activeReviewTab : "clauses";
+  renderDocList();
+  updateDocStatus();
+  updateButton();
+  goPanel(["overview","library","review","evidence","compliance","lab","evaluation","settings"]
+    .includes(snapshot.panel) ? snapshot.panel : "overview");
+  inspectSource();
+  setReviewTab(activeReviewTab);
+  renderPlanHistory();
+  if (savedReviewResult?.result) renderSavedReviewResult(savedReviewResult.result);
+  if (savedRetrievalResult?.result) renderSavedRetrievalResult(savedRetrievalResult.result);
+  byId("save").disabled = !docList.some(doc => doc.ready && doc.question !== null);
+}
+
+function scheduleWorkspaceSave() {
+  if (!workspaceReady || workspaceBlocked || ended) return;
+  clearTimeout(workspaceTimer);
+  showWorkspaceStatus("Changes pending local recovery save.");
+  workspaceTimer = setTimeout(() => saveWorkspace(), 300);
+}
+
+function saveWorkspace(force = false) {
+  clearTimeout(workspaceTimer);
+  if (!workspaceReady || workspaceBlocked || ended) return Promise.resolve(false);
+  workspaceWrite = workspaceWrite.then(async () => {
+    if (workspaceBlocked || ended) return false;
+    const snapshot = captureWorkspace();
+    const serialized = JSON.stringify(snapshot);
+    if (!force && serialized === lastWorkspace) {
+      showWorkspaceStatus("Recovery point up to date.");
+      return true;
+    }
+    try {
+      const result = await call("PUT", "/workspace",
+        JSON.stringify({revision: workspaceRevision, snapshot}), {"Content-Type": "application/json"});
+      workspaceRevision = result.revision;
+      lastWorkspace = serialized;
+      showWorkspaceHistory(result.history);
+      showWorkspaceStatus("Recovery point saved locally · revision " + workspaceRevision);
+      return true;
+    } catch (error) {
+      if (error.message.includes("newer workspace")) workspaceBlocked = true;
+      showWorkspaceStatus("Recovery save failed. Download a backup in Settings. " + error.message, true);
+      if (!workspaceBlocked) workspaceTimer = setTimeout(() => saveWorkspace(), 5000);
+      return false;
+    }
+  });
+  return workspaceWrite;
+}
+
+async function initializeWorkspace() {
+  try {
+    const result = await call("GET", "/workspace");
+    workspaceRevision = result.revision;
+    if (result.snapshot) restoreWorkspace(result.snapshot);
+    showWorkspaceHistory(result.history);
+    lastWorkspace = JSON.stringify(captureWorkspace());
+    workspaceReady = true;
+    showWorkspaceStatus(result.snapshot ? "Latest local recovery point restored." : "Local recovery is ready.");
+  } catch (error) {
+    workspaceBlocked = true;
+    showWorkspaceStatus("Recovery unavailable. Download a backup in Settings. " + error.message, true);
+  }
+}
+
+byId("workspace-save").addEventListener("click", () => saveWorkspace(true));
+byId("workspace-download").addEventListener("click", () =>
+  downloadJson(captureWorkspace(), "trustdoc-workspace-backup.json"));
+byId("workspace-reload").addEventListener("click", async () => {
+  if (!window.confirm("Replace current changes with the latest saved workspace? Download a backup first if needed.")) return;
+  try {
+    workspaceReady = false;
+    clearTimeout(workspaceTimer);
+    await workspaceWrite;
+    const result = await call("GET", "/workspace");
+    if (!result.snapshot) throw new Error("No recovery point exists.");
+    restoreWorkspace(result.snapshot);
+    workspaceRevision = result.revision;
+    workspaceBlocked = false;
+    lastWorkspace = JSON.stringify(captureWorkspace());
+    showWorkspaceHistory(result.history);
+    showWorkspaceStatus("Latest local recovery point restored.");
+  } catch (error) {
+    showWorkspaceStatus("Reload failed. " + error.message, true);
+  } finally {
+    workspaceReady = !workspaceBlocked;
+  }
+});
+byId("workspace-clear").addEventListener("click", async () => {
+  if (!window.confirm("Delete all saved recovery points and clear this workspace? This cannot be undone.")) return;
+  try {
+    workspaceReady = false;
+    clearTimeout(workspaceTimer);
+    await workspaceWrite;
+    await call("DELETE", "/workspace", JSON.stringify({revision: workspaceRevision}),
+      {"Content-Type": "application/json"});
+    workspaceBlocked = true;
+    window.location.reload();
+  } catch (error) {
+    workspaceReady = !workspaceBlocked;
+    showWorkspaceStatus("Delete failed. " + error.message, true);
+  }
+});
+byId("workspace-restore").addEventListener("click", async () => {
+  const revision = byId("workspace-history").value;
+  if (!revision || !window.confirm("Restore this recovery point? Download a backup of current work first if needed.")) return;
+  try {
+    workspaceReady = false;
+    clearTimeout(workspaceTimer);
+    await workspaceWrite;
+    const result = await call("GET", "/workspace?revision=" + encodeURIComponent(revision));
+    restoreWorkspace(result.snapshot);
+    workspaceRevision = result.revision;
+    workspaceBlocked = false;
+    workspaceReady = true;
+    await saveWorkspace(true);
+  } catch (error) {
+    workspaceReady = !workspaceBlocked;
+    showWorkspaceStatus("Restore failed. " + error.message, true);
+  }
+});
+byId("workspace-import").addEventListener("change", async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = "";
+  if (!file || !window.confirm("Replace the current workspace with this backup?")) return;
+  try {
+    if (file.size > 8 * 1024 * 1024) throw new Error("Backup is too large.");
+    const snapshot = JSON.parse(await file.text());
+    workspaceReady = false;
+    restoreWorkspace(snapshot);
+    workspaceReady = true;
+    if (workspaceBlocked) throw new Error("Reload the latest recovery point before saving.");
+    await saveWorkspace(true);
+  } catch (error) {
+    workspaceReady = !workspaceBlocked;
+    showWorkspaceStatus("Import failed. " + error.message, true);
+  }
+});
+document.addEventListener("input", (event) => {
+  if (event.target.id === "review-note") {
+    const docId = byId("inspect-doc").value;
+    const draftKey = selectedClause?.key || (docId ? "doc:" + docId : "");
+    if (draftKey) reviewDrafts.set(draftKey, event.target.value);
+  }
+  if (workspaceFields.includes(event.target.id) || event.target.id === "review-note")
+    scheduleWorkspaceSave();
+});
+document.addEventListener("change", (event) => {
+  if (workspaceFields.includes(event.target.id)) scheduleWorkspaceSave();
+});
+window.addEventListener("pagehide", () => {
+  if (!workspaceReady || workspaceBlocked || ended) return;
+  const snapshot = captureWorkspace();
+  const serialized = JSON.stringify(snapshot);
+  const body = JSON.stringify({revision: workspaceRevision, snapshot});
+  if (serialized !== lastWorkspace && new TextEncoder().encode(body).length < 60000) {
+    fetch("/workspace", {method: "PUT", body, keepalive: true,
+      headers: {"Content-Type": "application/json", "X-Ask-Key": key}}).catch(() => {});
+  }
 });
 
 byId("retry").addEventListener("click", retry);
@@ -3107,15 +3295,178 @@ byId("documents").addEventListener("click", handleDocumentsClick);
 byId("answer-area").addEventListener("click", handleAnswerAreaClick);
 byId("stop").addEventListener("click", handleStop);
 byId("save").addEventListener("click", handleSave);
-byId("quit").addEventListener("click", quit);
+byId("quit").addEventListener("click", () => {
+  byId("quit-unsaved").hidden = true;
+  byId("quit-dialog").showModal();
+});
+byId("quit-cancel").addEventListener("click", () => byId("quit-dialog").close());
+byId("quit-confirm").addEventListener("click", async () => {
+  byId("quit-confirm").disabled = true;
+  const saved = await saveWorkspace(true);
+  byId("quit-confirm").disabled = false;
+  if (!saved) {
+    byId("quit-unsaved").hidden = false;
+    return;
+  }
+  byId("quit-dialog").close();
+  await quit();
+});
+byId("quit-unsaved").addEventListener("click", async () => {
+  byId("quit-dialog").close();
+  await quit();
+});
 
 byId("text").value = "";
 byId("question").value = "";
 byId("file").value = "";
+document.body.inert = true;
+initializeWorkspace().finally(() => { document.body.inert = false; });
 watchState();
 loadProviderInfo();
 loadBundledReport("/evaluation/retrieval", "retrieval-metrics", "retrieval-benchmark.json");
 loadBundledReport("/evaluation/live", "live-metrics", "live-evaluation.json");
+
+function renderSavedReviewResult(result) {
+  const results = byId("review-evidence-results");
+  const resultArea = results;
+  const status = byId("review-evidence-status");
+  results.replaceChildren();
+  const title = document.createElement("h3");
+  title.textContent = result.status === "abstained" ? "No verified answer" : "Evidence-grounded answer";
+  const answer = document.createElement("p");
+  answer.textContent = result.answer || result.message || "The model did not return a supported answer.";
+  results.append(title, answer);
+  for (const claim of result.claims || []) {
+    const card = document.createElement("article");
+    card.className = "claim-card";
+    card.dataset.verdict = claim.verdict;
+    const verdict = document.createElement("span");
+    verdict.className = "claim-verdict";
+    verdict.textContent = claim.verdict;
+    const text = document.createElement("p");
+    text.textContent = claim.text;
+    const reason = document.createElement("p");
+    reason.className = "soft";
+    reason.textContent = claim.reason;
+    card.append(verdict, text, reason);
+    if (claim.citation) {
+      const citation = document.createElement("p");
+      citation.className = "soft";
+      citation.textContent = `Source: ${claim.citation.document_name} · ${claim.citation.passage_id} · characters ${claim.citation.start}-${claim.citation.end}${claim.citation.page_start ? ` · PDF page ${claim.citation.page_start}${claim.citation.page_end !== claim.citation.page_start ? `-${claim.citation.page_end}` : ""}` : ""}`;
+      card.append(citation, reviewCitationButton(claim.citation, "Highlight cited source"));
+    } else {
+      const missing = document.createElement("p");
+      missing.className = "soft";
+      missing.textContent = "No valid source citation was returned for this claim.";
+      card.append(missing);
+    }
+    results.append(card);
+  }
+  if ((result.retrieved || []).length) {
+    const heading = document.createElement("h3");
+    heading.textContent = "Retrieved evidence";
+    results.append(heading);
+    for (const passage of result.retrieved) {
+      const card = document.createElement("article");
+      card.className = "evidence-passage";
+      const name = document.createElement("strong");
+      name.textContent = `${passage.document_name} · ${passage.passage_id}`;
+      const meta = document.createElement("p");
+      meta.className = "soft";
+      meta.textContent = `Characters ${passage.start}-${passage.end}${passage.page_start ? ` · PDF page ${passage.page_start}` : ""}`;
+      const text = document.createElement("p");
+      text.textContent = passage.text;
+      card.append(name, meta, text, reviewCitationButton(passage, "Highlight passage in source"));
+      results.append(card);
+    }
+  }
+  const limitation = document.createElement("p");
+  limitation.className = "soft";
+  limitation.textContent = result.limitations || "Model support judgements require human review.";
+  results.append(limitation);
+  results.hidden = false;
+  status.textContent = result.message || "Retrieval and claim verification complete.";
+  results.hidden = false;
+}
+
+function renderSavedRetrievalResult(result) {
+  const results = byId("retrieval-results");
+  const resultArea = results;
+  const status = byId("retrieval-status");
+  results.replaceChildren();
+  const title = document.createElement("h2");
+  title.textContent = result.status === "abstained" ? "No verified answer" : "Answer";
+  const answer = document.createElement("p");
+  answer.textContent = result.answer || result.message || "No answer was returned.";
+  resultArea.append(title, answer);
+  for (const claim of result.claims || []) {
+    const card = document.createElement("article");
+    card.className = "claim-card";
+    card.dataset.verdict = claim.verdict;
+    const verdict = document.createElement("span");
+    verdict.className = "claim-verdict";
+    verdict.textContent = claim.verdict;
+    const text = document.createElement("p");
+    text.textContent = claim.text;
+    const reason = document.createElement("p");
+    reason.className = "soft";
+    reason.textContent = claim.reason;
+    card.append(verdict, text, reason);
+    if (claim.citation) {
+      const citation = document.createElement("p");
+      citation.className = "soft";
+      citation.textContent = `Source: ${claim.citation.document_name} | passage ${claim.citation.passage_id} | offsets ${claim.citation.start}-${claim.citation.end}${claim.citation.page_start ? ` | PDF page ${claim.citation.page_start}${claim.citation.page_end !== claim.citation.page_start ? `-${claim.citation.page_end}` : ""}` : ""}`;
+      const open = citationButton(claim.citation, "Open cited source");
+      card.append(citation, open);
+    } else {
+      const missing = document.createElement("p");
+      missing.className = "soft";
+      missing.textContent = "No valid source citation was returned for this claim.";
+      card.append(missing);
+    }
+    resultArea.append(card);
+  }
+  const methods = {
+    whole: "Whole-document baseline",
+    lexical: "BM25 lexical",
+    semantic: "MiniLM semantic",
+    hybrid: "Reciprocal-rank hybrid",
+  };
+  const list = document.createElement("p");
+  list.className = "soft";
+  list.textContent = methods[result.method] + " · top-k " + result.top_k +
+    " · " + (result.retrieved || []).length + " passages examined" +
+    (result.segmentation === "single_answer_fallback"
+      ? " · single-answer fallback; claim boundaries may need review" : "");
+  resultArea.append(list);
+  if ((result.retrieved || []).length) {
+    const evidenceTitle = document.createElement("h3");
+    evidenceTitle.textContent = "Retrieved evidence passages";
+    resultArea.append(evidenceTitle);
+    for (const passage of result.retrieved) {
+      const card = document.createElement("article");
+      card.className = "evidence-passage";
+      const heading = document.createElement("h3");
+      heading.textContent = `${passage.document_name} | ${passage.passage_id}`;
+      const meta = document.createElement("p");
+      meta.className = "soft";
+      meta.textContent = `Character offsets ${passage.start}-${passage.end}${passage.page_start ? ` | PDF page ${passage.page_start}${passage.page_end !== passage.page_start ? `-${passage.page_end}` : ""}` : ""}`;
+      const text = document.createElement("p");
+      text.textContent = passage.text;
+      card.append(heading, meta, text, citationButton(passage, "Review passage in source"));
+      resultArea.append(card);
+    }
+  }
+  if (result.limitations) {
+    const limitation = document.createElement("p");
+    limitation.className = "soft";
+    limitation.textContent = result.limitations;
+    resultArea.append(limitation);
+  }
+  resultArea.hidden = false;
+  status.textContent = result.message || "Retrieval complete.";
+  results.hidden = false;
+}
 </script>
 </body>
 </html>

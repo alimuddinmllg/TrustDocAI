@@ -40,8 +40,8 @@ not expose credentials in the UI.
    its cited offsets. Check the highlighted text against the claim; a valid
    citation does not establish that the model's interpretation is correct.
 5. In **Review log**, enter reviewer notes and choose **Reviewed** or **Needs
-   review**. Status and notes are held in memory for this browser session only
-   and are cleared when the workbench closes.
+   review**. Status and draft notes are saved in the local recovery point.
+   Restart the workbench to restore the latest saved point.
 
 For a quick fictional example without selecting files, **Load synthetic demo**
 adds an agreement and amendment to an empty current session. The demo content is
@@ -63,8 +63,9 @@ portfolio-only data, not a substitute for testing uploaded document parsing.
 5. Open Compliance checklist to record a manual review state. It is a reviewer
    aid, not legal advice or a compliance determination.
 
-Documents remain in this browser session. The question and loaded text are sent
-only to the configured local endpoint. Use synthetic text for demonstrations.
+Documents and review work are checkpointed in the local recovery database.
+The question and loaded text are sent to the configured local endpoint.
+Use synthetic text for demonstrations and see README for recovery and deletion.
 
 ## Evaluation and research status
 
